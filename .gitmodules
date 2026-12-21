@@ -1,0 +1,6 @@
+[submodule "games/1nvader-c64"]
+	path = games/1nvader-c64
+	url = https://github.com/darrenfoulds/1nvader-c64.git
+[submodule "games/tetris.c64"]
+	path = games/tetris.c64
+	url = https://github.com/todddube/tetris.c64.git

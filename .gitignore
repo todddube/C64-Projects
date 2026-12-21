@@ -14,5 +14,3 @@
 *.skill
 /demos/Dust Tutorial - Spritro/bin
 __pycache__/
-games/1nvader-c64/
-games/tetris.c64/
