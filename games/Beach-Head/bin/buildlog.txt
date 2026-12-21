@@ -1,0 +1,11 @@
+//------------------------------------------------------
+//------------------------------------------------------
+//         Kick Assembler v5.25 by Mads Nielsen         
+//------------------------------------------------------
+//------------------------------------------------------
+Output dir: /Users/todddube/Documents/Github/C64-Projects/games/Beach-Head/bin
+parsing
+flex pass 1
+flex pass 2
+Output pass
+Writing prg file: beach-head.prg

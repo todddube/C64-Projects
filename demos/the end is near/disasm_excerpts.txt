@@ -1,0 +1,544 @@
+; Disassembly of key routines from the decrunched image (VICE monitor, NTSC machine, at $69B9)
+.C:69b9  78          SEI            - A:
+.C:6500  A9 35       LDA #$35
+.C:6502  85 01       STA $01
+.C:6504  A2 FF       LDX #$FF
+.C:6506  E8          INX
+.C:6507  20 37 65    JSR $6537
+.C:650a  20 42 65    JSR $6542
+.C:650d  20 37 65    JSR $6537
+.C:6510  A9 7F       LDA #$7F
+.C:6512  8D 0D DC    STA $DC0D
+.C:6515  AD 0D DC    LDA $DC0D
+.C:6518  A9 01       LDA #$01
+.C:651a  8D 19 D0    STA $D019
+.C:651d  8D 1A D0    STA $D01A
+.C:6520  A9 3B       LDA #$3B
+.C:6522  CD 12 D0    CMP $D012
+.C:6525  D0 FB       BNE $6522
+.C:6527  CD 12 D0    CMP $D012
+.C:652a  F0 FB       BEQ $6527
+.C:652c  AD 0D DD    LDA $DD0D
+.C:652f  A9 81       LDA #$81
+.C:6531  8D 0D DD    STA $DD0D
+.C:6534  A2 00       LDX #$00
+.C:6536  60          RTS
+.C:6537  2C 11 D0    BIT $D011
+.C:653a  10 FB       BPL $6537
+.C:653c  2C 11 D0    BIT $D011
+.C:653f  30 FB       BMI $653C
+.C:6541  60          RTS
+.C:6542  20 4B 66    JSR $664B
+.C:6545  A9 40       LDA #$40
+.C:6547  8D 0C DD    STA $DD0C
+.C:654a  A9 00       LDA #$00
+.C:654c  8D 05 DD    STA $DD05
+.C:654f  8D 0E DC    STA $DC0E
+.C:6552  8D 0F DC    STA $DC0F
+.C:6555  8D 0E DD    STA $DD0E
+.C:6558  8D 0F DD    STA $DD0F
+.C:655b  A0 7F       LDY #$7F
+.C:655d  8C 0D DC    STY $DC0D
+.C:6560  AD 0D DC    LDA $DC0D
+.C:6563  8C 0D DD    STY $DD0D
+.C:6566  AD 0D DD    LDA $DD0D
+.C:6569  A9 04       LDA #$04
+.C:656b  8D 04 DD    STA $DD04
+.C:656e  AD 11 D0    LDA $D011
+.C:6571  10 FB       BPL $656E
+.C:6573  AD 11 D0    LDA $D011
+.C:6576  30 FB       BMI $6573
+.C:6578  A9 92       LDA #$92
+.C:657a  8D FA FF    STA $FFFA
+.C:657d  A9 65       LDA #$65
+.C:657f  8D FB FF    STA $FFFB
+.C:6582  A9 81       LDA #$81
+.C:6584  A2 19       LDX #$19
+.C:6586  8E 0E DD    STX $DD0E
+.C:6589  8D 0D DD    STA $DD0D
+.C:658c  2C 0D DD    BIT $DD0D
+.C:658f  CE FA 65    DEC $65FA
+.C:6592  68          PLA
+.C:6593  68          PLA
+.C:6594  68          PLA
+.C:6595  8C 0D DD    STY $DD0D
+.C:6598  AD 0D DD    LDA $DD0D
+.C:659b  A2 04       LDX #$04
+.C:659d  EC 12 D0    CPX $D012
+.C:65a0  D0 FB       BNE $659D
+.C:65a2  20 09 66    JSR $6609
+.C:65a5  24 EA       BIT $EA
+.C:65a7  EA          NOP
+.C:65a8  EC 12 D0    CPX $D012
+.C:65ab  F0 02       BEQ $65AF
+.C:65ad  EA          NOP
+.C:65ae  EA          NOP
+.C:65af  20 09 66    JSR $6609
+.C:65b2  24 EA       BIT $EA
+.C:65b4  EA          NOP
+.C:65b5  EC 12 D0    CPX $D012
+.C:65b8  F0 02       BEQ $65BC
+.C:65ba  24 EA       BIT $EA
+.C:65bc  20 09 66    JSR $6609
+.C:65bf  EA          NOP
+.C:65c0  EA          NOP
+.C:65c1  EA          NOP
+.C:65c2  EC 12 D0    CPX $D012
+.C:65c5  D0 00       BNE $65C7
+.C:65c7  AD FA 65    LDA $65FA
+.C:65ca  10 00       BPL $65CC
+.C:65cc  A9 3E       LDA #$3E
+.C:65ce  8D 06 DC    STA $DC06
+.C:65d1  A9 7D       LDA #$7D
+.C:65d3  8D 04 DD    STA $DD04
+.C:65d6  A9 00       LDA #$00
+.C:65d8  8D 07 DC    STA $DC07
+.C:65db  8D 05 DD    STA $DD05
+.C:65de  A9 4C       LDA #$4C
+.C:65e0  8D 04 DC    STA $DC04
+.C:65e3  A9 04       LDA #$04
+.C:65e5  8D FA FF    STA $FFFA
+.C:65e8  A9 DC       LDA #$DC
+.C:65ea  8D FB FF    STA $FFFB
+.C:65ed  A2 17       LDX #$17
+.C:65ef  CA          DEX
+.C:65f0  D0 FD       BNE $65EF
+.C:65f2  24 04       BIT $04
+.C:65f4  A9 11       LDA #$11
+.C:65f6  8D 0E DD    STA $DD0E
+.C:65f9  A2 00       LDX #$00
+.C:65fb  30 00       BMI $65FD
+.C:65fd  A2 02       LDX #$02
+.C:65ff  8E 05 DC    STX $DC05
+.C:6700  86 DF       STX $DF
+.C:6702  86 E1       STX $E1
+.C:6704  86 E3       STX $E3
+.C:6706  A9 08       LDA #$08
+.C:6708  85 DB       STA $DB
+.C:670a  85 D7       STA $D7
+.C:670c  85 D9       STA $D9
+.C:670e  A9 63       LDA #$63
+.C:6710  85 DC       STA $DC
+.C:6712  85 D8       STA $D8
+.C:6714  85 DA       STA $DA
+.C:6716  A9 D4       LDA #$D4
+.C:6718  85 DB       STA $DB
+.C:671a  A9 61       LDA #$61
+.C:671c  85 DC       STA $DC
+.C:671e  A0 18       LDY #$18
+.C:6720  A9 00       LDA #$00
+.C:6722  99 00 D4    STA $D400,Y
+.C:6725  88          DEY
+.C:6726  10 FA       BPL $6722
+.C:6728  A9 0F       LDA #$0F
+.C:672a  8D 18 D4    STA $D418
+.C:672d  A9 00       LDA #$00
+.C:672f  8D 17 D4    STA $D417
+.C:6732  A9 00       LDA #$00
+.C:6734  8D 0C D4    STA $D40C
+.C:6737  8D 13 D4    STA $D413
+.C:673a  A9 F0       LDA #$F0
+.C:673c  8D 0D D4    STA $D40D
+.C:673f  8D 14 D4    STA $D414
+.C:6742  60          RTS
+.C:6743  A9 20       LDA #$20
+.C:6745  8D E8 07    STA $07E8
+.C:6748  8D E9 07    STA $07E9
+.C:674b  8D EA 07    STA $07EA
+.C:674e  8D 00 10    STA $1000
+.C:6751  8D 20 20    STA $2020
+.C:6754  A9 B9       LDA #$B9
+.C:6756  8D 01 10    STA $1001
+.C:6759  8D 21 20    STA $2021
+.C:675c  A9 69       LDA #$69
+.C:675e  8D 02 10    STA $1002
+.C:6761  8D 22 20    STA $2022
+.C:6764  60          RTS
+.C:6765  8D 9F 69    STA $699F
+.C:6768  8C A1 69    STY $69A1
+.C:676b  EE 6F 67    INC $676F
+.C:676e  A0 FF       LDY #$FF
+.C:6770  D0 21       BNE $6793
+.C:6772  AD 92 03    LDA $0392
+.C:6775  8D 20 D0    STA $D020
+.C:6778  AD 93 03    LDA $0393
+.C:677b  8D 21 D0    STA $D021
+.C:677e  AD 94 03    LDA $0394
+.C:6781  8D 22 D0    STA $D022
+.C:6784  A9 5B       LDA #$5B
+.C:6786  8D 11 D0    STA $D011
+.C:6789  AD 96 03    LDA $0396
+.C:678c  8D 18 D0    STA $D018
+.C:678f  A9 33       LDA #$33
+.C:6791  D0 52       BNE $67E5
+.C:6793  88          DEY
+.C:6794  D0 0A       BNE $67A0
+.C:6796  AD 94 03    LDA $0394
+.C:6799  8D 21 D0    STA $D021
+.C:679c  A9 3B       LDA #$3B
+.C:679e  D0 45       BNE $67E5
+.C:67a0  88          DEY
+.C:67a1  D0 2C       BNE $67CF
+.C:67a3  A9 00       LDA #$00
+.C:67a5  18          CLC
+.C:67a6  69 0A       ADC #$0A
+.C:67a8  8D 08 D4    STA $D408
+.C:67ab  8D A4 67    STA $67A4
+.C:67ae  C9 E7       CMP #$E7
+.C:67b0  90 14       BCC $67C6
+.C:67b2  EE A7 67    INC $67A7
+.C:67b5  AD A7 67    LDA $67A7
+.C:67b8  C9 1C       CMP #$1C
+.C:67ba  90 05       BCC $67C1
+.C:67bc  A9 0B       LDA #$0B
+.C:67be  8D A7 67    STA $67A7
+.C:67c1  A9 8D       LDA #$8D
+.C:67c3  8D A4 67    STA $67A4
+.C:67c6  A9 1B       LDA #$1B
+.C:67c8  8D 11 D0    STA $D011
+.C:67cb  A9 6C       LDA #$6C
+.C:67cd  D0 16       BNE $67E5
+.C:67cf  88          DEY
+.C:67d0  D0 09       BNE $67DB
+.C:67d2  A9 9A       LDA #$9A
+.C:67d4  8D 18 D0    STA $D018
+.C:67d7  A9 EC       LDA #$EC
+.C:67d9  D0 0A       BNE $67E5
+.C:67db  88          DEY
+.C:67dc  D0 0B       BNE $67E9
+.C:67de  A9 5B       LDA #$5B
+.C:67e0  8D 11 D0    STA $D011
+.C:67e3  A9 F7       LDA #$F7
+.C:67e5  4C 98 69    JMP $6998
+.C:67e8  14 AD       NOOP $AD,X
+.C:67ea  93 03       SHA ($03),Y
+.C:67ec  8D 21 D0    STA $D021
+.C:67ef  A9 F9       LDA #$F9
+.C:67f1  CD 12 D0    CMP $D012
+.C:67f4  90 FB       BCC $67F1
+.C:67f6  A9 13       LDA #$13
+.C:67f8  09 40       ORA #$40
+.C:67fa  8D 11 D0    STA $D011
+.C:67fd  AD 90 03    LDA $0390
+.C:6800  F0 0B       BEQ $680D
+.C:6802  CE 90 03    DEC $0390
+.C:6805  D0 06       BNE $680D
+.C:6807  AD 91 03    LDA $0391
+.C:680a  20 B3 47    JSR $47B3
+.C:680d  CE E8 67    DEC $67E8
+.C:6810  D0 0D       BNE $681F
+.C:6812  AD F0 20    LDA $20F0
+.C:6815  49 80       EOR #$80
+.C:6817  8D F0 20    STA $20F0
+.C:681a  A9 14       LDA #$14
+.C:681c  8D E8 67    STA $67E8
+.C:681f  AD 82 03    LDA $0382
+.C:6822  8D 5E 6A    STA $6A5E
+.C:6825  A5 13       LDA $13
+.C:6827  C9 5F       CMP #$5F
+.C:6829  90 0A       BCC $6835
+.C:682b  EA          NOP
+.C:682c  A9 5F       LDA #$5F
+.C:682e  85 13       STA $13
+.C:6830  A9 5F       LDA #$5F
+.C:6832  8D 28 68    STA $6828
+.C:6835  E6 DD       INC $DD
+.C:6837  E6 DD       INC $DD
+.C:6839  D0 02       BNE $683D
+.C:683b  E6 DE       INC $DE
+.C:683d  A5 DE       LDA $DE
+.C:683f  C5 E0       CMP $E0
+.C:6841  90 08       BCC $684B
+.C:6843  D0 09       BNE $684E
+.C:6845  A5 DD       LDA $DD
+.C:6847  C5 DF       CMP $DF
+.C:6849  B0 03       BCS $684E
+.C:684b  4C A7 68    JMP $68A7
+.C:684e  AC 88 03    LDY $0388
+.C:6851  B1 DB       LDA ($DB),Y
+.C:6853  10 29       BPL $687E
+.C:6855  C9 FF       CMP #$FF
+.C:6857  D0 24       BNE $687D
+.C:6859  A9 00       LDA #$00
+.C:685b  8D 88 03    STA $0388
+.C:685e  AC 83 03    LDY $0383
+.C:6861  B9 E5 61    LDA $61E5,Y
+.C:6864  D0 05       BNE $686B
+.C:6866  8D 83 03    STA $0383
+.C:6869  F0 F3       BEQ $685E
+.C:686b  0A          ASL A
+.C:686c  A8          TAY
+.C:686d  B9 D3 61    LDA $61D3,Y
+.C:6870  85 DB       STA $DB
+.C:6872  C8          INY
+.C:6873  B9 D3 61    LDA $61D3,Y
+.C:6876  85 DC       STA $DC
+.C:6878  EE 83 03    INC $0383
+.C:687b  D0 D1       BNE $684E
+.C:687d  C8          INY
+.C:687e  8C 88 03    STY $0388
+.C:6881  A8          TAY
+.C:6882  B9 00 61    LDA $6100,Y
+.C:6885  85 13       STA $13
+.C:6887  A9 00       LDA #$00
+.C:6889  85 10       STA $10
+.C:688b  B9 01 61    LDA $6101,Y
+.C:688e  38          SEC
+.C:688f  E9 01       SBC #$01
+.C:6891  8D 28 68    STA $6828
+.C:6894  AC 88 03    LDY $0388
+.C:6897  C8          INY
+.C:6898  B1 DB       LDA ($DB),Y
+.C:689a  C8          INY
+.C:689b  8C 88 03    STY $0388
+.C:689e  18          CLC
+.C:689f  65 DF       ADC $DF
+.C:68a1  85 DF       STA $DF
+.C:68a3  90 02       BCC $68A7
+.C:68a5  E6 E0       INC $E0
+.C:68a7  A5 DE       LDA $DE
+.C:68a9  C5 E2       CMP $E2
+.C:68ab  90 08       BCC $68B5
+.C:68ad  D0 09       BNE $68B8
+.C:68af  A5 DD       LDA $DD
+.C:68b1  C5 E1       CMP $E1
+.C:68b3  B0 03       BCS $68B8
+.C:68b5  4C 13 69    JMP $6913
+.C:68b8  AC 86 03    LDY $0386
+.C:68bb  B1 D7       LDA ($D7),Y
+.C:68bd  F0 20       BEQ $68DF
+.C:68bf  10 46       BPL $6907
+.C:68c1  EE 86 03    INC $0386
+.C:68c4  8D 82 03    STA $0382
+.C:68c7  8D 5E 6A    STA $6A5E
+.C:68ca  29 7F       AND #$7F
+.C:68cc  A8          TAY
+.C:68cd  B9 93 43    LDA $4393,Y
+.C:68d0  8D DA 68    STA $68DA
+.C:68d3  B9 AD 43    LDA $43AD,Y
+.C:68d6  8D DB 68    STA $68DB
+.C:68d9  20 D9 68    JSR $68D9
+.C:68dc  4C B8 68    JMP $68B8
+.C:68df  8D 86 03    STA $0386
+.C:68e2  AC 84 03    LDY $0384
+.C:68e5  B9 94 64    LDA $6494,Y
+.C:68e8  D0 05       BNE $68EF
+.C:68ea  8D 84 03    STA $0384
+.C:68ed  F0 C9       BEQ $68B8
+.C:68ef  0A          ASL A
+.C:68f0  A8          TAY
+.C:68f1  A9 8C       LDA #$8C
+.C:68f3  85 E8       STA $E8
+.C:68f5  A9 64       LDA #$64
+.C:68f7  85 E9       STA $E9
+.C:68f9  B1 E8       LDA ($E8),Y
+.C:68fb  85 D7       STA $D7
+.C:68fd  C8          INY
+.C:68fe  B1 E8       LDA ($E8),Y
+.C:6900  85 D8       STA $D8
+.C:6902  EE 84 03    INC $0384
+.C:6905  D0 B1       BNE $68B8
+.C:6907  EE 86 03    INC $0386
+.C:690a  18          CLC
+.C:690b  65 E1       ADC $E1
+.C:690d  85 E1       STA $E1
+.C:690f  90 02       BCC $6913
+.C:6911  E6 E2       INC $E2
+.C:6913  A5 DE       LDA $DE
+.C:6915  C5 E4       CMP $E4
+.C:6917  90 08       BCC $6921
+.C:6919  D0 09       BNE $6924
+.C:691b  A5 DD       LDA $DD
+.C:691d  C5 E3       CMP $E3
+.C:691f  B0 03       BCS $6924
+.C:6921  4C 91 69    JMP $6991
+.C:6924  AC 87 03    LDY $0387
+.C:6927  B1 D9       LDA ($D9),Y
+.C:6929  D0 28       BNE $6953
+.C:692b  8D 87 03    STA $0387
+.C:692e  AC 85 03    LDY $0385
+.C:6931  B9 E4 62    LDA $62E4,Y
+.C:6934  D0 05       BNE $693B
+.C:6936  8C 85 03    STY $0385
+.C:6939  F0 F3       BEQ $692E
+.C:693b  0A          ASL A
+.C:693c  A8          TAY
+.C:693d  A9 D0       LDA #$D0
+.C:693f  85 E8       STA $E8
+.C:6941  A9 62       LDA #$62
+.C:6943  85 E9       STA $E9
+.C:6945  B1 E8       LDA ($E8),Y
+.C:6947  85 D9       STA $D9
+.C:6949  C8          INY
+.C:694a  B1 E8       LDA ($E8),Y
+.C:694c  85 DA       STA $DA
+.C:694e  EE 85 03    INC $0385
+.C:6951  D0 D1       BNE $6924
+.C:6953  10 12       BPL $6967
+.C:6955  C8          INY
+.C:6956  8C 87 03    STY $0387
+.C:6959  29 7F       AND #$7F
+.C:695b  18          CLC
+.C:695c  65 E3       ADC $E3
+.C:695e  85 E3       STA $E3
+.C:6960  90 02       BCC $6964
+.C:6962  E6 E4       INC $E4
+.C:6964  4C 91 69    JMP $6991
+.C:6967  C8          INY
+.C:6968  C9 01       CMP #$01
+.C:696a  D0 19       BNE $6985
+.C:696c  8C 87 03    STY $0387
+.C:696f  B1 D9       LDA ($D9),Y
+.C:6971  A8          TAY
+.C:6972  B9 A3 69    LDA $69A3,Y
+.C:6975  8D 00 D4    STA $D400
+.C:6978  B9 AE 69    LDA $69AE,Y
+.C:697b  8D 01 D4    STA $D401
+.C:697e  AC 87 03    LDY $0387
+.C:6981  C8          INY
+.C:6982  4C 27 69    JMP $6927
+.C:6985  8D 8B 69    STA $698B
+.C:6988  B1 D9       LDA ($D9),Y
+.C:698a  8D 00 D4    STA $D400
+.C:698d  C8          INY
+.C:698e  4C 27 69    JMP $6927
+.C:6991  A9 FF       LDA #$FF
+.C:6993  8D 6F 67    STA $676F
+.C:6996  A9 00       LDA #$00
+.C:6998  8D 12 D0    STA $D012
+.C:699b  EE 19 D0    INC $D019
+.C:699e  A9 00       LDA #$00
+.C:69a0  A0 00       LDY #$00
+.C:69a2  40          RTI
+.C:69a3  00          BRK
+.C:69a4  00          BRK
+.C:69a5  EE D0 00    INC $00D0
+.C:69a8  A9 52       LDA #$52
+.C:69aa  A3 43       LAX ($43,X)
+.C:69ac  85 0A       STA $0A
+.C:69ae  00          BRK
+.C:69af  A1 15       LDA ($15,X)
+.C:69b1  22          JAM
+.C:69b2  02          JAM
+.C:69b3  03 07       SLO ($07,X)
+.C:69b5  0E 03 06    ASL $0603
+.C:69b8  0D 78 D8    ORA $D878
+.C:6b00  E6 CD       INC $CD
+.C:6b02  20 15 47    JSR $4715
+.C:6b05  20 BF 47    JSR $47BF
+.C:6b08  4C 67 6B    JMP $6B67
+.C:6b0b  C9 94       CMP #$94
+.C:6b0d  D0 13       BNE $6B22
+.C:6b0f  C6 CC       DEC $CC
+.C:6b11  A9 FF       LDA #$FF
+.C:6b13  C5 CC       CMP $CC
+.C:6b15  D0 02       BNE $6B19
+.C:6b17  C6 CD       DEC $CD
+.C:6b19  20 15 47    JSR $4715
+.C:6b1c  20 BF 47    JSR $47BF
+.C:6b1f  4C 67 6B    JMP $6B67
+.C:6b22  C9 8F       CMP #$8F
+.C:6b24  D0 06       BNE $6B2C
+.C:6b26  20 A5 44    JSR $44A5
+.C:6b29  4C 62 6B    JMP $6B62
+.C:6b2c  C9 98       CMP #$98
+.C:6b2e  D0 24       BNE $6B54
+.C:6b30  AD 8F 03    LDA $038F
+.C:6b33  C9 FF       CMP #$FF
+.C:6b35  D0 0D       BNE $6B44
+.C:6b37  20 15 47    JSR $4715
+.C:6b3a  20 BF 47    JSR $47BF
+.C:6b3d  A9 21       LDA #$21
+.C:6b3f  8D 04 D4    STA $D404
+.C:6b42  A9 78       LDA #$78
+.C:6b44  38          SEC
+.C:6b45  E9 01       SBC #$01
+.C:6b47  B0 02       BCS $6B4B
+.C:6b49  A9 00       LDA #$00
+.C:6b4b  8D 8F 03    STA $038F
+.C:6b4e  8D 01 D4    STA $D401
+.C:6b51  F0 0F       BEQ $6B62
+.C:6b53  60          RTS
+.C:6b54  C9 81       CMP #$81
+.C:6b56  D0 03       BNE $6B5B
+.C:6b58  4C 62 6B    JMP $6B62
+.C:6b5b  C9 95       CMP #$95
+.C:6b5d  D0 03       BNE $6B62
+.C:6b5f  20 12 43    JSR $4312
+.C:6b62  A9 00       LDA #$00
+.C:6b64  8D 82 03    STA $0382
+.C:6b67  A9 00       LDA #$00
+.C:6b69  8D 5E 6A    STA $6A5E
+.C:6b6c  60          RTS
+.C:6b6d  A9 9A       LDA #$9A
+.C:6b6f  8D 96 03    STA $0396
+.C:6b72  A9 20       LDA #$20
+.C:6b74  20 5B 43    JSR $435B
+.C:6b77  A0 27       LDY #$27
+.C:6b79  A9 60       LDA #$60
+.C:6b7b  99 00 24    STA $2400,Y
+.C:6b7e  99 C0 27    STA $27C0,Y
+.C:6b81  88          DEY
+.C:6b82  10 F7       BPL $6B7B
+.C:6b84  C8          INY
+.C:6b85  8C FF 3F    STY $3FFF
+.C:6b88  8C FF 39    STY $39FF
+.C:6b8b  C8          INY
+.C:6b8c  8C 23 D0    STY $D023
+.C:6b8f  60          RTS
+.C:6b90  FF FF 00    ISB $00FF,X
+.C:6b93  00          BRK
+.C:6b94  00          BRK
+.C:6b95  00          BRK
+.C:6b96  FF FF FF    ISB $FFFF,X
+.C:6b99  FF 00 00    ISB $0000,X
+.C:6b9c  10 00       BPL $6B9E
+.C:6b9e  FF FF FF    ISB $FFFF,X
+.C:6ba1  FF 00 00    ISB $0000,X
+.C:6ba4  00          BRK
+.C:6ba5  00          BRK
+.C:6ba6  FF FF FF    ISB $FFFF,X
+.C:6ba9  FF 00 00    ISB $0000,X
+.C:6bac  00          BRK
+.C:6bad  00          BRK
+.C:6bae  FF FF FF    ISB $FFFF,X
+.C:6bb1  FF 00 00    ISB $0000,X
+.C:6bb4  00          BRK
+.C:6bb5  00          BRK
+.C:6bb6  FF FF FF    ISB $FFFF,X
+.C:6bb9  FF 00 00    ISB $0000,X
+.C:6bbc  00          BRK
+.C:6bbd  00          BRK
+.C:6bbe  FF FF FF    ISB $FFFF,X
+.C:6bc1  FF 00 00    ISB $0000,X
+.C:6bc4  00          BRK
+.C:6bc5  00          BRK
+.C:6bc6  FF FF FF    ISB $FFFF,X
+.C:6bc9  FF 00 00    ISB $0000,X
+.C:6bcc  00          BRK
+.C:6bcd  00          BRK
+.C:6bce  FF FF FF    ISB $FFFF,X
+.C:6bd1  FF 00 00    ISB $0000,X
+.C:6bd4  00          BRK
+.C:6bd5  00          BRK
+.C:6bd6  FF FF FF    ISB $FFFF,X
+.C:6bd9  FF 00 00    ISB $0000,X
+.C:6bdc  00          BRK
+.C:6bdd  00          BRK
+.C:6bde  FF FF FF    ISB $FFFF,X
+.C:6be1  FF 00 00    ISB $0000,X
+.C:6be4  00          BRK
+.C:6be5  00          BRK
+.C:6be6  FF FF FF    ISB $FFFF,X
+.C:6be9  FF 00 00    ISB $0000,X
+.C:6bec  00          BRK
+.C:6bed  00          BRK
+.C:6bee  FF FF FF    ISB $FFFF,X
+.C:6bf1  FF 00 00    ISB $0000,X
+.C:6bf4  00          BRK
+.C:6bf5  00          BRK
+.C:6bf6  FF FF FF    ISB $FFFF,X
+.C:6bf9  FF 00 01    ISB $0100,X
+.C:6bfc  00          BRK
+.C:6bfd  00          BRK
+.C:6bfe  F7 FF       ISB $FF,X

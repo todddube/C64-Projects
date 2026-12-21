@@ -1,0 +1,7 @@
+*.prg
+*.d64
+*.elf
+*.o
+*.chrs
+result
+.vscode

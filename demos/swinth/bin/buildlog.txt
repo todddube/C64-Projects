@@ -1,0 +1,14 @@
+//------------------------------------------------------
+//------------------------------------------------------
+//         Kick Assembler v5.25 by Mads Nielsen         
+//------------------------------------------------------
+//------------------------------------------------------
+Output dir: /Users/todddube/Github/C64-Projects/demos/swinth/bin
+parsing
+flex pass 1
+flex pass 2
+Output pass
+  SYS 3560 in the BASIC line must point at start=3560 (3560)
+Writing prg file: swinth.prg
+
+Made 1 asserts , 0 failed

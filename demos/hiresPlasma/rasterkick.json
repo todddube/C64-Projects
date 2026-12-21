@@ -1,0 +1,7 @@
+{
+  "$schema": "https://raw.githubusercontent.com/todddube/RasterKick/main/packages/extension/schemas/rasterkick.schema.json",
+  "main": "hiresplasma.asm",
+  "outDir": "bin",
+  "video": "ntsc",
+  "run": { "target": "vice" }
+}

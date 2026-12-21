@@ -1,0 +1,2831 @@
+
+== song 0 voice 1  $a07f-$a136   (byte 0 = $d6, skipped)
+  a080  10             cmd $10 voice silent
+  a081  09 04 00 00 00 00 cmd $09 volume  start 4 limit 0 up 0 dn 0
+  a087  04 40          cmd $04 control $40 (pulse)
+  a089  03 1c 0b       cmd $03 AD=$1c SR=$0b
+  a08c  07 00 00 ff 0f 2c 00 2c 00 00 cmd $07 pulse width $000 ..$fff  [00 00 ff 0f 2c 00 2c 00 00]
+  a096  01 fe ff 3c    note  rest           dur 60
+  a09a  09 04 0f c2 00 01 cmd $09 volume  start 4 limit 15 up 194 dn 0
+  a0a0  0a 65 00       cmd $0a call  offset +101
+  a0a3  08 f6 ff 02 52 03 1b cmd $08 repeat x2, back 10 bytes
+  a0aa  0a 5b 00       cmd $0a call  offset +91
+  a0ad  0a 70 00       cmd $0a call  offset +112
+  a0b0  0a 55 00       cmd $0a call  offset +85
+  a0b3  0a 6a 00       cmd $0a call  offset +106
+  a0b6  01 0c 07 15    note  A2(110Hz)      dur 21
+  a0ba  01 8f 0a 15    note  E3(165Hz)      dur 21
+  a0be  01 18 0e 15    note  A3(220Hz)      dur 21
+  a0c2  01 8f 0a 15    note  E3(165Hz)      dur 21
+  a0c6  08 e9 ff 01 fe 1e 81 cmd $08 repeat x1, back 23 bytes
+  a0cd  01 98 05 15    note  F2(87Hz)       dur 21
+  a0d1  01 61 08 15    note  C3(131Hz)      dur 21
+  a0d5  01 30 0b 15    note  F3(175Hz)      dur 21
+  a0d9  01 61 08 15    note  C3(131Hz)      dur 21
+  a0dd  08 e9 ff 01 08 1b 81 cmd $08 repeat x1, back 23 bytes
+  a0e4  0a 39 00       cmd $0a call  offset +57
+  a0e7  0a 1e 00       cmd $0a call  offset +30
+  a0ea  08 b9 ff 0b 00 28 fc cmd $08 repeat x11, back 71 bytes
+  a0f1  09 0f 02 00 e8 01 cmd $09 volume  start 15 limit 2 up 0 dn 232
+  a0f7  0a 0e 00       cmd $0a call  offset +14
+  a0fa  0a 23 00       cmd $0a call  offset +35
+  a0fd  08 f3 ff 03 fe 18 82 cmd $08 repeat x3, back 13 bytes
+  a104  0a 01 00       cmd $0a call  offset +1
+  a107  0c             cmd $0c return / end
+  a108  01 47 05 15    note  E2(82Hz)       dur 21
+  a10c  01 e9 07 15    note  B2(123Hz)      dur 21
+  a110  01 8f 0a 15    note  E3(165Hz)      dur 21
+  a114  01 e9 07 15    note  B2(123Hz)      dur 21
+  a118  08 e9 ff 01 81 e8 52 cmd $08 repeat x1, back 23 bytes
+  a11f  0c             cmd $0c return / end
+  a120  01 30 04 15    note  C2(65Hz)       dur 21
+  a124  01 47 06 15    note  G2(98Hz)       dur 21
+  a128  01 61 08 15    note  C3(131Hz)      dur 21
+  a12c  01 8f 0c 15    note  G3(196Hz)      dur 21
+  a130  08 e9 ff 01 5f cb 9e cmd $08 repeat x1, back 23 bytes
+
+== song 0 voice 2  $a137-$a3b7   (byte 0 = $0c, skipped)
+  a138  10             cmd $10 voice silent
+  a139  04 20          cmd $04 control $20 (saw)
+  a13b  03 0c 0d       cmd $03 AD=$0c SR=$0d
+  a13e  06 10 f2 b4 78 08 08 00 cmd $06 filter  mode/vol $10 res/route $f2 cutoff 180..120 up 8 dn 8 (flag 0)
+  a146  01 fe ff 3c    note  rest           dur 60
+  a14a  01 fe ff d2    note  rest           dur 210
+  a14e  08 f5 ff 03 35 3c 20 cmd $08 repeat x3, back 11 bytes
+  a155  01 fe ff ac    note  rest           dur 172
+  a159  01 1f 15 2a    note  E4(330Hz)      dur 42
+  a15d  01 d1 12 15    note  D4(294Hz)      dur 21
+  a161  01 c3 10 15    note  C4(262Hz)      dur 21
+  a165  01 60 16 15    note  F4(349Hz)      dur 21
+  a169  01 1f 15 15    note  E4(330Hz)      dur 21
+  a16d  01 31 1c 15    note  A4(440Hz)      dur 21
+  a171  01 1e 19 15    note  G4(392Hz)      dur 21
+  a175  01 a5 1f 7e    note  B4(494Hz)      dur 126
+  a179  01 31 1c 15    note  A4(440Hz)      dur 21
+  a17d  01 a5 1f 15    note  B4(494Hz)      dur 21
+  a181  01 87 21 69    note  C5(523Hz)      dur 105
+  a185  01 31 1c 15    note  A4(440Hz)      dur 21
+  a189  01 87 21 15    note  C5(523Hz)      dur 21
+  a18d  01 63 38 15    note  A5(880Hz)      dur 21
+  a191  01 3c 32 2a    note  G5(784Hz)      dur 42
+  a195  01 3e 2a 3f    note  E5(659Hz)      dur 63
+  a199  01 1e 19 15    note  G4(392Hz)      dur 21
+  a19d  01 31 1c 15    note  A4(440Hz)      dur 21
+  a1a1  01 3e 2a 15    note  E5(659Hz)      dur 21
+  a1a5  01 a2 25 54    note  D5(587Hz)      dur 84
+  a1a9  01 a5 1f 54    note  B4(494Hz)      dur 84
+  a1ad  01 c3 10 a8    note  C4(262Hz)      dur 168
+  a1b1  01 1f 15 2a    note  E4(330Hz)      dur 42
+  a1b5  01 d1 12 15    note  D4(294Hz)      dur 21
+  a1b9  01 c3 10 15    note  C4(262Hz)      dur 21
+  a1bd  01 60 16 15    note  F4(349Hz)      dur 21
+  a1c1  01 1f 15 15    note  E4(330Hz)      dur 21
+  a1c5  01 a5 1f 15    note  B4(494Hz)      dur 21
+  a1c9  01 31 1c e7    note  A4(440Hz)      dur 231
+  a1cd  01 83 59 2a    note  F6(1397Hz)     dur 42
+  a1d1  01 7d 54 54    note  E6(1318Hz)     dur 84
+  a1d5  01 79 64 a8    note  G6(1568Hz)     dur 168
+  a1d9  01 8f e1 69    note  A7(3520Hz)     dur 105
+  a1dd  01 f3 c8 15    note  G7(3136Hz)     dur 21
+  a1e1  01 06 b3 15    note  F7(2794Hz)     dur 21
+  a1e5  01 fa a8 69    note  E7(2637Hz)     dur 105
+  a1e9  01 1e 86 54    note  C7(2093Hz)     dur 84
+  a1ed  01 0f 43 d2    note  C6(1046Hz)     dur 210
+  a1f1  01 fe ff 7e    note  rest           dur 126
+  a1f5  01 fa a8 2a    note  E7(2637Hz)     dur 42
+  a1f9  01 8b 96 15    note  D7(2349Hz)     dur 21
+  a1fd  01 1e 86 15    note  C7(2093Hz)     dur 21
+  a201  01 06 b3 2a    note  F7(2794Hz)     dur 42
+  a205  01 fa a8 d2    note  E7(2637Hz)     dur 210
+  a209  01 fe ff a8    note  rest           dur 168
+  a20d  01 fa a8 a8    note  E7(2637Hz)     dur 168
+  a211  01 79 64 2a    note  G6(1568Hz)     dur 42
+  a215  01 c7 70 2a    note  A6(1760Hz)     dur 42
+  a219  01 1e 86 54    note  C7(2093Hz)     dur 84
+  a21d  01 c7 70 2a    note  A6(1760Hz)     dur 42
+  a221  01 79 64 2a    note  G6(1568Hz)     dur 42
+  a225  01 7d 54 54    note  E6(1318Hz)     dur 84
+  a229  01 79 64 54    note  G6(1568Hz)     dur 84
+  a22d  01 7d 54 54    note  E6(1318Hz)     dur 84
+  a231  01 1e 86 54    note  C7(2093Hz)     dur 84
+  a235  01 97 7e 3f    note  B6(1976Hz)     dur 63
+  a239  01 7d 54 0a    note  E6(1318Hz)     dur 10
+  a23d  01 79 64 0b    note  G6(1568Hz)     dur 11
+  a241  01 97 7e 2a    note  B6(1976Hz)     dur 42
+  a245  01 1e 86 69    note  C7(2093Hz)     dur 105
+  a249  01 8b 96 15    note  D7(2349Hz)     dur 21
+  a24d  01 fa a8 2a    note  E7(2637Hz)     dur 42
+  a251  01 c7 70 7e    note  A6(1760Hz)     dur 126
+  a255  01 1e 86 93    note  C7(2093Hz)     dur 147
+  a259  01 8b 96 15    note  D7(2349Hz)     dur 21
+  a25d  01 fa a8 54    note  E7(2637Hz)     dur 84
+  a261  01 79 64 54    note  G6(1568Hz)     dur 84
+  a265  01 83 59 69    note  F6(1397Hz)     dur 105
+  a269  01 79 64 15    note  G6(1568Hz)     dur 21
+  a26d  01 c7 70 15    note  A6(1760Hz)     dur 21
+  a271  01 83 59 15    note  F6(1397Hz)     dur 21
+  a275  01 7d 54 2a    note  E6(1318Hz)     dur 42
+  a279  01 0f 43 3f    note  C6(1046Hz)     dur 63
+  a27d  01 7d 54 15    note  E6(1318Hz)     dur 21
+  a281  01 83 59 2a    note  F6(1397Hz)     dur 42
+  a285  01 79 64 69    note  G6(1568Hz)     dur 105
+  a289  01 c7 70 15    note  A6(1760Hz)     dur 21
+  a28d  01 1e 86 15    note  C7(2093Hz)     dur 21
+  a291  01 8f e1 15    note  A7(3520Hz)     dur 21
+  a295  01 f3 c8 2a    note  G7(3136Hz)     dur 42
+  a299  01 fa a8 3f    note  E7(2637Hz)     dur 63
+  a29d  01 79 64 15    note  G6(1568Hz)     dur 21
+  a2a1  01 c7 70 15    note  A6(1760Hz)     dur 21
+  a2a5  01 fa a8 15    note  E7(2637Hz)     dur 21
+  a2a9  01 8b 96 2a    note  D7(2349Hz)     dur 42
+  a2ad  01 fa a8 7e    note  E7(2637Hz)     dur 126
+  a2b1  01 7d 54 a8    note  E6(1318Hz)     dur 168
+  a2b5  01 7d 54 2a    note  E6(1318Hz)     dur 42
+  a2b9  01 45 4b 15    note  D6(1175Hz)     dur 21
+  a2bd  01 0f 43 15    note  C6(1046Hz)     dur 21
+  a2c1  01 83 59 15    note  F6(1397Hz)     dur 21
+  a2c5  01 7d 54 15    note  E6(1318Hz)     dur 21
+  a2c9  01 c7 70 15    note  A6(1760Hz)     dur 21
+  a2cd  01 79 64 15    note  G6(1568Hz)     dur 21
+  a2d1  01 97 7e 54    note  B6(1976Hz)     dur 84
+  a2d5  01 c7 70 2a    note  A6(1760Hz)     dur 42
+  a2d9  01 c7 70 15    note  A6(1760Hz)     dur 21
+  a2dd  01 97 7e 15    note  B6(1976Hz)     dur 21
+  a2e1  01 1e 86 2a    note  C7(2093Hz)     dur 42
+  a2e5  01 c7 70 2a    note  A6(1760Hz)     dur 42
+  a2e9  01 1e 86 2a    note  C7(2093Hz)     dur 42
+  a2ed  01 8f e1 2a    note  A7(3520Hz)     dur 42
+  a2f1  01 f3 c8 54    note  G7(3136Hz)     dur 84
+  a2f5  01 fa a8 54    note  E7(2637Hz)     dur 84
+  a2f9  01 1e 86 a8    note  C7(2093Hz)     dur 168
+  a2fd  01 97 7e 2a    note  B6(1976Hz)     dur 42
+  a301  01 79 64 2a    note  G6(1568Hz)     dur 42
+  a305  01 7d 54 15    note  E6(1318Hz)     dur 21
+  a309  01 79 64 15    note  G6(1568Hz)     dur 21
+  a30d  01 97 7e 2a    note  B6(1976Hz)     dur 42
+  a311  01 1e 86 2a    note  C7(2093Hz)     dur 42
+  a315  01 79 64 2a    note  G6(1568Hz)     dur 42
+  a319  01 7d 54 15    note  E6(1318Hz)     dur 21
+  a31d  01 79 64 15    note  G6(1568Hz)     dur 21
+  a321  01 1e 86 2a    note  C7(2093Hz)     dur 42
+  a325  01 97 7e 15    note  B6(1976Hz)     dur 21
+  a329  01 79 64 15    note  G6(1568Hz)     dur 21
+  a32d  01 7d 54 2a    note  E6(1318Hz)     dur 42
+  a331  01 97 7e 15    note  B6(1976Hz)     dur 21
+  a335  01 79 64 15    note  G6(1568Hz)     dur 21
+  a339  01 7d 54 15    note  E6(1318Hz)     dur 21
+  a33d  01 79 64 0a    note  G6(1568Hz)     dur 10
+  a341  01 97 7e 0b    note  B6(1976Hz)     dur 11
+  a345  01 1e 86 3f    note  C7(2093Hz)     dur 63
+  a349  01 79 64 3f    note  G6(1568Hz)     dur 63
+  a34d  01 7d 54 2a    note  E6(1318Hz)     dur 42
+  a351  01 0f 43 7e    note  C6(1046Hz)     dur 126
+  a355  01 0f 43 15    note  C6(1046Hz)     dur 21
+  a359  01 45 4b 15    note  D6(1175Hz)     dur 21
+  a35d  01 7d 54 2a    note  E6(1318Hz)     dur 42
+  a361  01 0f 43 54    note  C6(1046Hz)     dur 84
+  a365  01 c7 70 2a    note  A6(1760Hz)     dur 42
+  a369  01 79 64 2a    note  G6(1568Hz)     dur 42
+  a36d  01 7d 54 54    note  E6(1318Hz)     dur 84
+  a371  01 7d 54 15    note  E6(1318Hz)     dur 21
+  a375  01 83 59 15    note  F6(1397Hz)     dur 21
+  a379  01 79 64 2a    note  G6(1568Hz)     dur 42
+  a37d  01 7d 54 54    note  E6(1318Hz)     dur 84
+  a381  01 97 7e 2a    note  B6(1976Hz)     dur 42
+  a385  01 79 64 54    note  G6(1568Hz)     dur 84
+  a389  01 fa a8 54    note  E7(2637Hz)     dur 84
+  a38d  01 8f e1 2a    note  A7(3520Hz)     dur 42
+  a391  01 f3 c8 54    note  G7(3136Hz)     dur 84
+  a395  01 06 b3 15    note  F7(2794Hz)     dur 21
+  a399  01 fa a8 15    note  E7(2637Hz)     dur 21
+  a39d  01 8b 96 15    note  D7(2349Hz)     dur 21
+  a3a1  01 fa a8 2a    note  E7(2637Hz)     dur 42
+  a3a5  01 1e 86 93    note  C7(2093Hz)     dur 147
+  a3a9  01 c7 70 a8    note  A6(1760Hz)     dur 168
+  a3ad  01 fa a8 7e    note  E7(2637Hz)     dur 126
+  a3b1  08 21 fe 01 0b 8f 6b cmd $08 repeat x1, back 479 bytes
+
+== song 0 voice 3  $a3b8-$a3b9   (byte 0 = $0c, skipped)
+  a3b9  10             cmd $10 voice silent
+
+== song 1 voice 1  $a3ba-$a52b   (byte 0 = $0c, skipped)
+  a3bb  10             cmd $10 voice silent
+  a3bc  09 0f 00 00 00 00 cmd $09 volume  start 15 limit 0 up 0 dn 0
+  a3c2  01 fe ff 3c    note  rest           dur 60
+  a3c6  0a f2 00       cmd $0a call  offset +242
+  a3c9  0a ef 00       cmd $0a call  offset +239
+  a3cc  0a ec 00       cmd $0a call  offset +236
+  a3cf  0a e9 00       cmd $0a call  offset +233
+  a3d2  0a f2 00       cmd $0a call  offset +242
+  a3d5  0a ef 00       cmd $0a call  offset +239
+  a3d8  0a 2e 00       cmd $0a call  offset +46
+  a3db  0a 78 00       cmd $0a call  offset +120
+  a3de  0a 75 00       cmd $0a call  offset +117
+  a3e1  0a e3 00       cmd $0a call  offset +227
+  a3e4  0a e0 00       cmd $0a call  offset +224
+  a3e7  0a dd 00       cmd $0a call  offset +221
+  a3ea  0a da 00       cmd $0a call  offset +218
+  a3ed  0a 66 00       cmd $0a call  offset +102
+  a3f0  0a 63 00       cmd $0a call  offset +99
+  a3f3  0a d1 00       cmd $0a call  offset +209
+  a3f6  0a ce 00       cmd $0a call  offset +206
+  a3f9  0a cb 00       cmd $0a call  offset +203
+  a3fc  0a c8 00       cmd $0a call  offset +200
+  a3ff  0a 07 00       cmd $0a call  offset +7
+  a402  0a 51 00       cmd $0a call  offset +81
+  a405  0a 4e 00       cmd $0a call  offset +78
+  a408  0c             cmd $0c return / end
+  a409  04 20          cmd $04 control $20 (saw)
+  a40b  03 5a 0f       cmd $03 AD=$5a SR=$0f
+  a40e  0a 24 00       cmd $0a call  offset +36
+  a411  01 30 0b 30    note  F3(175Hz)      dur 48
+  a415  01 4e 0d 30    note  G#3(208Hz)     dur 48
+  a419  01 c3 10 30    note  C4(262Hz)      dur 48
+  a41d  01 ef 13 30    note  D#4(311Hz)     dur 48
+  a421  01 da 0b 30    note  F#3(185Hz)     dur 48
+  a425  01 ef 0e 30    note  A#3(233Hz)     dur 48
+  a429  01 c3 11 30    note  C#4(277Hz)     dur 48
+  a42d  01 b5 17 30    note  F#4(370Hz)     dur 48
+  a431  0a 01 00       cmd $0a call  offset +1
+  a434  0c             cmd $0c return / end
+  a435  01 da 0b 30    note  F#3(185Hz)     dur 48
+  a439  01 ef 0e 30    note  A#3(233Hz)     dur 48
+  a43d  01 c3 11 30    note  C#4(277Hz)     dur 48
+  a441  01 b5 17 30    note  F#4(370Hz)     dur 48
+  a445  01 4e 0d 30    note  G#3(208Hz)     dur 48
+  a449  01 c3 10 30    note  C4(262Hz)      dur 48
+  a44d  01 ef 13 30    note  D#4(311Hz)     dur 48
+  a451  01 9c 1a 30    note  G#4(415Hz)     dur 48
+  a455  0c             cmd $0c return / end
+  a456  04 40          cmd $04 control $40 (pulse)
+  a458  07 00 04 00 07 05 00 05 00 00 cmd $07 pulse width $400 ..$700  [00 04 00 07 05 00 05 00 00]
+  a462  0a 14 00       cmd $0a call  offset +20
+  a465  01 30 0b 28    note  F3(175Hz)      dur 40
+  a469  01 fe ff 08    note  rest           dur 8
+  a46d  0a 09 00       cmd $0a call  offset +9
+  a470  01 18 0e 28    note  A3(220Hz)      dur 40
+  a474  01 fe ff 08    note  rest           dur 8
+  a478  0c             cmd $0c return / end
+  a479  03 18 0f       cmd $03 AD=$18 SR=$0f
+  a47c  01 ef 0e 0c    note  A#3(233Hz)     dur 12
+  a480  08 f5 ff 07 00 52 4f cmd $08 repeat x7, back 11 bytes
+  a487  01 c3 11 0c    note  C#4(277Hz)     dur 12
+  a48b  08 f5 ff 07 00 82 6c cmd $08 repeat x7, back 11 bytes
+  a492  01 ef 13 0c    note  D#4(311Hz)     dur 12
+  a496  08 f5 ff 03 00 46 00 cmd $08 repeat x3, back 11 bytes
+  a49d  03 49 a9       cmd $03 AD=$49 SR=$a9
+  a4a0  01 c3 11 10    note  C#4(277Hz)     dur 16
+  a4a4  01 fe ff 08    note  rest           dur 8
+  a4a8  03 18 0f       cmd $03 AD=$18 SR=$0f
+  a4ab  01 c3 10 0c    note  C4(262Hz)      dur 12
+  a4af  03 49 a9       cmd $03 AD=$49 SR=$a9
+  a4b2  01 ef 0e 28    note  A#3(233Hz)     dur 40
+  a4b6  01 fe ff 14    note  rest           dur 20
+  a4ba  0c             cmd $0c return / end
+  a4bb  01 fe ff 0c    note  rest           dur 12
+  a4bf  08 f5 ff 1f 00 00 00 cmd $08 repeat x31, back 11 bytes
+  a4c6  0c             cmd $0c return / end
+  a4c7  04 20          cmd $04 control $20 (saw)
+  a4c9  03 18 0f       cmd $03 AD=$18 SR=$0f
+  a4cc  01 c1 2c 18    note  F5(698Hz)      dur 24
+  a4d0  01 86 23 0c    note  C#5(554Hz)     dur 12
+  a4d4  01 c1 2c 18    note  F5(698Hz)      dur 24
+  a4d8  01 c1 2c 0c    note  F5(698Hz)      dur 12
+  a4dc  01 86 23 0c    note  C#5(554Hz)     dur 12
+  a4e0  01 c1 2c 0c    note  F5(698Hz)      dur 12
+  a4e4  01 86 23 18    note  C#5(554Hz)     dur 24
+  a4e8  01 df 1d 0c    note  A#4(466Hz)     dur 12
+  a4ec  01 86 23 18    note  C#5(554Hz)     dur 24
+  a4f0  01 86 23 0c    note  C#5(554Hz)     dur 12
+  a4f4  01 df 1d 0c    note  A#4(466Hz)     dur 12
+  a4f8  01 86 23 0c    note  C#5(554Hz)     dur 12
+  a4fc  01 df 27 18    note  D#5(622Hz)     dur 24
+  a500  01 87 21 0c    note  C5(523Hz)      dur 12
+  a504  01 df 27 18    note  D#5(622Hz)     dur 24
+  a508  01 df 27 0c    note  D#5(622Hz)     dur 12
+  a50c  01 87 21 0c    note  C5(523Hz)      dur 12
+  a510  01 df 27 0c    note  D#5(622Hz)     dur 12
+  a514  01 87 21 18    note  C5(523Hz)      dur 24
+  a518  01 9c 1a 0c    note  G#4(415Hz)     dur 12
+  a51c  01 87 21 18    note  C5(523Hz)      dur 24
+  a520  01 87 21 0c    note  C5(523Hz)      dur 12
+  a524  01 9c 1a 0c    note  G#4(415Hz)     dur 12
+  a528  01 87 21 0c    note  C5(523Hz)      dur 12
+
+== song 1 voice 2  $a52c-$a60f   (byte 0 = $0c, skipped)
+  a52d  10             cmd $10 voice silent
+  a52e  06 10 02 b4 00 00 00 00 cmd $06 filter  mode/vol $10 res/route $02 cutoff 180..0 up 0 dn 0 (flag 0)
+  a536  01 fe ff 3c    note  rest           dur 60
+  a53a  0a 7e ff       cmd $0a call  offset -130
+  a53d  0a 7b ff       cmd $0a call  offset -133
+  a540  0a 4f 00       cmd $0a call  offset +79
+  a543  0a 4c 00       cmd $0a call  offset +76
+  a546  0a 49 00       cmd $0a call  offset +73
+  a549  0a 46 00       cmd $0a call  offset +70
+  a54c  0a 7f 00       cmd $0a call  offset +127
+  a54f  0a 40 00       cmd $0a call  offset +64
+  a552  0a 3d 00       cmd $0a call  offset +61
+  a555  0a 3a 00       cmd $0a call  offset +58
+  a558  0a 37 00       cmd $0a call  offset +55
+  a55b  0a 34 00       cmd $0a call  offset +52
+  a55e  0a 31 00       cmd $0a call  offset +49
+  a561  0a 2e 00       cmd $0a call  offset +46
+  a564  0a 2b 00       cmd $0a call  offset +43
+  a567  0a 28 00       cmd $0a call  offset +40
+  a56a  0a 25 00       cmd $0a call  offset +37
+  a56d  0a 22 00       cmd $0a call  offset +34
+  a570  0a 1f 00       cmd $0a call  offset +31
+  a573  0a 1c 00       cmd $0a call  offset +28
+  a576  0a 19 00       cmd $0a call  offset +25
+  a579  0a 16 00       cmd $0a call  offset +22
+  a57c  0a 13 00       cmd $0a call  offset +19
+  a57f  0a 4c 00       cmd $0a call  offset +76
+  a582  0a 0d 00       cmd $0a call  offset +13
+  a585  0a 0a 00       cmd $0a call  offset +10
+  a588  0a 07 00       cmd $0a call  offset +7
+  a58b  0a 04 00       cmd $0a call  offset +4
+  a58e  03 29 09       cmd $03 AD=$29 SR=$09
+  a591  0c             cmd $0c return / end
+  a592  04 40          cmd $04 control $40 (pulse)
+  a594  07 00 05 00 0b 19 00 19 00 00 cmd $07 pulse width $500 ..$b00  [00 05 00 0b 19 00 19 00 00]
+  a59e  03 29 0f       cmd $03 AD=$29 SR=$0f
+  a5a1  01 77 07 0c    note  A#2(116Hz)     dur 12
+  a5a5  08 f5 ff 07 72 00 02 cmd $08 repeat x7, back 11 bytes
+  a5ac  01 ed 05 0c    note  F#2(92Hz)      dur 12
+  a5b0  08 f5 ff 07 d7 04 25 cmd $08 repeat x7, back 11 bytes
+  a5b7  01 a7 06 0c    note  G#2(104Hz)     dur 12
+  a5bb  08 f5 ff 07 d2 00 74 cmd $08 repeat x7, back 11 bytes
+  a5c2  01 98 05 0c    note  F2(87Hz)       dur 12
+  a5c6  08 f5 ff 07 04 00 9f cmd $08 repeat x7, back 11 bytes
+  a5cd  0c             cmd $0c return / end
+  a5ce  04 40          cmd $04 control $40 (pulse)
+  a5d0  07 00 05 00 0b 19 00 19 00 00 cmd $07 pulse width $500 ..$b00  [00 05 00 0b 19 00 19 00 00]
+  a5da  03 29 0f       cmd $03 AD=$29 SR=$0f
+  a5dd  0a 1a 00       cmd $0a call  offset +26
+  a5e0  01 98 05 0c    note  F2(87Hz)       dur 12
+  a5e4  08 f5 ff 0f 97 00 f5 cmd $08 repeat x15, back 11 bytes
+  a5eb  01 ed 05 0c    note  F#2(92Hz)      dur 12
+  a5ef  08 f5 ff 0f 16 00 19 cmd $08 repeat x15, back 11 bytes
+  a5f6  0a 01 00       cmd $0a call  offset +1
+  a5f9  0c             cmd $0c return / end
+  a5fa  01 ed 05 0c    note  F#2(92Hz)      dur 12
+  a5fe  08 f5 ff 0f 26 00 a1 cmd $08 repeat x15, back 11 bytes
+  a605  01 a7 06 0c    note  G#2(104Hz)     dur 12
+  a609  08 f5 ff 0f 00 00 46 cmd $08 repeat x15, back 11 bytes
+
+== song 1 voice 3  $a610-$a7dd   (byte 0 = $0c, skipped)
+  a611  10             cmd $10 voice silent
+  a612  01 fe ff 3c    note  rest           dur 60
+  a616  0a 71 00       cmd $0a call  offset +113
+  a619  0a 6e 00       cmd $0a call  offset +110
+  a61c  0a 6b 00       cmd $0a call  offset +107
+  a61f  0a 68 00       cmd $0a call  offset +104
+  a622  0a 65 00       cmd $0a call  offset +101
+  a625  0a 62 00       cmd $0a call  offset +98
+  a628  0a 90 fe       cmd $0a call  offset -368
+  a62b  0a 8d fe       cmd $0a call  offset -371
+  a62e  0a 8a fe       cmd $0a call  offset -374
+  a631  0a 1f 00       cmd $0a call  offset +31
+  a634  0a 1c 00       cmd $0a call  offset +28
+  a637  0a 19 00       cmd $0a call  offset +25
+  a63a  0a 16 00       cmd $0a call  offset +22
+  a63d  0a b8 00       cmd $0a call  offset +184
+  a640  0a b5 00       cmd $0a call  offset +181
+  a643  0a 18 01       cmd $0a call  offset +280
+  a646  0a af 00       cmd $0a call  offset +175
+  a649  0a ac 00       cmd $0a call  offset +172
+  a64c  0a 46 01       cmd $0a call  offset +326
+  a64f  0a 0c 01       cmd $0a call  offset +268
+  a652  0c             cmd $0c return / end
+  a653  04 40          cmd $04 control $40 (pulse)
+  a655  07 64 00 00 02 07 00 07 00 00 cmd $07 pulse width $064 ..$200  [64 00 00 02 07 00 07 00 00]
+  a65f  03 18 0f       cmd $03 AD=$18 SR=$0f
+  a662  01 0c 47 0c    note  C#6(1109Hz)    dur 12
+  a666  01 0f 43 0c    note  C6(1046Hz)     dur 12
+  a66a  01 be 3b 0c    note  A#5(932Hz)     dur 12
+  a66e  01 0f 43 0c    note  C6(1046Hz)     dur 12
+  a672  01 be 3b 0c    note  A#5(932Hz)     dur 12
+  a676  01 0f 43 0c    note  C6(1046Hz)     dur 12
+  a67a  01 0c 47 0c    note  C#6(1109Hz)    dur 12
+  a67e  01 be 3b 0c    note  A#5(932Hz)     dur 12
+  a682  08 d9 ff 03 f8 9e 00 cmd $08 repeat x3, back 39 bytes
+  a689  0c             cmd $0c return / end
+  a68a  04 20          cmd $04 control $20 (saw)
+  a68c  03 05 0f       cmd $03 AD=$05 SR=$0f
+  a68f  01 77 07 18    note  A#2(116Hz)     dur 24
+  a693  01 e1 08 0c    note  C#3(139Hz)     dur 12
+  a697  01 61 08 0c    note  C3(131Hz)      dur 12
+  a69b  01 77 07 0c    note  A#2(116Hz)     dur 12
+  a69f  01 e1 08 0c    note  C#3(139Hz)     dur 12
+  a6a3  01 61 08 0c    note  C3(131Hz)      dur 12
+  a6a7  01 77 07 0c    note  A#2(116Hz)     dur 12
+  a6ab  01 ed 05 18    note  F#2(92Hz)      dur 24
+  a6af  01 77 07 0c    note  A#2(116Hz)     dur 12
+  a6b3  01 a7 06 0c    note  G#2(104Hz)     dur 12
+  a6b7  01 ed 05 0c    note  F#2(92Hz)      dur 12
+  a6bb  01 c3 11 0c    note  C#4(277Hz)     dur 12
+  a6bf  01 ed 05 0c    note  F#2(92Hz)      dur 12
+  a6c3  01 77 07 0c    note  A#2(116Hz)     dur 12
+  a6c7  01 a7 06 18    note  G#2(104Hz)     dur 24
+  a6cb  01 77 07 0c    note  A#2(116Hz)     dur 12
+  a6cf  01 a7 06 0c    note  G#2(104Hz)     dur 12
+  a6d3  01 ed 05 0c    note  F#2(92Hz)      dur 12
+  a6d7  01 77 07 0c    note  A#2(116Hz)     dur 12
+  a6db  01 a7 06 18    note  G#2(104Hz)     dur 24
+  a6df  01 98 05 0c    note  F2(87Hz)       dur 12
+  a6e3  01 98 05 0c    note  F2(87Hz)       dur 12
+  a6e7  01 77 07 0c    note  A#2(116Hz)     dur 12
+  a6eb  01 a7 06 0c    note  G#2(104Hz)     dur 12
+  a6ef  01 98 05 0c    note  F2(87Hz)       dur 12
+  a6f3  01 0c 07 24    note  A2(110Hz)      dur 36
+  a6f7  0c             cmd $0c return / end
+  a6f8  04 20          cmd $04 control $20 (saw)
+  a6fa  03 1a 0e       cmd $03 AD=$1a SR=$0e
+  a6fd  01 ef 0e 0c    note  A#3(233Hz)     dur 12
+  a701  01 ef 0e 0c    note  A#3(233Hz)     dur 12
+  a705  01 ef 0e 0c    note  A#3(233Hz)     dur 12
+  a709  01 ef 0e 0c    note  A#3(233Hz)     dur 12
+  a70d  01 ef 0e 18    note  A#3(233Hz)     dur 24
+  a711  01 ef 0e 78    note  A#3(233Hz)     dur 120
+  a715  01 4e 0d 0c    note  G#3(208Hz)     dur 12
+  a719  01 4e 0d 0c    note  G#3(208Hz)     dur 12
+  a71d  01 4e 0d 0c    note  G#3(208Hz)     dur 12
+  a721  01 4e 0d 0c    note  G#3(208Hz)     dur 12
+  a725  01 4e 0d 18    note  G#3(208Hz)     dur 24
+  a729  01 4e 0d 0c    note  G#3(208Hz)     dur 12
+  a72d  01 30 0b 6c    note  F3(175Hz)      dur 108
+  a731  01 ef 0e 18    note  A#3(233Hz)     dur 24
+  a735  01 ef 0e 0c    note  A#3(233Hz)     dur 12
+  a739  01 ef 0e 0c    note  A#3(233Hz)     dur 12
+  a73d  01 ef 0e 18    note  A#3(233Hz)     dur 24
+  a741  01 ef 0e 18    note  A#3(233Hz)     dur 24
+  a745  01 da 0b 18    note  F#3(185Hz)     dur 24
+  a749  01 da 0b 18    note  F#3(185Hz)     dur 24
+  a74d  01 ef 0e 18    note  A#3(233Hz)     dur 24
+  a751  01 c3 11 18    note  C#4(277Hz)     dur 24
+  a755  01 c3 11 30    note  C#4(277Hz)     dur 48
+  a759  01 c3 10 90    note  C4(262Hz)      dur 144
+  a75d  0c             cmd $0c return / end
+  a75e  04 20          cmd $04 control $20 (saw)
+  a760  03 1a 0e       cmd $03 AD=$1a SR=$0e
+  a763  0a 1a 00       cmd $0a call  offset +26
+  a766  01 c3 10 c0    note  C4(262Hz)      dur 192
+  a76a  0a 13 00       cmd $0a call  offset +19
+  a76d  01 ef 13 c0    note  D#4(311Hz)     dur 192
+  a771  0a 0c 00       cmd $0a call  offset +12
+  a774  01 c3 10 c0    note  C4(262Hz)      dur 192
+  a778  0a 05 00       cmd $0a call  offset +5
+  a77b  01 c3 10 c0    note  C4(262Hz)      dur 192
+  a77f  0c             cmd $0c return / end
+  a780  01 ef 0e 0c    note  A#3(233Hz)     dur 12
+  a784  01 c3 10 0c    note  C4(262Hz)      dur 12
+  a788  01 c3 11 78    note  C#4(277Hz)     dur 120
+  a78c  01 c3 11 18    note  C#4(277Hz)     dur 24
+  a790  01 c3 11 18    note  C#4(277Hz)     dur 24
+  a794  0c             cmd $0c return / end
+  a795  04 20          cmd $04 control $20 (saw)
+  a797  03 1a 0e       cmd $03 AD=$1a SR=$0e
+  a79a  01 c3 11 18    note  C#4(277Hz)     dur 24
+  a79e  08 f5 ff 07 8b d4 04 cmd $08 repeat x7, back 11 bytes
+  a7a5  01 c3 10 a8    note  C4(262Hz)      dur 168
+  a7a9  01 c3 10 18    note  C4(262Hz)      dur 24
+  a7ad  08 f5 ff 05 26 9f 08 cmd $08 repeat x5, back 11 bytes
+  a7b4  01 c3 11 18    note  C#4(277Hz)     dur 24
+  a7b8  01 ef 13 18    note  D#4(311Hz)     dur 24
+  a7bc  01 c3 10 18    note  C4(262Hz)      dur 24
+  a7c0  01 c3 11 c0    note  C#4(277Hz)     dur 192
+  a7c4  01 c3 11 18    note  C#4(277Hz)     dur 24
+  a7c8  08 f5 ff 07 00 81 cb cmd $08 repeat x7, back 11 bytes
+  a7cf  01 ef 13 18    note  D#4(311Hz)     dur 24
+  a7d3  08 f5 ff 03 01 a8 28 cmd $08 repeat x3, back 11 bytes
+  a7da  01 fe ff 60    note  rest           dur 96
+
+== song 2 voice 1  $a7de-$a8d8   (byte 0 = $0c, skipped)
+  a7df  10             cmd $10 voice silent
+  a7e0  09 0f 00 00 00 00 cmd $09 volume  start 15 limit 0 up 0 dn 0
+  a7e6  04 20          cmd $04 control $20 (saw)
+  a7e8  03 1a 0a       cmd $03 AD=$1a SR=$0a
+  a7eb  06 10 f1 64 ff 2d 2d 00 cmd $06 filter  mode/vol $10 res/route $f1 cutoff 100..255 up 45 dn 45 (flag 0)
+  a7f3  01 fe ff 3c    note  rest           dur 60
+  a7f7  01 fe ff d2    note  rest           dur 210
+  a7fb  01 fe ff 10    note  rest           dur 16
+  a7ff  01 fe ff ff    note  rest           dur 255
+  a803  01 fe ff ff    note  rest           dur 255
+  a807  0a 0c 00       cmd $0a call  offset +12
+  a80a  01 1e 19 30    note  G4(392Hz)      dur 48
+  a80e  0a 05 00       cmd $0a call  offset +5
+  a811  01 c3 10 30    note  C4(262Hz)      dur 48
+  a815  0c             cmd $0c return / end
+  a816  01 60 16 08    note  F4(349Hz)      dur 8
+  a81a  01 1e 19 08    note  G4(392Hz)      dur 8
+  a81e  01 9c 1a 08    note  G#4(415Hz)     dur 8
+  a822  01 60 16 08    note  F4(349Hz)      dur 8
+  a826  01 1e 19 58    note  G4(392Hz)      dur 88
+  a82a  01 60 16 08    note  F4(349Hz)      dur 8
+  a82e  01 1e 19 08    note  G4(392Hz)      dur 8
+  a832  01 9c 1a 08    note  G#4(415Hz)     dur 8
+  a836  01 60 16 08    note  F4(349Hz)      dur 8
+  a83a  01 1e 19 10    note  G4(392Hz)      dur 16
+  a83e  01 9c 1a 08    note  G#4(415Hz)     dur 8
+  a842  01 1e 19 50    note  G4(392Hz)      dur 80
+  a846  01 60 16 08    note  F4(349Hz)      dur 8
+  a84a  01 1e 19 08    note  G4(392Hz)      dur 8
+  a84e  01 9c 1a 08    note  G#4(415Hz)     dur 8
+  a852  01 60 16 08    note  F4(349Hz)      dur 8
+  a856  01 1e 19 58    note  G4(392Hz)      dur 88
+  a85a  01 60 16 08    note  F4(349Hz)      dur 8
+  a85e  01 1e 19 08    note  G4(392Hz)      dur 8
+  a862  01 9c 1a 08    note  G#4(415Hz)     dur 8
+  a866  01 60 16 08    note  F4(349Hz)      dur 8
+  a86a  01 1e 19 10    note  G4(392Hz)      dur 16
+  a86e  01 9c 1a 08    note  G#4(415Hz)     dur 8
+  a872  01 1e 19 50    note  G4(392Hz)      dur 80
+  a876  08 99 ff 01 26 19 81 cmd $08 repeat x1, back 103 bytes
+  a87d  01 9c 1a 08    note  G#4(415Hz)     dur 8
+  a881  01 df 1d 08    note  A#4(466Hz)     dur 8
+  a885  01 87 21 30    note  C5(523Hz)      dur 48
+  a889  01 df 1d 08    note  A#4(466Hz)     dur 8
+  a88d  01 9c 1a 08    note  G#4(415Hz)     dur 8
+  a891  01 1e 19 30    note  G4(392Hz)      dur 48
+  a895  01 60 16 08    note  F4(349Hz)      dur 8
+  a899  01 1e 19 08    note  G4(392Hz)      dur 8
+  a89d  01 9c 1a 30    note  G#4(415Hz)     dur 48
+  a8a1  01 1e 19 08    note  G4(392Hz)      dur 8
+  a8a5  01 60 16 08    note  F4(349Hz)      dur 8
+  a8a9  01 ef 13 30    note  D#4(311Hz)     dur 48
+  a8ad  01 c3 11 08    note  C#4(277Hz)     dur 8
+  a8b1  01 ef 13 08    note  D#4(311Hz)     dur 8
+  a8b5  01 60 16 30    note  F4(349Hz)      dur 48
+  a8b9  01 ef 13 08    note  D#4(311Hz)     dur 8
+  a8bd  01 c3 11 08    note  C#4(277Hz)     dur 8
+  a8c1  01 c3 10 30    note  C4(262Hz)      dur 48
+  a8c5  01 c3 11 08    note  C#4(277Hz)     dur 8
+  a8c9  01 ef 13 08    note  D#4(311Hz)     dur 8
+  a8cd  01 d1 12 30    note  D4(294Hz)      dur 48
+  a8d1  01 ef 13 08    note  D#4(311Hz)     dur 8
+  a8d5  01 60 16 08    note  F4(349Hz)      dur 8
+
+== song 2 voice 2  $a8d9-$a9d0   (byte 0 = $0c, skipped)
+  a8da  10             cmd $10 voice silent
+  a8db  04 40          cmd $04 control $40 (pulse)
+  a8dd  03 18 0f       cmd $03 AD=$18 SR=$0f
+  a8e0  07 00 08 00 00 00 00 00 00 00 cmd $07 pulse width $800 ..$000  [00 08 00 00 00 00 00 00 00]
+  a8ea  01 fe ff 3c    note  rest           dur 60
+  a8ee  01 fe ff 11    note  rest           dur 17
+  a8f2  01 fe ff ff    note  rest           dur 255
+  a8f6  0a 35 00       cmd $0a call  offset +53
+  a8f9  0a 32 00       cmd $0a call  offset +50
+  a8fc  0a 2f 00       cmd $0a call  offset +47
+  a8ff  0a 40 00       cmd $0a call  offset +64
+  a902  0a 51 00       cmd $0a call  offset +81
+  a905  0a 3a 00       cmd $0a call  offset +58
+  a908  0a 5f 00       cmd $0a call  offset +95
+  a90b  0a 69 00       cmd $0a call  offset +105
+  a90e  0a 73 00       cmd $0a call  offset +115
+  a911  0a 7d 00       cmd $0a call  offset +125
+  a914  0a 87 00       cmd $0a call  offset +135
+  a917  0a 91 00       cmd $0a call  offset +145
+  a91a  0a 9b 00       cmd $0a call  offset +155
+  a91d  0a a5 00       cmd $0a call  offset +165
+  a920  08 d5 ff 01 d4 04 d1 cmd $08 repeat x1, back 43 bytes
+  a927  0a 9b 00       cmd $0a call  offset +155
+  a92a  0a 98 00       cmd $0a call  offset +152
+  a92d  0c             cmd $0c return / end
+  a92e  01 30 0b 08    note  F3(175Hz)      dur 8
+  a932  01 61 08 18    note  C3(131Hz)      dur 24
+  a936  01 61 08 20    note  C3(131Hz)      dur 32
+  a93a  08 ed ff 03 04 d1 c2 cmd $08 repeat x3, back 19 bytes
+  a941  0c             cmd $0c return / end
+  a942  01 c3 11 08    note  C#4(277Hz)     dur 8
+  a946  01 4e 0d 18    note  G#3(208Hz)     dur 24
+  a94a  01 4e 0d 20    note  G#3(208Hz)     dur 32
+  a94e  08 ed ff 03 b5 f8 20 cmd $08 repeat x3, back 19 bytes
+  a955  0c             cmd $0c return / end
+  a956  01 60 16 08    note  F4(349Hz)      dur 8
+  a95a  01 c3 10 18    note  C4(262Hz)      dur 24
+  a95e  01 c3 10 20    note  C4(262Hz)      dur 32
+  a962  08 ed ff 03 2e 20 9f cmd $08 repeat x3, back 19 bytes
+  a969  0c             cmd $0c return / end
+  a96a  01 60 16 08    note  F4(349Hz)      dur 8
+  a96e  01 c3 10 18    note  C4(262Hz)      dur 24
+  a972  01 c3 10 20    note  C4(262Hz)      dur 32
+  a976  0c             cmd $0c return / end
+  a977  01 ef 13 08    note  D#4(311Hz)     dur 8
+  a97b  01 ef 0e 18    note  A#3(233Hz)     dur 24
+  a97f  01 ef 0e 20    note  A#3(233Hz)     dur 32
+  a983  0c             cmd $0c return / end
+  a984  01 c3 11 08    note  C#4(277Hz)     dur 8
+  a988  01 4e 0d 18    note  G#3(208Hz)     dur 24
+  a98c  01 4e 0d 20    note  G#3(208Hz)     dur 32
+  a990  0c             cmd $0c return / end
+  a991  01 c3 10 08    note  C4(262Hz)      dur 8
+  a995  01 8f 0c 18    note  G3(196Hz)      dur 24
+  a999  01 8f 0c 20    note  G3(196Hz)      dur 32
+  a99d  0c             cmd $0c return / end
+  a99e  01 ef 0e 08    note  A#3(233Hz)     dur 8
+  a9a2  01 30 0b 18    note  F3(175Hz)      dur 24
+  a9a6  01 30 0b 20    note  F3(175Hz)      dur 32
+  a9aa  0c             cmd $0c return / end
+  a9ab  01 4e 0d 08    note  G#3(208Hz)     dur 8
+  a9af  01 f7 09 18    note  D#3(156Hz)     dur 24
+  a9b3  01 f7 09 20    note  D#3(156Hz)     dur 32
+  a9b7  0c             cmd $0c return / end
+  a9b8  01 8f 0c 08    note  G3(196Hz)      dur 8
+  a9bc  01 68 09 18    note  D3(147Hz)      dur 24
+  a9c0  01 68 09 20    note  D3(147Hz)      dur 32
+  a9c4  0c             cmd $0c return / end
+  a9c5  01 30 0b 08    note  F3(175Hz)      dur 8
+  a9c9  01 61 08 18    note  C3(131Hz)      dur 24
+  a9cd  01 61 08 20    note  C3(131Hz)      dur 32
+
+== song 2 voice 3  $a9d1-$aaaa   (byte 0 = $0c, skipped)
+  a9d2  10             cmd $10 voice silent
+  a9d3  04 40          cmd $04 control $40 (pulse)
+  a9d5  03 18 0d       cmd $03 AD=$18 SR=$0d
+  a9d8  07 00 06 00 00 00 00 00 00 00 cmd $07 pulse width $600 ..$000  [00 06 00 00 00 00 00 00 00]
+  a9e2  01 fe ff 3c    note  rest           dur 60
+  a9e6  0a 3f 00       cmd $0a call  offset +63
+  a9e9  0a 3c 00       cmd $0a call  offset +60
+  a9ec  0a 39 00       cmd $0a call  offset +57
+  a9ef  0a 36 00       cmd $0a call  offset +54
+  a9f2  0a 3f 00       cmd $0a call  offset +63
+  a9f5  0a 48 00       cmd $0a call  offset +72
+  a9f8  0a 39 00       cmd $0a call  offset +57
+  a9fb  0a 4e 00       cmd $0a call  offset +78
+  a9fe  0a 57 00       cmd $0a call  offset +87
+  aa01  0a 60 00       cmd $0a call  offset +96
+  aa04  0a 69 00       cmd $0a call  offset +105
+  aa07  0a 72 00       cmd $0a call  offset +114
+  aa0a  0a 7b 00       cmd $0a call  offset +123
+  aa0d  0a 84 00       cmd $0a call  offset +132
+  aa10  0a 8d 00       cmd $0a call  offset +141
+  aa13  08 d5 ff 01 00 00 00 cmd $08 repeat x1, back 43 bytes
+  aa1a  0a 83 00       cmd $0a call  offset +131
+  aa1d  0a 80 00       cmd $0a call  offset +128
+  aa20  01 98 05 08    note  F2(87Hz)       dur 8
+  aa24  03 18 08       cmd $03 AD=$18 SR=$08
+  aa27  0c             cmd $0c return / end
+  aa28  01 98 05 08    note  F2(87Hz)       dur 8
+  aa2c  08 f5 ff 1f 20 f5 9e cmd $08 repeat x31, back 11 bytes
+  aa33  0c             cmd $0c return / end
+  aa34  01 e1 08 08    note  C#3(139Hz)     dur 8
+  aa38  08 f5 ff 1f ae 40 d1 cmd $08 repeat x31, back 11 bytes
+  aa3f  0c             cmd $0c return / end
+  aa40  01 30 0b 08    note  F3(175Hz)      dur 8
+  aa44  08 f5 ff 1f d0 ec 40 cmd $08 repeat x31, back 11 bytes
+  aa4b  0c             cmd $0c return / end
+  aa4c  01 30 0b 08    note  F3(175Hz)      dur 8
+  aa50  08 f5 ff 07 f5 52 e3 cmd $08 repeat x7, back 11 bytes
+  aa57  0c             cmd $0c return / end
+  aa58  01 f7 09 08    note  D#3(156Hz)     dur 8
+  aa5c  08 f5 ff 07 00 00 e8 cmd $08 repeat x7, back 11 bytes
+  aa63  0c             cmd $0c return / end
+  aa64  01 e1 08 08    note  C#3(139Hz)     dur 8
+  aa68  08 f5 ff 07 52 0f af cmd $08 repeat x7, back 11 bytes
+  aa6f  0c             cmd $0c return / end
+  aa70  01 61 08 08    note  C3(131Hz)      dur 8
+  aa74  08 f5 ff 07 8a cd 00 cmd $08 repeat x7, back 11 bytes
+  aa7b  0c             cmd $0c return / end
+  aa7c  01 77 07 08    note  A#2(116Hz)     dur 8
+  aa80  08 f5 ff 07 25 c3 04 cmd $08 repeat x7, back 11 bytes
+  aa87  0c             cmd $0c return / end
+  aa88  01 a7 06 08    note  G#2(104Hz)     dur 8
+  aa8c  08 f5 ff 07 22 b5 68 cmd $08 repeat x7, back 11 bytes
+  aa93  0c             cmd $0c return / end
+  aa94  01 47 06 08    note  G2(98Hz)       dur 8
+  aa98  08 f5 ff 07 22 b5 60 cmd $08 repeat x7, back 11 bytes
+  aa9f  0c             cmd $0c return / end
+  aaa0  01 98 05 08    note  F2(87Hz)       dur 8
+  aaa4  08 f5 ff 07 8f f5 8a cmd $08 repeat x7, back 11 bytes
+
+== song 3 voice 1  $aaab-$abb8   (byte 0 = $0c, skipped)
+  aaac  10             cmd $10 voice silent
+  aaad  09 0f 00 00 00 00 cmd $09 volume  start 15 limit 0 up 0 dn 0
+  aab3  04 40          cmd $04 control $40 (pulse)
+  aab5  03 18 0b       cmd $03 AD=$18 SR=$0b
+  aab8  07 00 07 00 00 00 00 00 00 00 cmd $07 pulse width $700 ..$000  [00 07 00 00 00 00 00 00 00]
+  aac2  01 fe ff 3c    note  rest           dur 60
+  aac6  01 fe ff 0c    note  rest           dur 12
+  aaca  01 31 1c 18    note  A4(440Hz)      dur 24
+  aace  01 a5 1f 18    note  B4(494Hz)      dur 24
+  aad2  01 1e 19 0c    note  G4(392Hz)      dur 12
+  aad6  01 31 1c 18    note  A4(440Hz)      dur 24
+  aada  01 87 21 18    note  C5(523Hz)      dur 24
+  aade  01 a2 25 18    note  D5(587Hz)      dur 24
+  aae2  01 a5 1f 0c    note  B4(494Hz)      dur 12
+  aae6  01 87 21 18    note  C5(523Hz)      dur 24
+  aaea  01 31 1c 18    note  A4(440Hz)      dur 24
+  aaee  01 a5 1f 18    note  B4(494Hz)      dur 24
+  aaf2  01 1e 19 0c    note  G4(392Hz)      dur 12
+  aaf6  01 31 1c 18    note  A4(440Hz)      dur 24
+  aafa  01 87 21 18    note  C5(523Hz)      dur 24
+  aafe  01 a2 25 18    note  D5(587Hz)      dur 24
+  ab02  01 a5 1f 0c    note  B4(494Hz)      dur 12
+  ab06  01 87 21 18    note  C5(523Hz)      dur 24
+  ab0a  01 a5 1f 0c    note  B4(494Hz)      dur 12
+  ab0e  08 b1 ff 01 01 08 f5 cmd $08 repeat x1, back 79 bytes
+  ab15  0a 89 00       cmd $0a call  offset +137
+  ab18  01 31 1c 0c    note  A4(440Hz)      dur 12
+  ab1c  0a 82 00       cmd $0a call  offset +130
+  ab1f  01 a5 1f 0c    note  B4(494Hz)      dur 12
+  ab23  0a 7b 00       cmd $0a call  offset +123
+  ab26  01 1e 19 0c    note  G4(392Hz)      dur 12
+  ab2a  01 31 1c 0c    note  A4(440Hz)      dur 12
+  ab2e  0a 70 00       cmd $0a call  offset +112
+  ab31  01 87 21 0c    note  C5(523Hz)      dur 12
+  ab35  0a 69 00       cmd $0a call  offset +105
+  ab38  01 a2 25 0c    note  D5(587Hz)      dur 12
+  ab3c  0a 62 00       cmd $0a call  offset +98
+  ab3f  01 a5 1f 0c    note  B4(494Hz)      dur 12
+  ab43  01 87 21 0c    note  C5(523Hz)      dur 12
+  ab47  0a 57 00       cmd $0a call  offset +87
+  ab4a  01 31 1c 0c    note  A4(440Hz)      dur 12
+  ab4e  0a 50 00       cmd $0a call  offset +80
+  ab51  01 a5 1f 0c    note  B4(494Hz)      dur 12
+  ab55  0a 49 00       cmd $0a call  offset +73
+  ab58  01 1e 19 0c    note  G4(392Hz)      dur 12
+  ab5c  01 31 1c 0c    note  A4(440Hz)      dur 12
+  ab60  0a 3e 00       cmd $0a call  offset +62
+  ab63  01 87 21 0c    note  C5(523Hz)      dur 12
+  ab67  0a 37 00       cmd $0a call  offset +55
+  ab6a  01 a2 25 0c    note  D5(587Hz)      dur 12
+  ab6e  0a 30 00       cmd $0a call  offset +48
+  ab71  01 a5 1f 0c    note  B4(494Hz)      dur 12
+  ab75  01 87 21 0c    note  C5(523Hz)      dur 12
+  ab79  0a 25 00       cmd $0a call  offset +37
+  ab7c  01 a5 1f 0c    note  B4(494Hz)      dur 12
+  ab80  0a 1e 00       cmd $0a call  offset +30
+  ab83  08 8e ff 16 8c d4 04 cmd $08 repeat x22, back 114 bytes
+  ab8a  01 31 1c 0c    note  A4(440Hz)      dur 12
+  ab8e  0a 10 00       cmd $0a call  offset +16
+  ab91  01 a5 1f 0c    note  B4(494Hz)      dur 12
+  ab95  0a 09 00       cmd $0a call  offset +9
+  ab98  01 1e 19 0c    note  G4(392Hz)      dur 12
+  ab9c  01 31 1c 0c    note  A4(440Hz)      dur 12
+  aba0  0c             cmd $0c return / end
+  aba1  07 00 07 00 00 00 00 00 00 00 cmd $07 pulse width $700 ..$000  [00 07 00 00 00 00 00 00 00]
+  abab  01 1f 15 0c    note  E4(330Hz)      dur 12
+  abaf  07 00 04 00 06 2b 00 2b 00 00 cmd $07 pulse width $400 ..$600  [00 04 00 06 2b 00 2b 00 00]
+
+== song 3 voice 2  $abb9-$ad13   (byte 0 = $0c, skipped)
+  abba  06 00 00 00 00 00 00 00 cmd $06 filter  mode/vol $00 res/route $00 cutoff 0..0 up 0 dn 0 (flag 0)
+  abc2  10             cmd $10 voice silent
+  abc3  04 40          cmd $04 control $40 (pulse)
+  abc5  03 18 0f       cmd $03 AD=$18 SR=$0f
+  abc8  07 00 07 00 00 00 00 00 00 00 cmd $07 pulse width $700 ..$000  [00 07 00 00 00 00 00 00 00]
+  abd2  01 fe ff 3c    note  rest           dur 60
+  abd6  01 1f 15 18    note  E4(330Hz)      dur 24
+  abda  01 1f 15 18    note  E4(330Hz)      dur 24
+  abde  01 1f 15 24    note  E4(330Hz)      dur 36
+  abe2  01 1f 15 18    note  E4(330Hz)      dur 24
+  abe6  01 1f 15 18    note  E4(330Hz)      dur 24
+  abea  01 1f 15 24    note  E4(330Hz)      dur 36
+  abee  08 ed ff 02 2f 01 a8 cmd $08 repeat x2, back 19 bytes
+  abf5  01 1f 15 18    note  E4(330Hz)      dur 24
+  abf9  08 d6 ff 01 cb 01 cd cmd $08 repeat x1, back 42 bytes
+  ac00  01 fe ff c8    note  rest           dur 200
+  ac04  01 fe ff a0    note  rest           dur 160
+  ac08  08 f1 ff 01 41 e9 80 cmd $08 repeat x1, back 15 bytes
+  ac0f  04 40          cmd $04 control $40 (pulse)
+  ac11  03 18 5d       cmd $03 AD=$18 SR=$5d
+  ac14  07 00 06 00 09 08 00 08 00 00 cmd $07 pulse width $600 ..$900  [00 06 00 09 08 00 08 00 00]
+  ac1e  01 fe ff 0c    note  rest           dur 12
+  ac22  01 86 03 18    note  A1(55Hz)       dur 24
+  ac26  01 86 03 30    note  A1(55Hz)       dur 48
+  ac2a  01 86 03 24    note  A1(55Hz)       dur 36
+  ac2e  01 30 04 0c    note  C2(65Hz)       dur 12
+  ac32  01 b4 04 0c    note  D2(73Hz)       dur 12
+  ac36  01 47 05 0c    note  E2(82Hz)       dur 12
+  ac3a  01 30 04 0c    note  C2(65Hz)       dur 12
+  ac3e  01 f4 03 0c    note  B1(62Hz)       dur 12
+  ac42  01 23 03 18    note  G1(49Hz)       dur 24
+  ac46  01 23 03 30    note  G1(49Hz)       dur 48
+  ac4a  01 47 06 30    note  G2(98Hz)       dur 48
+  ac4e  01 b4 04 18    note  D2(73Hz)       dur 24
+  ac52  01 30 04 0c    note  C2(65Hz)       dur 12
+  ac56  01 f4 03 0c    note  B1(62Hz)       dur 12
+  ac5a  01 23 03 0c    note  G1(49Hz)       dur 12
+  ac5e  08 b9 ff 04 d1 f0 53 cmd $08 repeat x4, back 71 bytes
+  ac65  01 fe ff 0c    note  rest           dur 12
+  ac69  01 86 03 c0    note  A1(55Hz)       dur 192
+  ac6d  01 23 03 a8    note  G1(49Hz)       dur 168
+  ac71  01 cc 02 c0    note  F1(44Hz)       dur 192
+  ac75  01 a3 02 a8    note  E1(41Hz)       dur 168
+  ac79  01 b4 04 c0    note  D2(73Hz)       dur 192
+  ac7d  01 86 03 a8    note  A1(55Hz)       dur 168
+  ac81  01 a3 02 18    note  E1(41Hz)       dur 24
+  ac85  01 a3 02 30    note  E1(41Hz)       dur 48
+  ac89  01 a3 02 24    note  E1(41Hz)       dur 36
+  ac8d  01 23 03 0c    note  G1(49Hz)       dur 12
+  ac91  01 86 03 0c    note  A1(55Hz)       dur 12
+  ac95  01 f4 03 0c    note  B1(62Hz)       dur 12
+  ac99  01 30 04 0c    note  C2(65Hz)       dur 12
+  ac9d  01 b4 04 0c    note  D2(73Hz)       dur 12
+  aca1  01 47 05 18    note  E2(82Hz)       dur 24
+  aca5  01 86 03 18    note  A1(55Hz)       dur 24
+  aca9  01 23 03 0c    note  G1(49Hz)       dur 12
+  acad  01 86 03 0c    note  A1(55Hz)       dur 12
+  acb1  01 23 03 24    note  G1(49Hz)       dur 36
+  acb5  01 86 03 0c    note  A1(55Hz)       dur 12
+  acb9  01 86 03 0c    note  A1(55Hz)       dur 12
+  acbd  01 f4 03 0c    note  B1(62Hz)       dur 12
+  acc1  01 30 04 0c    note  C2(65Hz)       dur 12
+  acc5  01 f4 03 0c    note  B1(62Hz)       dur 12
+  acc9  01 23 03 18    note  G1(49Hz)       dur 24
+  accd  01 86 03 18    note  A1(55Hz)       dur 24
+  acd1  01 86 03 30    note  A1(55Hz)       dur 48
+  acd5  01 86 03 30    note  A1(55Hz)       dur 48
+  acd9  01 f4 03 0c    note  B1(62Hz)       dur 12
+  acdd  01 30 04 0c    note  C2(65Hz)       dur 12
+  ace1  01 b4 04 0c    note  D2(73Hz)       dur 12
+  ace5  01 30 04 0c    note  C2(65Hz)       dur 12
+  ace9  01 f4 03 0c    note  B1(62Hz)       dur 12
+  aced  01 23 03 18    note  G1(49Hz)       dur 24
+  acf1  01 23 03 30    note  G1(49Hz)       dur 48
+  acf5  01 47 06 30    note  G2(98Hz)       dur 48
+  acf9  01 b4 04 18    note  D2(73Hz)       dur 24
+  acfd  01 30 04 0c    note  C2(65Hz)       dur 12
+  ad01  01 f4 03 0c    note  B1(62Hz)       dur 12
+  ad05  01 23 03 18    note  G1(49Hz)       dur 24
+  ad09  08 71 ff 05 ab 94 d4 cmd $08 repeat x5, back 143 bytes
+  ad10  01 a3 02 18    note  E1(41Hz)       dur 24
+
+== song 3 voice 3  $ad14-$aeac   (byte 0 = $0c, skipped)
+  ad15  10             cmd $10 voice silent
+  ad16  04 40          cmd $04 control $40 (pulse)
+  ad18  03 18 0b       cmd $03 AD=$18 SR=$0b
+  ad1b  07 00 07 00 00 00 00 00 00 00 cmd $07 pulse width $700 ..$000  [00 07 00 00 00 00 00 00 00]
+  ad25  01 fe ff 3c    note  rest           dur 60
+  ad29  01 fe ff c8    note  rest           dur 200
+  ad2d  01 fe ff a0    note  rest           dur 160
+  ad31  01 fe ff c8    note  rest           dur 200
+  ad35  01 fe ff a0    note  rest           dur 160
+  ad39  01 fe ff 0c    note  rest           dur 12
+  ad3d  01 31 1c 18    note  A4(440Hz)      dur 24
+  ad41  01 a5 1f 18    note  B4(494Hz)      dur 24
+  ad45  01 1e 19 0c    note  G4(392Hz)      dur 12
+  ad49  01 31 1c 18    note  A4(440Hz)      dur 24
+  ad4d  01 87 21 18    note  C5(523Hz)      dur 24
+  ad51  01 a2 25 18    note  D5(587Hz)      dur 24
+  ad55  01 a5 1f 0c    note  B4(494Hz)      dur 12
+  ad59  01 87 21 18    note  C5(523Hz)      dur 24
+  ad5d  01 31 1c 18    note  A4(440Hz)      dur 24
+  ad61  01 a5 1f 18    note  B4(494Hz)      dur 24
+  ad65  01 1e 19 0c    note  G4(392Hz)      dur 12
+  ad69  01 31 1c 18    note  A4(440Hz)      dur 24
+  ad6d  01 87 21 18    note  C5(523Hz)      dur 24
+  ad71  01 a2 25 18    note  D5(587Hz)      dur 24
+  ad75  01 a5 1f 0c    note  B4(494Hz)      dur 12
+  ad79  01 87 21 18    note  C5(523Hz)      dur 24
+  ad7d  01 a5 1f 0c    note  B4(494Hz)      dur 12
+  ad81  08 b1 ff 06 04 26 9f cmd $08 repeat x6, back 79 bytes
+  ad88  01 fe ff 0c    note  rest           dur 12
+  ad8c  07 00 08 00 00 00 00 00 00 00 cmd $07 pulse width $800 ..$000  [00 08 00 00 00 00 00 00 00]
+  ad96  03 19 0b       cmd $03 AD=$19 SR=$0b
+  ad99  01 31 1c 30    note  A4(440Hz)      dur 48
+  ad9d  01 31 1c 18    note  A4(440Hz)      dur 24
+  ada1  01 31 1c 30    note  A4(440Hz)      dur 48
+  ada5  01 31 1c 18    note  A4(440Hz)      dur 24
+  ada9  01 31 1c 30    note  A4(440Hz)      dur 48
+  adad  01 1e 19 18    note  G4(392Hz)      dur 24
+  adb1  01 1e 19 30    note  G4(392Hz)      dur 48
+  adb5  01 1e 19 18    note  G4(392Hz)      dur 24
+  adb9  01 1e 19 30    note  G4(392Hz)      dur 48
+  adbd  01 1e 19 18    note  G4(392Hz)      dur 24
+  adc1  01 60 16 30    note  F4(349Hz)      dur 48
+  adc5  01 60 16 18    note  F4(349Hz)      dur 24
+  adc9  01 60 16 30    note  F4(349Hz)      dur 48
+  adcd  01 60 16 18    note  F4(349Hz)      dur 24
+  add1  01 60 16 30    note  F4(349Hz)      dur 48
+  add5  01 1f 15 18    note  E4(330Hz)      dur 24
+  add9  01 1f 15 30    note  E4(330Hz)      dur 48
+  addd  01 1f 15 18    note  E4(330Hz)      dur 24
+  ade1  01 1f 15 30    note  E4(330Hz)      dur 48
+  ade5  01 1f 15 18    note  E4(330Hz)      dur 24
+  ade9  01 d1 12 30    note  D4(294Hz)      dur 48
+  aded  01 d1 12 18    note  D4(294Hz)      dur 24
+  adf1  01 d1 12 30    note  D4(294Hz)      dur 48
+  adf5  01 d1 12 18    note  D4(294Hz)      dur 24
+  adf9  01 d1 12 30    note  D4(294Hz)      dur 48
+  adfd  01 c3 10 18    note  C4(262Hz)      dur 24
+  ae01  01 c3 10 30    note  C4(262Hz)      dur 48
+  ae05  01 c3 10 18    note  C4(262Hz)      dur 24
+  ae09  01 c3 10 30    note  C4(262Hz)      dur 48
+  ae0d  01 c3 10 18    note  C4(262Hz)      dur 24
+  ae11  04 10          cmd $04 control $10 (tri)
+  ae13  03 98 dd       cmd $03 AD=$98 SR=$dd
+  ae16  0e 64 00 2f 00 cmd $0e vibrato [64 00 2f 00]
+  ae1b  0a 1c 00       cmd $0a call  offset +28
+  ae1e  08 f6 ff 03 0f 8c d4 cmd $08 repeat x3, back 10 bytes
+  ae25  09 0f 02 00 d5 01 cmd $09 volume  start 15 limit 2 up 0 dn 213
+  ae2b  0a 0c 00       cmd $0a call  offset +12
+  ae2e  08 f6 ff 01 d1 d3 55 cmd $08 repeat x1, back 10 bytes
+  ae35  01 3e 2a 24    note  E5(659Hz)      dur 36
+  ae39  0c             cmd $0c return / end
+  ae3a  01 3e 2a 6c    note  E5(659Hz)      dur 108
+  ae3e  0d 5b ca       cmd $0d glide time 19035 (glide ON)
+  ae41  01 3c 32 0c    note  G5(784Hz)      dur 12
+  ae45  01 63 38 0c    note  A5(880Hz)      dur 12
+  ae49  01 4b 3f 0c    note  B5(988Hz)      dur 12
+  ae4d  01 0f 43 0c    note  C6(1046Hz)     dur 12
+  ae51  01 45 4b 0c    note  D6(1175Hz)     dur 12
+  ae55  01 7d 54 18    note  E6(1318Hz)     dur 24
+  ae59  01 63 38 18    note  A5(880Hz)      dur 24
+  ae5d  01 3c 32 0c    note  G5(784Hz)      dur 12
+  ae61  01 63 38 0c    note  A5(880Hz)      dur 12
+  ae65  01 3c 32 24    note  G5(784Hz)      dur 36
+  ae69  01 63 38 18    note  A5(880Hz)      dur 24
+  ae6d  01 4b 3f 0c    note  B5(988Hz)      dur 12
+  ae71  01 0f 43 0c    note  C6(1046Hz)     dur 12
+  ae75  01 4b 3f 0c    note  B5(988Hz)      dur 12
+  ae79  01 3c 32 18    note  G5(784Hz)      dur 24
+  ae7d  01 63 38 78    note  A5(880Hz)      dur 120
+  ae81  01 4b 3f 0c    note  B5(988Hz)      dur 12
+  ae85  01 0f 43 0c    note  C6(1046Hz)     dur 12
+  ae89  01 45 4b 0c    note  D6(1175Hz)     dur 12
+  ae8d  01 0f 43 0c    note  C6(1046Hz)     dur 12
+  ae91  01 4b 3f 0c    note  B5(988Hz)      dur 12
+  ae95  01 3c 32 48    note  G5(784Hz)      dur 72
+  ae99  01 79 64 30    note  G6(1568Hz)     dur 48
+  ae9d  01 45 4b 18    note  D6(1175Hz)     dur 24
+  aea1  01 0f 43 0c    note  C6(1046Hz)     dur 12
+  aea5  01 4b 3f 0c    note  B5(988Hz)      dur 12
+  aea9  01 3c 32 18    note  G5(784Hz)      dur 24
+
+== song 4 voice 1  $aead-$afbb   (byte 0 = $0c, skipped)
+  aeae  10             cmd $10 voice silent
+  aeaf  09 0f 00 00 00 00 cmd $09 volume  start 15 limit 0 up 0 dn 0
+  aeb5  04 10          cmd $04 control $10 (tri)
+  aeb7  03 3d 0b       cmd $03 AD=$3d SR=$0b
+  aeba  01 fe ff 3c    note  rest           dur 60
+  aebe  01 1f 15 0a    note  E4(330Hz)      dur 10
+  aec2  0d 0d ff       cmd $0d glide time 32525 (glide ON)
+  aec5  01 b5 17 0a    note  F#4(370Hz)     dur 10
+  aec9  01 9c 1a 0a    note  G#4(415Hz)     dur 10
+  aecd  01 b5 17 0a    note  F#4(370Hz)     dur 10
+  aed1  01 9c 1a 0a    note  G#4(415Hz)     dur 10
+  aed5  01 31 1c 0a    note  A4(440Hz)      dur 10
+  aed9  01 a5 1f 0a    note  B4(494Hz)      dur 10
+  aedd  01 86 23 0a    note  C#5(554Hz)     dur 10
+  aee1  01 3e 2a 14    note  E5(659Hz)      dur 20
+  aee5  01 fe ff 64    note  rest           dur 100
+  aee9  01 fe ff c8    note  rest           dur 200
+  aeed  0d 00 00       cmd $0d glide time 0 (off)
+  aef0  01 1f 15 14    note  E4(330Hz)      dur 20
+  aef4  0d 0d ff       cmd $0d glide time 32525 (glide ON)
+  aef7  01 b5 17 14    note  F#4(370Hz)     dur 20
+  aefb  01 1f 15 14    note  E4(330Hz)      dur 20
+  aeff  01 b5 17 14    note  F#4(370Hz)     dur 20
+  af03  01 1f 15 14    note  E4(330Hz)      dur 20
+  af07  01 b5 17 14    note  F#4(370Hz)     dur 20
+  af0b  01 1f 15 14    note  E4(330Hz)      dur 20
+  af0f  01 b5 17 14    note  F#4(370Hz)     dur 20
+  af13  01 1f 15 14    note  E4(330Hz)      dur 20
+  af17  01 b5 17 14    note  F#4(370Hz)     dur 20
+  af1b  01 1f 15 14    note  E4(330Hz)      dur 20
+  af1f  01 b5 17 14    note  F#4(370Hz)     dur 20
+  af23  00 1f 15 10 40 note  E4(330Hz)      dur 16 extra 64
+  af28  0d 00 00       cmd $0d glide time 0 (off)
+  af2b  01 1f 15 14    note  E4(330Hz)      dur 20
+  af2f  0d 0d ff       cmd $0d glide time 32525 (glide ON)
+  af32  01 b5 17 14    note  F#4(370Hz)     dur 20
+  af36  01 1e 19 14    note  G4(392Hz)      dur 20
+  af3a  01 31 1c 14    note  A4(440Hz)      dur 20
+  af3e  01 a5 1f 14    note  B4(494Hz)      dur 20
+  af42  01 31 1c 14    note  A4(440Hz)      dur 20
+  af46  01 a5 1f 14    note  B4(494Hz)      dur 20
+  af4a  01 31 1c 14    note  A4(440Hz)      dur 20
+  af4e  01 31 1c 14    note  A4(440Hz)      dur 20
+  af52  00 b5 17 1c 70 note  F#4(370Hz)     dur 28 extra 112
+  af57  0d 00 00       cmd $0d glide time 0 (off)
+  af5a  01 31 1c 14    note  A4(440Hz)      dur 20
+  af5e  0d 0d ff       cmd $0d glide time 32525 (glide ON)
+  af61  01 a5 1f 14    note  B4(494Hz)      dur 20
+  af65  01 31 1c 14    note  A4(440Hz)      dur 20
+  af69  01 a5 1f 14    note  B4(494Hz)      dur 20
+  af6d  01 31 1c 14    note  A4(440Hz)      dur 20
+  af71  01 a5 1f 14    note  B4(494Hz)      dur 20
+  af75  01 31 1c 14    note  A4(440Hz)      dur 20
+  af79  01 a5 1f 14    note  B4(494Hz)      dur 20
+  af7d  01 31 1c 14    note  A4(440Hz)      dur 20
+  af81  01 a5 1f 14    note  B4(494Hz)      dur 20
+  af85  01 31 1c 14    note  A4(440Hz)      dur 20
+  af89  01 a5 1f 14    note  B4(494Hz)      dur 20
+  af8d  00 31 1c 10 40 note  A4(440Hz)      dur 16 extra 64
+  af92  0d 00 00       cmd $0d glide time 0 (off)
+  af95  01 a5 1f 14    note  B4(494Hz)      dur 20
+  af99  0d 0d ff       cmd $0d glide time 32525 (glide ON)
+  af9c  01 86 23 14    note  C#5(554Hz)     dur 20
+  afa0  01 a2 25 14    note  D5(587Hz)      dur 20
+  afa4  01 3e 2a 14    note  E5(659Hz)      dur 20
+  afa8  01 6b 2f 14    note  F#5(740Hz)     dur 20
+  afac  01 39 35 14    note  G#5(831Hz)     dur 20
+  afb0  01 63 38 14    note  A5(880Hz)      dur 20
+  afb4  01 4b 3f 14    note  B5(988Hz)      dur 20
+  afb8  01 63 38 14    note  A5(880Hz)      dur 20
+
+== song 4 voice 2  $afbc-$b0cc   (byte 0 = $0c, skipped)
+  afbd  10             cmd $10 voice silent
+  afbe  04 40          cmd $04 control $40 (pulse)
+  afc0  03 19 0b       cmd $03 AD=$19 SR=$0b
+  afc3  07 6e 00 00 00 00 00 00 00 00 cmd $07 pulse width $06e ..$000  [6e 00 00 00 00 00 00 00 00]
+  afcd  01 fe ff 3c    note  rest           dur 60
+  afd1  01 fe ff 64    note  rest           dur 100
+  afd5  01 31 1c 0a    note  A4(440Hz)      dur 10
+  afd9  01 9c 1a 0a    note  G#4(415Hz)     dur 10
+  afdd  01 31 1c 14    note  A4(440Hz)      dur 20
+  afe1  01 a5 1f 14    note  B4(494Hz)      dur 20
+  afe5  01 86 23 14    note  C#5(554Hz)     dur 20
+  afe9  01 a2 25 14    note  D5(587Hz)      dur 20
+  afed  01 3e 2a 14    note  E5(659Hz)      dur 20
+  aff1  01 31 1c 14    note  A4(440Hz)      dur 20
+  aff5  01 63 38 3c    note  A5(880Hz)      dur 60
+  aff9  01 63 38 0a    note  A5(880Hz)      dur 10
+  affd  01 39 35 0a    note  G#5(831Hz)     dur 10
+  b001  01 63 38 14    note  A5(880Hz)      dur 20
+  b005  01 3e 2a 14    note  E5(659Hz)      dur 20
+  b009  01 a2 25 14    note  D5(587Hz)      dur 20
+  b00d  01 a5 1f 14    note  B4(494Hz)      dur 20
+  b011  01 86 23 78    note  C#5(554Hz)     dur 120
+  b015  01 31 1c 14    note  A4(440Hz)      dur 20
+  b019  01 86 23 14    note  C#5(554Hz)     dur 20
+  b01d  01 3e 2a 28    note  E5(659Hz)      dur 40
+  b021  01 86 23 32    note  C#5(554Hz)     dur 50
+  b025  01 a2 25 0a    note  D5(587Hz)      dur 10
+  b029  01 86 23 0a    note  C#5(554Hz)     dur 10
+  b02d  01 a2 25 0a    note  D5(587Hz)      dur 10
+  b031  01 3e 2a 14    note  E5(659Hz)      dur 20
+  b035  01 31 1c 14    note  A4(440Hz)      dur 20
+  b039  01 1e 19 64    note  G4(392Hz)      dur 100
+  b03d  01 31 1c 14    note  A4(440Hz)      dur 20
+  b041  01 a2 25 14    note  D5(587Hz)      dur 20
+  b045  01 3e 2a 14    note  E5(659Hz)      dur 20
+  b049  01 a2 25 64    note  D5(587Hz)      dur 100
+  b04d  01 6b 2f 0a    note  F#5(740Hz)     dur 10
+  b051  01 3e 2a 0a    note  E5(659Hz)      dur 10
+  b055  01 a2 25 0a    note  D5(587Hz)      dur 10
+  b059  01 86 23 0a    note  C#5(554Hz)     dur 10
+  b05d  01 a2 25 0a    note  D5(587Hz)      dur 10
+  b061  01 3e 2a 0a    note  E5(659Hz)      dur 10
+  b065  01 6b 2f 50    note  F#5(740Hz)     dur 80
+  b069  01 b5 17 14    note  F#4(370Hz)     dur 20
+  b06d  01 31 1c 14    note  A4(440Hz)      dur 20
+  b071  01 86 23 14    note  C#5(554Hz)     dur 20
+  b075  01 6b 2f 14    note  F#5(740Hz)     dur 20
+  b079  01 a2 25 50    note  D5(587Hz)      dur 80
+  b07d  01 6b 2f 0a    note  F#5(740Hz)     dur 10
+  b081  01 3e 2a 0a    note  E5(659Hz)      dur 10
+  b085  01 a2 25 0a    note  D5(587Hz)      dur 10
+  b089  01 86 23 0a    note  C#5(554Hz)     dur 10
+  b08d  01 a2 25 14    note  D5(587Hz)      dur 20
+  b091  01 3e 2a 14    note  E5(659Hz)      dur 20
+  b095  01 a2 25 50    note  D5(587Hz)      dur 80
+  b099  01 a2 25 50    note  D5(587Hz)      dur 80
+  b09d  01 63 38 0a    note  A5(880Hz)      dur 10
+  b0a1  01 4b 3f 0a    note  B5(988Hz)      dur 10
+  b0a5  01 63 38 0a    note  A5(880Hz)      dur 10
+  b0a9  01 39 35 0a    note  G#5(831Hz)     dur 10
+  b0ad  01 63 38 0a    note  A5(880Hz)      dur 10
+  b0b1  01 3e 2a 0f    note  E5(659Hz)      dur 15
+  b0b5  01 86 23 0f    note  C#5(554Hz)     dur 15
+  b0b9  01 3e 2a 0f    note  E5(659Hz)      dur 15
+  b0bd  01 a2 25 0a    note  D5(587Hz)      dur 10
+  b0c1  01 86 23 09    note  C#5(554Hz)     dur 9
+  b0c5  01 a5 1f 08    note  B4(494Hz)      dur 8
+  b0c9  01 86 23 28    note  C#5(554Hz)     dur 40
+
+== song 4 voice 3  $b0cd-$b1a3   (byte 0 = $0c, skipped)
+  b0ce  10             cmd $10 voice silent
+  b0cf  06 10 04 5f 00 00 00 00 cmd $06 filter  mode/vol $10 res/route $04 cutoff 95..0 up 0 dn 0 (flag 0)
+  b0d7  04 40          cmd $04 control $40 (pulse)
+  b0d9  03 18 8d       cmd $03 AD=$18 SR=$8d
+  b0dc  07 00 08 00 06 00 00 06 00 00 cmd $07 pulse width $800 ..$600  [00 08 00 06 00 00 06 00 00]
+  b0e6  01 fe ff 3c    note  rest           dur 60
+  b0ea  01 fe ff 50    note  rest           dur 80
+  b0ee  0e 08 00 05 00 cmd $0e vibrato [08 00 05 00]
+  b0f3  01 0c 07 00    note  A2(110Hz)      dur 0
+  b0f7  0a 67 00       cmd $0a call  offset +103
+  b0fa  08 f2 ff 05 01 2c 92 cmd $08 repeat x5, back 14 bytes
+  b101  01 e1 08 00    note  C#3(139Hz)     dur 0
+  b105  0a 59 00       cmd $0a call  offset +89
+  b108  01 e1 08 00    note  C#3(139Hz)     dur 0
+  b10c  0a 52 00       cmd $0a call  offset +82
+  b10f  01 8f 0a 00    note  E3(165Hz)      dur 0
+  b113  0a 4b 00       cmd $0a call  offset +75
+  b116  01 0c 07 00    note  A2(110Hz)      dur 0
+  b11a  0a 44 00       cmd $0a call  offset +68
+  b11d  01 68 09 00    note  D3(147Hz)      dur 0
+  b121  0a 3d 00       cmd $0a call  offset +61
+  b124  01 68 09 00    note  D3(147Hz)      dur 0
+  b128  0a 36 00       cmd $0a call  offset +54
+  b12b  01 da 0b 00    note  F#3(185Hz)     dur 0
+  b12f  0a 2f 00       cmd $0a call  offset +47
+  b132  01 da 0b 00    note  F#3(185Hz)     dur 0
+  b136  0a 28 00       cmd $0a call  offset +40
+  b139  01 68 09 00    note  D3(147Hz)      dur 0
+  b13d  0a 21 00       cmd $0a call  offset +33
+  b140  01 68 09 00    note  D3(147Hz)      dur 0
+  b144  0a 1a 00       cmd $0a call  offset +26
+  b147  01 e9 07 00    note  B2(123Hz)      dur 0
+  b14b  0a 13 00       cmd $0a call  offset +19
+  b14e  01 8f 0a 00    note  E3(165Hz)      dur 0
+  b152  0a 0c 00       cmd $0a call  offset +12
+  b155  01 0c 07 28    note  A2(110Hz)      dur 40
+  b159  01 fe ff 3c    note  rest           dur 60
+  b15d  03 18 8a       cmd $03 AD=$18 SR=$8a
+  b160  0c             cmd $0c return / end
+  b161  01 fe ff 28    note  rest           dur 40
+  b165  04 40          cmd $04 control $40 (pulse)
+  b167  04 41          cmd $04 control $41 (pulse gate)
+  b169  07 00 06 00 0d a8 01 00 00 00 cmd $07 pulse width $600 ..$d00  [00 06 00 0d a8 01 00 00 00]
+  b173  06 10 04 5f 69 02 00 00 cmd $06 filter  mode/vol $10 res/route $04 cutoff 95..105 up 2 dn 0 (flag 0)
+  b17b  01 fe ff 14    note  rest           dur 20
+  b17f  04 40          cmd $04 control $40 (pulse)
+  b181  04 41          cmd $04 control $41 (pulse gate)
+  b183  07 00 0d 00 08 00 00 2f 01 00 cmd $07 pulse width $d00 ..$800  [00 0d 00 08 00 00 2f 01 00]
+  b18d  06 10 04 69 5f 00 02 00 cmd $06 filter  mode/vol $10 res/route $04 cutoff 105..95 up 0 dn 2 (flag 0)
+  b195  01 fe ff 14    note  rest           dur 20
+  b199  07 00 08 00 06 00 00 08 00 00 cmd $07 pulse width $800 ..$600  [00 08 00 06 00 00 08 00 00]
+  b1a3  0b             cmd $0b gate off
+
+== song 5 voice 1  $b1a4-$b4b6   (byte 0 = $0c, skipped)
+  b1a5  10             cmd $10 voice silent
+  b1a6  09 0f 00 00 00 00 cmd $09 volume  start 15 limit 0 up 0 dn 0
+  b1ac  04 10          cmd $04 control $10 (tri)
+  b1ae  03 4e ec       cmd $03 AD=$4e SR=$ec
+  b1b1  01 fe ff 3c    note  rest           dur 60
+  b1b5  0e 19 00 0c 00 cmd $0e vibrato [19 00 0c 00]
+  b1ba  00 1e 19 5c 1c note  G4(392Hz)      dur 92 extra 28
+  b1bf  00 9c 1a 25 17 note  G#4(415Hz)     dur 37 extra 23
+  b1c4  00 9c 1a 19 0f note  G#4(415Hz)     dur 25 extra 15
+  b1c9  00 df 1d 09 0b note  A#4(466Hz)     dur 9 extra 11
+  b1ce  00 1e 19 3c b4 note  G4(392Hz)      dur 60 extra 180
+  b1d3  00 1e 19 4e 2a note  G4(392Hz)      dur 78 extra 42
+  b1d8  00 87 21 2c 10 note  C5(523Hz)      dur 44 extra 16
+  b1dd  00 87 21 1c 0c note  C5(523Hz)      dur 28 extra 12
+  b1e2  00 a2 25 0d 07 note  D5(587Hz)      dur 13 extra 7
+  b1e7  00 a5 1f 3a b6 note  B4(494Hz)      dur 58 extra 182
+  b1ec  00 a2 25 5f 19 note  D5(587Hz)      dur 95 extra 25
+  b1f1  00 87 21 28 14 note  C5(523Hz)      dur 40 extra 20
+  b1f6  00 31 1c 29 13 note  A4(440Hz)      dur 41 extra 19
+  b1fb  00 df 1d 56 9a note  A#4(466Hz)     dur 86 extra 154
+  b200  00 df 1d 5b 1d note  A#4(466Hz)     dur 91 extra 29
+  b205  00 9c 1a 28 14 note  G#4(415Hz)     dur 40 extra 20
+  b20a  00 60 16 26 16 note  F4(349Hz)      dur 38 extra 22
+  b20f  01 1e 19 0f    note  G4(392Hz)      dur 15
+  b213  03 7c 03       cmd $03 AD=$7c SR=$03
+  b216  01 fe ff 05    note  rest           dur 5
+  b21a  04 10          cmd $04 control $10 (tri)
+  b21c  00 0f 43 06 04 note  C6(1046Hz)     dur 6 extra 4
+  b221  00 45 4b 06 04 note  D6(1175Hz)     dur 6 extra 4
+  b226  00 bf 4f 07 03 note  D#6(1244Hz)    dur 7 extra 3
+  b22b  00 83 59 06 04 note  F6(1397Hz)     dur 6 extra 4
+  b230  01 79 64 b4    note  G6(1568Hz)     dur 180
+  b234  03 4e ec       cmd $03 AD=$4e SR=$ec
+  b237  04 10          cmd $04 control $10 (tri)
+  b239  00 87 21 56 22 note  C5(523Hz)      dur 86 extra 34
+  b23e  00 87 21 26 16 note  C5(523Hz)      dur 38 extra 22
+  b243  00 a5 1f 24 18 note  B4(494Hz)      dur 36 extra 24
+  b248  01 87 21 19    note  C5(523Hz)      dur 25
+  b24c  03 7c 03       cmd $03 AD=$7c SR=$03
+  b24f  01 fe ff 05    note  rest           dur 5
+  b253  04 10          cmd $04 control $10 (tri)
+  b255  00 3c 32 04 06 note  G5(784Hz)      dur 4 extra 6
+  b25a  00 0f 43 05 05 note  C6(1046Hz)     dur 5 extra 5
+  b25f  00 bf 4f 05 05 note  D#6(1244Hz)    dur 5 extra 5
+  b264  00 79 64 07 03 note  G6(1568Hz)     dur 7 extra 3
+  b269  00 bf 4f 05 05 note  D#6(1244Hz)    dur 5 extra 5
+  b26e  00 0f 43 05 05 note  C6(1046Hz)     dur 5 extra 5
+  b273  00 3c 32 05 05 note  G5(784Hz)      dur 5 extra 5
+  b278  00 0f 43 05 05 note  C6(1046Hz)     dur 5 extra 5
+  b27d  00 3c 32 05 05 note  G5(784Hz)      dur 5 extra 5
+  b282  00 83 59 07 03 note  F6(1397Hz)     dur 7 extra 3
+  b287  00 0f 43 05 05 note  C6(1046Hz)     dur 5 extra 5
+  b28c  00 39 35 05 05 note  G#5(831Hz)     dur 5 extra 5
+  b291  00 c1 2c 05 05 note  F5(698Hz)      dur 5 extra 5
+  b296  00 39 35 05 05 note  G#5(831Hz)     dur 5 extra 5
+  b29b  00 c1 2c 05 05 note  F5(698Hz)      dur 5 extra 5
+  b2a0  01 3c 32 3c    note  G5(784Hz)      dur 60
+  b2a4  03 4e ec       cmd $03 AD=$4e SR=$ec
+  b2a7  04 10          cmd $04 control $10 (tri)
+  b2a9  00 1e 19 5c 1c note  G4(392Hz)      dur 92 extra 28
+  b2ae  00 9c 1a 25 17 note  G#4(415Hz)     dur 37 extra 23
+  b2b3  00 9c 1a 19 0f note  G#4(415Hz)     dur 25 extra 15
+  b2b8  00 df 1d 09 0b note  A#4(466Hz)     dur 9 extra 11
+  b2bd  01 1e 19 0f    note  G4(392Hz)      dur 15
+  b2c1  03 7c 03       cmd $03 AD=$7c SR=$03
+  b2c4  01 fe ff 05    note  rest           dur 5
+  b2c8  04 10          cmd $04 control $10 (tri)
+  b2ca  00 0f 43 06 04 note  C6(1046Hz)     dur 6 extra 4
+  b2cf  00 45 4b 06 04 note  D6(1175Hz)     dur 6 extra 4
+  b2d4  00 7d 54 06 04 note  E6(1318Hz)     dur 6 extra 4
+  b2d9  00 83 59 06 04 note  F6(1397Hz)     dur 6 extra 4
+  b2de  01 79 64 b4    note  G6(1568Hz)     dur 180
+  b2e2  03 4e ec       cmd $03 AD=$4e SR=$ec
+  b2e5  04 10          cmd $04 control $10 (tri)
+  b2e7  00 1e 19 4e 2a note  G4(392Hz)      dur 78 extra 42
+  b2ec  03 7c 03       cmd $03 AD=$7c SR=$03
+  b2ef  04 10          cmd $04 control $10 (tri)
+  b2f1  00 0f 43 10 04 note  C6(1046Hz)     dur 16 extra 4
+  b2f6  00 45 4b 06 04 note  D6(1175Hz)     dur 6 extra 4
+  b2fb  00 bf 4f 06 04 note  D#6(1244Hz)    dur 6 extra 4
+  b300  00 83 59 2e 04 note  F6(1397Hz)     dur 46 extra 4
+  b305  00 bf 4f 06 04 note  D#6(1244Hz)    dur 6 extra 4
+  b30a  00 45 4b 06 04 note  D6(1175Hz)     dur 6 extra 4
+  b30f  00 0f 43 06 04 note  C6(1046Hz)     dur 6 extra 4
+  b314  00 4b 3f 06 0e note  B5(988Hz)      dur 6 extra 14
+  b319  00 0f 43 06 04 note  C6(1046Hz)     dur 6 extra 4
+  b31e  00 45 4b 06 04 note  D6(1175Hz)     dur 6 extra 4
+  b323  00 79 64 06 04 note  G6(1568Hz)     dur 6 extra 4
+  b328  00 c7 70 06 04 note  A6(1760Hz)     dur 6 extra 4
+  b32d  00 97 7e 5a 5a note  B6(1976Hz)     dur 90 extra 90
+  b332  03 4e ec       cmd $03 AD=$4e SR=$ec
+  b335  04 10          cmd $04 control $10 (tri)
+  b337  00 a2 25 5f 19 note  D5(587Hz)      dur 95 extra 25
+  b33c  00 87 21 28 14 note  C5(523Hz)      dur 40 extra 20
+  b341  00 31 1c 29 13 note  A4(440Hz)      dur 41 extra 19
+  b346  01 df 1d 19    note  A#4(466Hz)     dur 25
+  b34a  03 7c 03       cmd $03 AD=$7c SR=$03
+  b34d  01 fe ff 05    note  rest           dur 5
+  b351  04 10          cmd $04 control $10 (tri)
+  b353  00 3c 32 05 05 note  G5(784Hz)      dur 5 extra 5
+  b358  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  b35d  00 45 4b 06 04 note  D6(1175Hz)     dur 6 extra 4
+  b362  00 79 64 07 03 note  G6(1568Hz)     dur 7 extra 3
+  b367  00 45 4b 06 04 note  D6(1175Hz)     dur 6 extra 4
+  b36c  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  b371  00 3c 32 06 04 note  G5(784Hz)      dur 6 extra 4
+  b376  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  b37b  00 3c 32 06 04 note  G5(784Hz)      dur 6 extra 4
+  b380  00 bf 4f 07 03 note  D#6(1244Hz)    dur 7 extra 3
+  b385  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  b38a  00 3c 32 06 04 note  G5(784Hz)      dur 6 extra 4
+  b38f  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  b394  00 bf 4f 06 04 note  D#6(1244Hz)    dur 6 extra 4
+  b399  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  b39e  00 45 4b 07 03 note  D6(1175Hz)     dur 7 extra 3
+  b3a3  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  b3a8  00 3c 32 06 04 note  G5(784Hz)      dur 6 extra 4
+  b3ad  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  b3b2  00 45 4b 06 04 note  D6(1175Hz)     dur 6 extra 4
+  b3b7  00 79 64 06 04 note  G6(1568Hz)     dur 6 extra 4
+  b3bc  00 7c 77 10 04 note  A#6(1865Hz)    dur 16 extra 4
+  b3c1  00 79 64 06 04 note  G6(1568Hz)     dur 6 extra 4
+  b3c6  00 bf 4f 06 04 note  D#6(1244Hz)    dur 6 extra 4
+  b3cb  01 be 3b 50    note  A#5(932Hz)     dur 80
+  b3cf  03 4e ec       cmd $03 AD=$4e SR=$ec
+  b3d2  04 10          cmd $04 control $10 (tri)
+  b3d4  00 9c 1a 28 14 note  G#4(415Hz)     dur 40 extra 20
+  b3d9  00 60 16 26 16 note  F4(349Hz)      dur 38 extra 22
+  b3de  01 1e 19 19    note  G4(392Hz)      dur 25
+  b3e2  03 7c 03       cmd $03 AD=$7c SR=$03
+  b3e5  01 fe ff 05    note  rest           dur 5
+  b3e9  04 10          cmd $04 control $10 (tri)
+  b3eb  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  b3f0  00 bf 4f 06 04 note  D#6(1244Hz)    dur 6 extra 4
+  b3f5  00 79 64 06 04 note  G6(1568Hz)     dur 6 extra 4
+  b3fa  00 7c 77 07 03 note  A#6(1865Hz)    dur 7 extra 3
+  b3ff  00 79 64 06 04 note  G6(1568Hz)     dur 6 extra 4
+  b404  00 bf 4f 06 04 note  D#6(1244Hz)    dur 6 extra 4
+  b409  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  b40e  00 bf 4f 06 04 note  D#6(1244Hz)    dur 6 extra 4
+  b413  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  b418  00 79 64 10 04 note  G6(1568Hz)     dur 16 extra 4
+  b41d  00 bf 4f 10 04 note  D#6(1244Hz)    dur 16 extra 4
+  b422  00 be 3b 10 04 note  A#5(932Hz)     dur 16 extra 4
+  b427  00 83 59 10 04 note  F6(1397Hz)     dur 16 extra 4
+  b42c  00 45 4b 10 04 note  D6(1175Hz)     dur 16 extra 4
+  b431  00 be 3b 10 04 note  A#5(932Hz)     dur 16 extra 4
+  b436  00 0f 43 11 03 note  C6(1046Hz)     dur 17 extra 3
+  b43b  00 bf 4f 06 04 note  D#6(1244Hz)    dur 6 extra 4
+  b440  00 83 59 06 04 note  F6(1397Hz)     dur 6 extra 4
+  b445  00 79 64 2a 08 note  G6(1568Hz)     dur 42 extra 8
+  b44a  00 bf 4f 06 04 note  D#6(1244Hz)    dur 6 extra 4
+  b44f  00 83 59 06 04 note  F6(1397Hz)     dur 6 extra 4
+  b454  00 79 64 06 04 note  G6(1568Hz)     dur 6 extra 4
+  b459  00 73 6a 10 04 note  G#6(1661Hz)    dur 16 extra 4
+  b45e  00 83 59 10 04 note  F6(1397Hz)     dur 16 extra 4
+  b463  00 0f 43 10 04 note  C6(1046Hz)     dur 16 extra 4
+  b468  00 79 64 10 04 note  G6(1568Hz)     dur 16 extra 4
+  b46d  00 45 4b 10 04 note  D6(1175Hz)     dur 16 extra 4
+  b472  00 4b 3f 10 04 note  B5(988Hz)      dur 16 extra 4
+  b477  00 0f 43 11 03 note  C6(1046Hz)     dur 17 extra 3
+  b47c  00 3c 32 10 04 note  G5(784Hz)      dur 16 extra 4
+  b481  00 bf 4f 22 06 note  D#6(1244Hz)    dur 34 extra 6
+  b486  00 3c 32 10 04 note  G5(784Hz)      dur 16 extra 4
+  b48b  00 0f 43 22 06 note  C6(1046Hz)     dur 34 extra 6
+  b490  00 39 35 10 04 note  G#5(831Hz)     dur 16 extra 4
+  b495  00 83 59 22 06 note  F6(1397Hz)     dur 34 extra 6
+  b49a  00 4b 3f 10 04 note  B5(988Hz)      dur 16 extra 4
+  b49f  00 79 64 98 08 note  G6(1568Hz)     dur 152 extra 8
+  b4a4  00 bf 4f 10 04 note  D#6(1244Hz)    dur 16 extra 4
+  b4a9  00 0f 43 10 04 note  C6(1046Hz)     dur 16 extra 4
+  b4ae  00 be 3b 72 06 note  A#5(932Hz)     dur 114 extra 6
+  b4b3  01 0f 43 c8    note  C6(1046Hz)     dur 200
+
+== song 5 voice 2  $b4b7-$b58f   (byte 0 = $0c, skipped)
+  b4b8  10             cmd $10 voice silent
+  b4b9  04 40          cmd $04 control $40 (pulse)
+  b4bb  07 32 09 0a 08 02 00 02 00 00 cmd $07 pulse width $932 ..$80a  [32 09 0a 08 02 00 02 00 00]
+  b4c5  03 8c 08       cmd $03 AD=$8c SR=$08
+  b4c8  01 fe ff 3c    note  rest           dur 60
+  b4cc  0e 06 00 03 00 cmd $0e vibrato [06 00 03 00]
+  b4d1  00 61 08 6e 0a note  C3(131Hz)      dur 110 extra 10
+  b4d6  00 30 0b 33 09 note  F3(175Hz)      dur 51 extra 9
+  b4db  00 f7 09 33 09 note  D#3(156Hz)     dur 51 extra 9
+  b4e0  00 8f 0a 33 09 note  E3(165Hz)      dur 51 extra 9
+  b4e5  00 68 09 33 09 note  D3(147Hz)      dur 51 extra 9
+  b4ea  00 61 08 6e 0a note  C3(131Hz)      dur 110 extra 10
+  b4ef  00 f7 09 6e 0a note  D#3(156Hz)     dur 110 extra 10
+  b4f4  00 a7 06 33 09 note  G#2(104Hz)     dur 51 extra 9
+  b4f9  00 4e 0d 33 09 note  G#3(208Hz)     dur 51 extra 9
+  b4fe  00 8f 0c 33 09 note  G3(196Hz)      dur 51 extra 9
+  b503  00 68 09 33 09 note  D3(147Hz)      dur 51 extra 9
+  b508  00 8f 0c 33 09 note  G3(196Hz)      dur 51 extra 9
+  b50d  00 18 0e 33 09 note  A3(220Hz)      dur 51 extra 9
+  b512  00 ef 0e 6e 0a note  A#3(233Hz)     dur 110 extra 10
+  b517  00 61 08 33 09 note  C3(131Hz)      dur 51 extra 9
+  b51c  00 68 09 33 09 note  D3(147Hz)      dur 51 extra 9
+  b521  00 ef 0e 33 09 note  A#3(233Hz)     dur 51 extra 9
+  b526  00 8f 0c 33 09 note  G3(196Hz)      dur 51 extra 9
+  b52b  00 ef 0e 33 09 note  A#3(233Hz)     dur 51 extra 9
+  b530  00 30 0b 33 09 note  F3(175Hz)      dur 51 extra 9
+  b535  00 ef 0e 6e 0a note  A#3(233Hz)     dur 110 extra 10
+  b53a  00 4e 0d 33 09 note  G#3(208Hz)     dur 51 extra 9
+  b53f  00 77 07 33 09 note  A#2(116Hz)     dur 51 extra 9
+  b544  00 fb 04 33 09 note  D#2(78Hz)      dur 51 extra 9
+  b549  00 30 0b 33 09 note  F3(175Hz)      dur 51 extra 9
+  b54e  00 8f 0c 33 09 note  G3(196Hz)      dur 51 extra 9
+  b553  00 ef 0e 33 09 note  A#3(233Hz)     dur 51 extra 9
+  b558  00 c3 10 6e 0a note  C4(262Hz)      dur 110 extra 10
+  b55d  00 c3 10 33 09 note  C4(262Hz)      dur 51 extra 9
+  b562  00 d2 0f 33 09 note  B3(247Hz)      dur 51 extra 9
+  b567  00 61 08 33 09 note  C3(131Hz)      dur 51 extra 9
+  b56c  00 c3 10 33 09 note  C4(262Hz)      dur 51 extra 9
+  b571  00 a7 06 33 09 note  G#2(104Hz)     dur 51 extra 9
+  b576  00 8f 0c 2d 0f note  G3(196Hz)      dur 45 extra 15
+  b57b  08 4f ff 01 19 00 06 cmd $08 repeat x1, back 177 bytes
+  b582  00 61 08 6e 0a note  C3(131Hz)      dur 110 extra 10
+  b587  00 61 08 33 09 note  C3(131Hz)      dur 51 extra 9
+  b58c  01 61 08 f0    note  C3(131Hz)      dur 240
+
+== song 5 voice 3  $b590-$b7df   (byte 0 = $0c, skipped)
+  b591  10             cmd $10 voice silent
+  b592  06 30 06 96 00 00 00 00 cmd $06 filter  mode/vol $30 res/route $06 cutoff 150..0 up 0 dn 0 (flag 0)
+  b59a  04 40          cmd $04 control $40 (pulse)
+  b59c  07 00 03 64 02 01 00 01 00 01 cmd $07 pulse width $300 ..$264  [00 03 64 02 01 00 01 00 01]
+  b5a6  03 19 0c       cmd $03 AD=$19 SR=$0c
+  b5a9  01 fe ff 3c    note  rest           dur 60
+  b5ad  01 c3 10 14    note  C4(262Hz)      dur 20
+  b5b1  01 8f 0c 14    note  G3(196Hz)      dur 20
+  b5b5  01 c3 10 14    note  C4(262Hz)      dur 20
+  b5b9  01 1f 15 14    note  E4(330Hz)      dur 20
+  b5bd  01 8f 0c 14    note  G3(196Hz)      dur 20
+  b5c1  01 c3 10 14    note  C4(262Hz)      dur 20
+  b5c5  01 60 16 14    note  F4(349Hz)      dur 20
+  b5c9  01 c3 10 14    note  C4(262Hz)      dur 20
+  b5cd  01 60 16 14    note  F4(349Hz)      dur 20
+  b5d1  01 ef 13 14    note  D#4(311Hz)     dur 20
+  b5d5  01 60 16 14    note  F4(349Hz)      dur 20
+  b5d9  01 df 1d 14    note  A#4(466Hz)     dur 20
+  b5dd  01 1f 15 14    note  E4(330Hz)      dur 20
+  b5e1  01 c3 10 14    note  C4(262Hz)      dur 20
+  b5e5  01 1f 15 14    note  E4(330Hz)      dur 20
+  b5e9  01 d1 12 14    note  D4(294Hz)      dur 20
+  b5ed  01 c3 10 14    note  C4(262Hz)      dur 20
+  b5f1  01 1f 15 14    note  E4(330Hz)      dur 20
+  b5f5  01 c3 10 14    note  C4(262Hz)      dur 20
+  b5f9  01 c3 10 14    note  C4(262Hz)      dur 20
+  b5fd  01 1f 15 14    note  E4(330Hz)      dur 20
+  b601  01 87 21 14    note  C5(523Hz)      dur 20
+  b605  01 1e 19 14    note  G4(392Hz)      dur 20
+  b609  01 c3 10 14    note  C4(262Hz)      dur 20
+  b60d  01 ef 13 14    note  D#4(311Hz)     dur 20
+  b611  01 8f 0c 14    note  G3(196Hz)      dur 20
+  b615  01 c3 10 14    note  C4(262Hz)      dur 20
+  b619  01 ef 13 14    note  D#4(311Hz)     dur 20
+  b61d  01 c3 10 14    note  C4(262Hz)      dur 20
+  b621  01 87 21 14    note  C5(523Hz)      dur 20
+  b625  01 4e 0d 14    note  G#3(208Hz)     dur 20
+  b629  01 ef 13 14    note  D#4(311Hz)     dur 20
+  b62d  01 9c 1a 14    note  G#4(415Hz)     dur 20
+  b631  01 9c 1a 14    note  G#4(415Hz)     dur 20
+  b635  01 60 16 14    note  F4(349Hz)      dur 20
+  b639  01 a2 25 14    note  D5(587Hz)      dur 20
+  b63d  01 1e 19 14    note  G4(392Hz)      dur 20
+  b641  01 d2 0f 14    note  B3(247Hz)      dur 20
+  b645  01 d1 12 14    note  D4(294Hz)      dur 20
+  b649  01 d1 12 14    note  D4(294Hz)      dur 20
+  b64d  01 d1 12 14    note  D4(294Hz)      dur 20
+  b651  01 1e 19 14    note  G4(392Hz)      dur 20
+  b655  01 1e 19 14    note  G4(392Hz)      dur 20
+  b659  01 d1 12 14    note  D4(294Hz)      dur 20
+  b65d  01 1e 19 14    note  G4(392Hz)      dur 20
+  b661  01 31 1c 14    note  A4(440Hz)      dur 20
+  b665  01 d1 12 14    note  D4(294Hz)      dur 20
+  b669  01 1e 19 14    note  G4(392Hz)      dur 20
+  b66d  01 df 1d 14    note  A#4(466Hz)     dur 20
+  b671  01 d1 12 14    note  D4(294Hz)      dur 20
+  b675  01 1e 19 14    note  G4(392Hz)      dur 20
+  b679  01 df 1d 14    note  A#4(466Hz)     dur 20
+  b67d  01 d1 12 14    note  D4(294Hz)      dur 20
+  b681  01 1e 19 14    note  G4(392Hz)      dur 20
+  b685  01 c3 10 14    note  C4(262Hz)      dur 20
+  b689  01 c3 10 14    note  C4(262Hz)      dur 20
+  b68d  01 ef 13 14    note  D#4(311Hz)     dur 20
+  b691  01 d1 12 14    note  D4(294Hz)      dur 20
+  b695  01 d1 12 14    note  D4(294Hz)      dur 20
+  b699  01 b5 17 14    note  F#4(370Hz)     dur 20
+  b69d  01 df 1d 14    note  A#4(466Hz)     dur 20
+  b6a1  01 ef 0e 14    note  A#3(233Hz)     dur 20
+  b6a5  01 d1 12 14    note  D4(294Hz)      dur 20
+  b6a9  01 1e 19 14    note  G4(392Hz)      dur 20
+  b6ad  01 ef 0e 14    note  A#3(233Hz)     dur 20
+  b6b1  01 d1 12 14    note  D4(294Hz)      dur 20
+  b6b5  01 df 1d 14    note  A#4(466Hz)     dur 20
+  b6b9  01 8f 0c 14    note  G3(196Hz)      dur 20
+  b6bd  01 ef 0e 14    note  A#3(233Hz)     dur 20
+  b6c1  01 60 16 14    note  F4(349Hz)      dur 20
+  b6c5  01 ef 0e 14    note  A#3(233Hz)     dur 20
+  b6c9  01 df 1d 14    note  A#4(466Hz)     dur 20
+  b6cd  01 df 1d 14    note  A#4(466Hz)     dur 20
+  b6d1  01 ef 0e 14    note  A#3(233Hz)     dur 20
+  b6d5  01 ef 13 14    note  D#4(311Hz)     dur 20
+  b6d9  01 1e 19 14    note  G4(392Hz)      dur 20
+  b6dd  01 ef 13 14    note  D#4(311Hz)     dur 20
+  b6e1  01 ef 0e 14    note  A#3(233Hz)     dur 20
+  b6e5  01 9c 1a 14    note  G#4(415Hz)     dur 20
+  b6e9  01 60 16 14    note  F4(349Hz)      dur 20
+  b6ed  01 c3 10 14    note  C4(262Hz)      dur 20
+  b6f1  01 ef 0e 14    note  A#3(233Hz)     dur 20
+  b6f5  01 30 0b 14    note  F3(175Hz)      dur 20
+  b6f9  01 d1 12 14    note  D4(294Hz)      dur 20
+  b6fd  01 f7 09 14    note  D#3(156Hz)     dur 20
+  b701  01 f7 09 14    note  D#3(156Hz)     dur 20
+  b705  01 ef 0e 14    note  A#3(233Hz)     dur 20
+  b709  01 60 16 14    note  F4(349Hz)      dur 20
+  b70d  01 ef 0e 14    note  A#3(233Hz)     dur 20
+  b711  01 60 16 14    note  F4(349Hz)      dur 20
+  b715  01 1e 19 14    note  G4(392Hz)      dur 20
+  b719  01 ef 0e 14    note  A#3(233Hz)     dur 20
+  b71d  01 1e 19 14    note  G4(392Hz)      dur 20
+  b721  01 df 1d 14    note  A#4(466Hz)     dur 20
+  b725  01 d1 12 14    note  D4(294Hz)      dur 20
+  b729  01 df 1d 14    note  A#4(466Hz)     dur 20
+  b72d  01 87 21 14    note  C5(523Hz)      dur 20
+  b731  01 c3 10 14    note  C4(262Hz)      dur 20
+  b735  01 ef 13 14    note  D#4(311Hz)     dur 20
+  b739  01 1e 19 14    note  G4(392Hz)      dur 20
+  b73d  01 c3 10 14    note  C4(262Hz)      dur 20
+  b741  01 1e 19 14    note  G4(392Hz)      dur 20
+  b745  01 87 21 14    note  C5(523Hz)      dur 20
+  b749  01 c3 10 14    note  C4(262Hz)      dur 20
+  b74d  01 9c 1a 14    note  G#4(415Hz)     dur 20
+  b751  01 a5 1f 14    note  B4(494Hz)      dur 20
+  b755  01 d1 12 14    note  D4(294Hz)      dur 20
+  b759  01 60 16 14    note  F4(349Hz)      dur 20
+  b75d  01 c3 10 14    note  C4(262Hz)      dur 20
+  b761  01 c3 10 14    note  C4(262Hz)      dur 20
+  b765  01 1e 19 14    note  G4(392Hz)      dur 20
+  b769  01 87 21 14    note  C5(523Hz)      dur 20
+  b76d  01 ef 13 14    note  D#4(311Hz)     dur 20
+  b771  01 c3 10 14    note  C4(262Hz)      dur 20
+  b775  01 4e 0d 14    note  G#3(208Hz)     dur 20
+  b779  01 c3 10 14    note  C4(262Hz)      dur 20
+  b77d  01 9c 1a 14    note  G#4(415Hz)     dur 20
+  b781  01 1e 19 14    note  G4(392Hz)      dur 20
+  b785  01 8f 0c 14    note  G3(196Hz)      dur 20
+  b789  01 60 16 14    note  F4(349Hz)      dur 20
+  b78d  08 19 fe 01 45 44 00 cmd $08 repeat x1, back 487 bytes
+  b794  01 c3 10 14    note  C4(262Hz)      dur 20
+  b798  01 8f 0c 14    note  G3(196Hz)      dur 20
+  b79c  01 c3 10 14    note  C4(262Hz)      dur 20
+  b7a0  01 ef 13 14    note  D#4(311Hz)     dur 20
+  b7a4  01 8f 0c 14    note  G3(196Hz)      dur 20
+  b7a8  01 c3 10 14    note  C4(262Hz)      dur 20
+  b7ac  01 c3 10 14    note  C4(262Hz)      dur 20
+  b7b0  01 8f 0c 14    note  G3(196Hz)      dur 20
+  b7b4  01 ef 0e 14    note  A#3(233Hz)     dur 20
+  b7b8  01 c3 10 14    note  C4(262Hz)      dur 20
+  b7bc  01 8f 0c 14    note  G3(196Hz)      dur 20
+  b7c0  01 1f 15 14    note  E4(330Hz)      dur 20
+  b7c4  01 c3 10 14    note  C4(262Hz)      dur 20
+  b7c8  01 8f 0c 14    note  G3(196Hz)      dur 20
+  b7cc  01 1f 15 14    note  E4(330Hz)      dur 20
+  b7d0  01 c3 10 14    note  C4(262Hz)      dur 20
+  b7d4  01 8f 0c 14    note  G3(196Hz)      dur 20
+  b7d8  01 1f 15 14    note  E4(330Hz)      dur 20
+  b7dc  01 c3 10 14    note  C4(262Hz)      dur 20
+
+== song 6 voice 1  $b7e0-$bb7b   (byte 0 = $0c, skipped)
+  b7e1  10             cmd $10 voice silent
+  b7e2  09 0f 00 00 00 00 cmd $09 volume  start 15 limit 0 up 0 dn 0
+  b7e8  04 20          cmd $04 control $20 (saw)
+  b7ea  03 3e e1       cmd $03 AD=$3e SR=$e1
+  b7ed  01 fe ff 3c    note  rest           dur 60
+  b7f1  01 fe ff b4    note  rest           dur 180
+  b7f5  0a 5a 06       cmd $0a call  offset +1626
+  b7f8  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  b7fd  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  b802  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b807  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b80c  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b811  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  b816  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b81b  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b820  00 c1 2c 06 0e note  F5(698Hz)      dur 6 extra 14
+  b825  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b82a  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b82f  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  b834  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b839  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b83e  00 c1 2c 06 0e note  F5(698Hz)      dur 6 extra 14
+  b843  00 df 27 06 0e note  D#5(622Hz)     dur 6 extra 14
+  b848  00 a2 25 06 0e note  D5(587Hz)      dur 6 extra 14
+  b84d  00 df 27 06 0e note  D#5(622Hz)     dur 6 extra 14
+  b852  00 c1 2c 06 0e note  F5(698Hz)      dur 6 extra 14
+  b857  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b85c  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b861  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  b866  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b86b  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b870  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b875  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  b87a  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b87f  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b884  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b889  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  b88e  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b893  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b898  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b89d  0a 70 02       cmd $0a call  offset +624
+  b8a0  03 ae ee       cmd $03 AD=$ae SR=$ee
+  b8a3  04 10          cmd $04 control $10 (tri)
+  b8a5  0e 28 00 00 00 cmd $0e vibrato [28 00 00 00]
+  b8aa  01 be 3b 78    note  A#5(932Hz)     dur 120
+  b8ae  0d 82 bc       cmd $0d glide time 15490 (glide ON)
+  b8b1  01 63 38 78    note  A5(880Hz)      dur 120
+  b8b5  01 3c 32 5a    note  G5(784Hz)      dur 90
+  b8b9  01 c1 2c 1e    note  F5(698Hz)      dur 30
+  b8bd  01 3c 32 78    note  G5(784Hz)      dur 120
+  b8c1  08 e2 ff 02 00 f5 52 cmd $08 repeat x2, back 30 bytes
+  b8c8  0d 00 00       cmd $0d glide time 0 (off)
+  b8cb  0e 00 00 00 00 cmd $0e vibrato [00 00 00 00]
+  b8d0  03 3e e1       cmd $03 AD=$3e SR=$e1
+  b8d3  01 00 00 00    note  -              dur 0
+  b8d7  0b             cmd $0b gate off
+  b8d8  04 20          cmd $04 control $20 (saw)
+  b8da  0a 75 05       cmd $0a call  offset +1397
+  b8dd  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  b8e2  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  b8e7  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b8ec  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b8f1  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b8f6  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  b8fb  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b900  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b905  00 c1 2c 06 0e note  F5(698Hz)      dur 6 extra 14
+  b90a  00 df 27 06 0e note  D#5(622Hz)     dur 6 extra 14
+  b90f  00 a2 25 06 0e note  D5(587Hz)      dur 6 extra 14
+  b914  00 df 27 06 0e note  D#5(622Hz)     dur 6 extra 14
+  b919  00 c1 2c 06 0e note  F5(698Hz)      dur 6 extra 14
+  b91e  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b923  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b928  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  b92d  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b932  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b937  00 c1 2c 06 0e note  F5(698Hz)      dur 6 extra 14
+  b93c  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b941  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b946  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  b94b  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b950  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b955  00 c1 2c 06 0e note  F5(698Hz)      dur 6 extra 14
+  b95a  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b95f  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b964  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  b969  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b96e  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b973  00 c1 2c 06 0e note  F5(698Hz)      dur 6 extra 14
+  b978  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  b97d  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  b982  0a 8b 01       cmd $0a call  offset +395
+  b985  03 3e e1       cmd $03 AD=$3e SR=$e1
+  b988  00 be 3b 0c 08 note  A#5(932Hz)     dur 12 extra 8
+  b98d  00 be 3b 12 0c note  A#5(932Hz)     dur 18 extra 12
+  b992  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  b997  03 4a c4       cmd $03 AD=$4a SR=$c4
+  b99a  00 63 38 33 09 note  A5(880Hz)      dur 51 extra 9
+  b99f  03 3e e1       cmd $03 AD=$3e SR=$e1
+  b9a2  00 3c 32 0c 08 note  G5(784Hz)      dur 12 extra 8
+  b9a7  00 3c 32 12 0c note  G5(784Hz)      dur 18 extra 12
+  b9ac  00 3c 32 06 04 note  G5(784Hz)      dur 6 extra 4
+  b9b1  03 4a c4       cmd $03 AD=$4a SR=$c4
+  b9b4  00 c1 2c 33 09 note  F5(698Hz)      dur 51 extra 9
+  b9b9  03 3e e1       cmd $03 AD=$3e SR=$e1
+  b9bc  00 df 27 0c 08 note  D#5(622Hz)     dur 12 extra 8
+  b9c1  00 df 27 12 0c note  D#5(622Hz)     dur 18 extra 12
+  b9c6  00 df 27 06 04 note  D#5(622Hz)     dur 6 extra 4
+  b9cb  00 c1 2c 0c 08 note  F5(698Hz)      dur 12 extra 8
+  b9d0  00 c1 2c 12 0c note  F5(698Hz)      dur 18 extra 12
+  b9d5  00 c1 2c 06 04 note  F5(698Hz)      dur 6 extra 4
+  b9da  00 3c 32 0c 08 note  G5(784Hz)      dur 12 extra 8
+  b9df  00 3c 32 06 04 note  G5(784Hz)      dur 6 extra 4
+  b9e4  00 c1 2c 0c 08 note  F5(698Hz)      dur 12 extra 8
+  b9e9  03 4a c4       cmd $03 AD=$4a SR=$c4
+  b9ec  00 df 27 3c 0a note  D#5(622Hz)     dur 60 extra 10
+  b9f1  03 ae ee       cmd $03 AD=$ae SR=$ee
+  b9f4  04 10          cmd $04 control $10 (tri)
+  b9f6  0e 28 00 00 00 cmd $0e vibrato [28 00 00 00]
+  b9fb  01 be 3b 78    note  A#5(932Hz)     dur 120
+  b9ff  0d 82 bc       cmd $0d glide time 15490 (glide ON)
+  ba02  01 63 38 78    note  A5(880Hz)      dur 120
+  ba06  01 3c 32 5a    note  G5(784Hz)      dur 90
+  ba0a  01 c1 2c 1e    note  F5(698Hz)      dur 30
+  ba0e  01 3c 32 78    note  G5(784Hz)      dur 120
+  ba12  01 be 3b 78    note  A#5(932Hz)     dur 120
+  ba16  01 63 38 78    note  A5(880Hz)      dur 120
+  ba1a  01 be 3b b4    note  A#5(932Hz)     dur 180
+  ba1e  0d 00 00       cmd $0d glide time 0 (off)
+  ba21  03 3a 0b       cmd $03 AD=$3a SR=$0b
+  ba24  0a 2b 06       cmd $0a call  offset +1579
+  ba27  01 31 1c 46    note  A4(440Hz)      dur 70
+  ba2b  0a 24 06       cmd $0a call  offset +1572
+  ba2e  01 31 1c 46    note  A4(440Hz)      dur 70
+  ba32  0a f8 05       cmd $0a call  offset +1528
+  ba35  01 df 1d 46    note  A#4(466Hz)     dur 70
+  ba39  0a f1 05       cmd $0a call  offset +1521
+  ba3c  01 a2 25 46    note  D5(587Hz)      dur 70
+  ba40  01 31 1c 14    note  A4(440Hz)      dur 20
+  ba44  01 a2 25 0a    note  D5(587Hz)      dur 10
+  ba48  01 87 21 14    note  C5(523Hz)      dur 20
+  ba4c  01 a2 25 46    note  D5(587Hz)      dur 70
+  ba50  01 31 1c 14    note  A4(440Hz)      dur 20
+  ba54  01 c1 2c 0a    note  F5(698Hz)      dur 10
+  ba58  01 a2 25 14    note  D5(587Hz)      dur 20
+  ba5c  01 c1 2c 1e    note  F5(698Hz)      dur 30
+  ba60  01 a2 25 28    note  D5(587Hz)      dur 40
+  ba64  01 31 1c 0a    note  A4(440Hz)      dur 10
+  ba68  01 c1 2c 0a    note  F5(698Hz)      dur 10
+  ba6c  01 a2 25 0a    note  D5(587Hz)      dur 10
+  ba70  01 c1 2c 14    note  F5(698Hz)      dur 20
+  ba74  01 31 1c 46    note  A4(440Hz)      dur 70
+  ba78  0a b2 05       cmd $0a call  offset +1458
+  ba7b  01 df 1d 46    note  A#4(466Hz)     dur 70
+  ba7f  0a ab 05       cmd $0a call  offset +1451
+  ba82  01 a2 25 46    note  D5(587Hz)      dur 70
+  ba86  0a c9 05       cmd $0a call  offset +1481
+  ba89  01 31 1c 46    note  A4(440Hz)      dur 70
+  ba8d  01 d1 12 14    note  D4(294Hz)      dur 20
+  ba91  01 df 1d 1e    note  A#4(466Hz)     dur 30
+  ba95  01 1e 19 0a    note  G4(392Hz)      dur 10
+  ba99  01 a2 25 1e    note  D5(587Hz)      dur 30
+  ba9d  01 df 1d 14    note  A#4(466Hz)     dur 20
+  baa1  01 3c 32 1e    note  G5(784Hz)      dur 30
+  baa5  01 a2 25 0a    note  D5(587Hz)      dur 10
+  baa9  01 be 3b 1e    note  A#5(932Hz)     dur 30
+  baad  01 3c 32 14    note  G5(784Hz)      dur 20
+  bab1  01 45 4b 1e    note  D6(1175Hz)     dur 30
+  bab5  01 be 3b 0a    note  A#5(932Hz)     dur 10
+  bab9  01 79 64 1e    note  G6(1568Hz)     dur 30
+  babd  01 45 4b 14    note  D6(1175Hz)     dur 20
+  bac1  01 7c 77 1e    note  A#6(1865Hz)    dur 30
+  bac5  01 79 64 1e    note  G6(1568Hz)     dur 30
+  bac9  01 45 4b 1e    note  D6(1175Hz)     dur 30
+  bacd  01 be 3b 1e    note  A#5(932Hz)     dur 30
+  bad1  01 a2 25 46    note  D5(587Hz)      dur 70
+  bad5  01 a2 25 14    note  D5(587Hz)      dur 20
+  bad9  01 63 38 0a    note  A5(880Hz)      dur 10
+  badd  01 3c 32 14    note  G5(784Hz)      dur 20
+  bae1  01 63 38 1e    note  A5(880Hz)      dur 30
+  bae5  01 63 38 0a    note  A5(880Hz)      dur 10
+  bae9  01 3c 32 0a    note  G5(784Hz)      dur 10
+  baed  01 63 38 0a    note  A5(880Hz)      dur 10
+  baf1  01 3c 32 0a    note  G5(784Hz)      dur 10
+  baf5  01 a2 25 14    note  D5(587Hz)      dur 20
+  baf9  01 63 38 0a    note  A5(880Hz)      dur 10
+  bafd  01 3c 32 14    note  G5(784Hz)      dur 20
+  bb01  01 63 38 46    note  A5(880Hz)      dur 70
+  bb05  0a 25 05       cmd $0a call  offset +1317
+  bb08  01 df 1d 46    note  A#4(466Hz)     dur 70
+  bb0c  0a 00 04       cmd $0a call  offset +1024
+  bb0f  0c             cmd $0c return / end
+  bb10  03 3e e1       cmd $03 AD=$3e SR=$e1
+  bb13  00 be 3b 0c 08 note  A#5(932Hz)     dur 12 extra 8
+  bb18  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  bb1d  00 be 3b 0c 08 note  A#5(932Hz)     dur 12 extra 8
+  bb22  03 4a c4       cmd $03 AD=$4a SR=$c4
+  bb25  00 63 38 3c 0a note  A5(880Hz)      dur 60 extra 10
+  bb2a  03 3e e1       cmd $03 AD=$3e SR=$e1
+  bb2d  00 3c 32 0c 08 note  G5(784Hz)      dur 12 extra 8
+  bb32  00 3c 32 06 04 note  G5(784Hz)      dur 6 extra 4
+  bb37  00 3c 32 0c 08 note  G5(784Hz)      dur 12 extra 8
+  bb3c  03 4a c4       cmd $03 AD=$4a SR=$c4
+  bb3f  00 c1 2c 3c 0a note  F5(698Hz)      dur 60 extra 10
+  bb44  03 3e e1       cmd $03 AD=$3e SR=$e1
+  bb47  00 df 27 0c 08 note  D#5(622Hz)     dur 12 extra 8
+  bb4c  00 df 27 0c 08 note  D#5(622Hz)     dur 12 extra 8
+  bb51  00 df 27 0c 08 note  D#5(622Hz)     dur 12 extra 8
+  bb56  00 c1 2c 0c 08 note  F5(698Hz)      dur 12 extra 8
+  bb5b  00 c1 2c 0c 08 note  F5(698Hz)      dur 12 extra 8
+  bb60  00 c1 2c 0c 08 note  F5(698Hz)      dur 12 extra 8
+  bb65  00 3c 32 0c 08 note  G5(784Hz)      dur 12 extra 8
+  bb6a  00 3c 32 0c 08 note  G5(784Hz)      dur 12 extra 8
+  bb6f  00 c1 2c 0c 08 note  F5(698Hz)      dur 12 extra 8
+  bb74  03 4a c4       cmd $03 AD=$4a SR=$c4
+  bb77  00 df 27 33 09 note  D#5(622Hz)     dur 51 extra 9
+
+== song 6 voice 2  $bb7c-$be9c   (byte 0 = $0c, skipped)
+  bb7d  10             cmd $10 voice silent
+  bb7e  04 20          cmd $04 control $20 (saw)
+  bb80  03 3e e1       cmd $03 AD=$3e SR=$e1
+  bb83  01 fe ff 3c    note  rest           dur 60
+  bb87  01 fe ff b4    note  rest           dur 180
+  bb8b  0a 3e 02       cmd $0a call  offset +574
+  bb8e  00 83 59 06 0e note  F6(1397Hz)     dur 6 extra 14
+  bb93  00 bf 4f 06 0e note  D#6(1244Hz)    dur 6 extra 14
+  bb98  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bb9d  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  bba2  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bba7  00 bf 4f 06 0e note  D#6(1244Hz)    dur 6 extra 14
+  bbac  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bbb1  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  bbb6  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bbbb  00 bf 4f 06 0e note  D#6(1244Hz)    dur 6 extra 14
+  bbc0  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bbc5  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  bbca  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  bbcf  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  bbd4  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  bbd9  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  bbde  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  bbe3  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  bbe8  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bbed  00 bf 4f 06 0e note  D#6(1244Hz)    dur 6 extra 14
+  bbf2  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bbf7  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  bbfc  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bc01  00 bf 4f 06 0e note  D#6(1244Hz)    dur 6 extra 14
+  bc06  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bc0b  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  bc10  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bc15  00 bf 4f 06 0e note  D#6(1244Hz)    dur 6 extra 14
+  bc1a  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bc1f  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  bc24  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bc29  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bc2e  00 45 4b 06 04 note  D6(1175Hz)     dur 6 extra 4
+  bc33  0a af 01       cmd $0a call  offset +431
+  bc36  03 ae ee       cmd $03 AD=$ae SR=$ee
+  bc39  04 10          cmd $04 control $10 (tri)
+  bc3b  0e 28 00 00 00 cmd $0e vibrato [28 00 00 00]
+  bc40  01 3c 32 78    note  G5(784Hz)      dur 120
+  bc44  0d 82 bc       cmd $0d glide time 15490 (glide ON)
+  bc47  01 c1 2c 78    note  F5(698Hz)      dur 120
+  bc4b  01 df 27 5a    note  D#5(622Hz)     dur 90
+  bc4f  01 a2 25 1e    note  D5(587Hz)      dur 30
+  bc53  01 df 27 78    note  D#5(622Hz)     dur 120
+  bc57  08 e2 ff 02 40 00 00 cmd $08 repeat x2, back 30 bytes
+  bc5e  0d 00 00       cmd $0d glide time 0 (off)
+  bc61  0e 00 00 00 00 cmd $0e vibrato [00 00 00 00]
+  bc66  03 3e e1       cmd $03 AD=$3e SR=$e1
+  bc69  01 00 00 00    note  -              dur 0
+  bc6d  0b             cmd $0b gate off
+  bc6e  04 20          cmd $04 control $20 (saw)
+  bc70  0a 59 01       cmd $0a call  offset +345
+  bc73  00 83 59 06 0e note  F6(1397Hz)     dur 6 extra 14
+  bc78  00 bf 4f 06 0e note  D#6(1244Hz)    dur 6 extra 14
+  bc7d  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bc82  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  bc87  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bc8c  00 bf 4f 06 0e note  D#6(1244Hz)    dur 6 extra 14
+  bc91  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bc96  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  bc9b  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  bca0  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  bca5  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  bcaa  00 63 38 06 0e note  A5(880Hz)      dur 6 extra 14
+  bcaf  00 be 3b 06 0e note  A#5(932Hz)     dur 6 extra 14
+  bcb4  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  bcb9  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bcbe  00 bf 4f 06 0e note  D#6(1244Hz)    dur 6 extra 14
+  bcc3  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bcc8  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  bccd  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bcd2  00 bf 4f 06 0e note  D#6(1244Hz)    dur 6 extra 14
+  bcd7  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bcdc  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  bce1  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bce6  00 bf 4f 06 0e note  D#6(1244Hz)    dur 6 extra 14
+  bceb  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bcf0  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  bcf5  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bcfa  00 bf 4f 06 0e note  D#6(1244Hz)    dur 6 extra 14
+  bcff  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bd04  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  bd09  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  bd0e  00 bf 4f 06 0e note  D#6(1244Hz)    dur 6 extra 14
+  bd13  00 bf 4f 06 04 note  D#6(1244Hz)    dur 6 extra 4
+  bd18  0a ca 00       cmd $0a call  offset +202
+  bd1b  03 3e e1       cmd $03 AD=$3e SR=$e1
+  bd1e  00 45 4b 0c 08 note  D6(1175Hz)     dur 12 extra 8
+  bd23  00 45 4b 12 0c note  D6(1175Hz)     dur 18 extra 12
+  bd28  00 45 4b 06 04 note  D6(1175Hz)     dur 6 extra 4
+  bd2d  03 4a c4       cmd $03 AD=$4a SR=$c4
+  bd30  00 0f 43 33 09 note  C6(1046Hz)     dur 51 extra 9
+  bd35  03 3e e1       cmd $03 AD=$3e SR=$e1
+  bd38  00 be 3b 0c 08 note  A#5(932Hz)     dur 12 extra 8
+  bd3d  00 be 3b 12 0c note  A#5(932Hz)     dur 18 extra 12
+  bd42  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  bd47  03 4a c4       cmd $03 AD=$4a SR=$c4
+  bd4a  00 63 38 33 09 note  A5(880Hz)      dur 51 extra 9
+  bd4f  03 3e e1       cmd $03 AD=$3e SR=$e1
+  bd52  00 3c 32 0c 08 note  G5(784Hz)      dur 12 extra 8
+  bd57  00 3c 32 12 0c note  G5(784Hz)      dur 18 extra 12
+  bd5c  00 3c 32 06 04 note  G5(784Hz)      dur 6 extra 4
+  bd61  00 63 38 0c 08 note  A5(880Hz)      dur 12 extra 8
+  bd66  00 63 38 12 0c note  A5(880Hz)      dur 18 extra 12
+  bd6b  00 63 38 06 04 note  A5(880Hz)      dur 6 extra 4
+  bd70  00 be 3b 0c 08 note  A#5(932Hz)     dur 12 extra 8
+  bd75  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  bd7a  00 63 38 0c 08 note  A5(880Hz)      dur 12 extra 8
+  bd7f  03 4a c4       cmd $03 AD=$4a SR=$c4
+  bd82  00 3c 32 3c 0a note  G5(784Hz)      dur 60 extra 10
+  bd87  03 ae ee       cmd $03 AD=$ae SR=$ee
+  bd8a  04 10          cmd $04 control $10 (tri)
+  bd8c  0e 28 00 00 00 cmd $0e vibrato [28 00 00 00]
+  bd91  01 3c 32 78    note  G5(784Hz)      dur 120
+  bd95  0d 82 bc       cmd $0d glide time 15490 (glide ON)
+  bd98  01 c1 2c 78    note  F5(698Hz)      dur 120
+  bd9c  01 df 27 5a    note  D#5(622Hz)     dur 90
+  bda0  01 a2 25 1e    note  D5(587Hz)      dur 30
+  bda4  01 df 27 78    note  D#5(622Hz)     dur 120
+  bda8  01 3c 32 78    note  G5(784Hz)      dur 120
+  bdac  01 c1 2c 78    note  F5(698Hz)      dur 120
+  bdb0  01 3c 32 b4    note  G5(784Hz)      dur 180
+  bdb4  0d 00 00       cmd $0d glide time 0 (off)
+  bdb7  0e 00 00 00 00 cmd $0e vibrato [00 00 00 00]
+  bdbc  01 00 00 1d    note  -              dur 29
+  bdc0  0e 28 00 00 00 cmd $0e vibrato [28 00 00 00]
+  bdc5  03 28 0b       cmd $03 AD=$28 SR=$0b
+  bdc8  0a 59 fc       cmd $0a call  offset -935
+  bdcb  0c             cmd $0c return / end
+  bdcc  00 00 00 02 08 note  -              dur 2 extra 8
+  bdd1  00 79 64 06 0e note  G6(1568Hz)     dur 6 extra 14
+  bdd6  08 f4 ff 02 20 00 fe cmd $08 repeat x2, back 12 bytes
+  bddd  08 ed ff 04 20 00 07 cmd $08 repeat x4, back 19 bytes
+  bde4  0c             cmd $0c return / end
+  bde5  03 3e e1       cmd $03 AD=$3e SR=$e1
+  bde8  00 45 4b 0c 08 note  D6(1175Hz)     dur 12 extra 8
+  bded  00 45 4b 06 04 note  D6(1175Hz)     dur 6 extra 4
+  bdf2  00 45 4b 0c 08 note  D6(1175Hz)     dur 12 extra 8
+  bdf7  03 4a c4       cmd $03 AD=$4a SR=$c4
+  bdfa  00 0f 43 3c 0a note  C6(1046Hz)     dur 60 extra 10
+  bdff  03 3e e1       cmd $03 AD=$3e SR=$e1
+  be02  00 be 3b 0c 08 note  A#5(932Hz)     dur 12 extra 8
+  be07  00 be 3b 06 04 note  A#5(932Hz)     dur 6 extra 4
+  be0c  00 be 3b 0c 08 note  A#5(932Hz)     dur 12 extra 8
+  be11  03 4a c4       cmd $03 AD=$4a SR=$c4
+  be14  00 63 38 3c 0a note  A5(880Hz)      dur 60 extra 10
+  be19  03 3e e1       cmd $03 AD=$3e SR=$e1
+  be1c  00 3c 32 0c 08 note  G5(784Hz)      dur 12 extra 8
+  be21  00 3c 32 0c 08 note  G5(784Hz)      dur 12 extra 8
+  be26  00 3c 32 0c 08 note  G5(784Hz)      dur 12 extra 8
+  be2b  00 63 38 0c 08 note  A5(880Hz)      dur 12 extra 8
+  be30  00 63 38 0c 08 note  A5(880Hz)      dur 12 extra 8
+  be35  00 63 38 0c 08 note  A5(880Hz)      dur 12 extra 8
+  be3a  00 be 3b 0c 08 note  A#5(932Hz)     dur 12 extra 8
+  be3f  00 be 3b 0c 08 note  A#5(932Hz)     dur 12 extra 8
+  be44  00 63 38 0c 08 note  A5(880Hz)      dur 12 extra 8
+  be49  03 4a c4       cmd $03 AD=$4a SR=$c4
+  be4c  00 3c 32 33 09 note  G5(784Hz)      dur 51 extra 9
+  be51  0c             cmd $0c return / end
+  be52  00 3c 32 06 0e note  G5(784Hz)      dur 6 extra 14
+  be57  00 79 64 06 0e note  G6(1568Hz)     dur 6 extra 14
+  be5c  00 79 64 06 0e note  G6(1568Hz)     dur 6 extra 14
+  be61  00 83 59 06 0e note  F6(1397Hz)     dur 6 extra 14
+  be66  00 79 64 06 0e note  G6(1568Hz)     dur 6 extra 14
+  be6b  00 79 64 06 0e note  G6(1568Hz)     dur 6 extra 14
+  be70  00 bf 4f 06 0e note  D#6(1244Hz)    dur 6 extra 14
+  be75  00 79 64 06 0e note  G6(1568Hz)     dur 6 extra 14
+  be7a  00 79 64 06 0e note  G6(1568Hz)     dur 6 extra 14
+  be7f  00 45 4b 06 0e note  D6(1175Hz)     dur 6 extra 14
+  be84  00 79 64 06 0e note  G6(1568Hz)     dur 6 extra 14
+  be89  00 79 64 06 0e note  G6(1568Hz)     dur 6 extra 14
+  be8e  00 0f 43 06 0e note  C6(1046Hz)     dur 6 extra 14
+  be93  00 79 64 06 0e note  G6(1568Hz)     dur 6 extra 14
+  be98  00 79 64 06 0e note  G6(1568Hz)     dur 6 extra 14
+
+== song 6 voice 3  $be9d-$c09f   (byte 0 = $0c, skipped)
+  be9e  10             cmd $10 voice silent
+  be9f  06 30 04 64 00 00 00 00 cmd $06 filter  mode/vol $30 res/route $04 cutoff 100..0 up 0 dn 0 (flag 0)
+  bea7  04 20          cmd $04 control $20 (saw)
+  bea9  03 59 0d       cmd $03 AD=$59 SR=$0d
+  beac  01 fe ff 3c    note  rest           dur 60
+  beb0  00 23 03 0e 06 note  G1(49Hz)       dur 14 extra 6
+  beb5  01 23 03 0a    note  G1(49Hz)       dur 10
+  beb9  08 f0 ff c3 57 09 00 cmd $08 repeat x195, back 16 bytes
+  bec0  00 b4 04 0e 06 note  D2(73Hz)       dur 14 extra 6
+  bec5  01 b4 04 0a    note  D2(73Hz)       dur 10
+  bec9  08 f0 ff 0f d4 0c 00 cmd $08 repeat x15, back 16 bytes
+  bed0  00 23 03 0e 06 note  G1(49Hz)       dur 14 extra 6
+  bed5  01 23 03 0a    note  G1(49Hz)       dur 10
+  bed9  08 f0 ff 13 69 e9 00 cmd $08 repeat x19, back 16 bytes
+  bee0  0a 9c 01       cmd $0a call  offset +412
+  bee3  0a aa 01       cmd $0a call  offset +426
+  bee6  08 f3 ff 04 c7 d0 00 cmd $08 repeat x4, back 13 bytes
+  beed  0a 8f 01       cmd $0a call  offset +399
+  bef0  00 23 03 0e 06 note  G1(49Hz)       dur 14 extra 6
+  bef5  01 23 03 0a    note  G1(49Hz)       dur 10
+  bef9  08 f0 ff 0b 81 cb 00 cmd $08 repeat x11, back 16 bytes
+  bf00  0a 7c 01       cmd $0a call  offset +380
+  bf03  0a 8a 01       cmd $0a call  offset +394
+  bf06  00 23 03 0e 06 note  G1(49Hz)       dur 14 extra 6
+  bf0b  03 59 09       cmd $03 AD=$59 SR=$09
+  bf0e  0c             cmd $0c return / end
+  bf0f  0a 1b 01       cmd $0a call  offset +283
+  bf12  01 df 1d 46    note  A#4(466Hz)     dur 70
+  bf16  0a 39 01       cmd $0a call  offset +313
+  bf19  01 31 1c 28    note  A4(440Hz)      dur 40
+  bf1d  01 a2 25 1e    note  D5(587Hz)      dur 30
+  bf21  0a 09 01       cmd $0a call  offset +265
+  bf24  01 df 1d 46    note  A#4(466Hz)     dur 70
+  bf28  0a 02 01       cmd $0a call  offset +258
+  bf2b  01 df 1d 46    note  A#4(466Hz)     dur 70
+  bf2f  0a 20 01       cmd $0a call  offset +288
+  bf32  01 31 1c 1e    note  A4(440Hz)      dur 30
+  bf36  01 a2 25 28    note  D5(587Hz)      dur 40
+  bf3a  0a f0 00       cmd $0a call  offset +240
+  bf3d  01 df 1d 46    note  A#4(466Hz)     dur 70
+  bf41  0a e9 00       cmd $0a call  offset +233
+  bf44  01 df 1d 46    note  A#4(466Hz)     dur 70
+  bf48  01 31 1c 14    note  A4(440Hz)      dur 20
+  bf4c  01 a2 25 0a    note  D5(587Hz)      dur 10
+  bf50  01 87 21 14    note  C5(523Hz)      dur 20
+  bf54  01 a2 25 46    note  D5(587Hz)      dur 70
+  bf58  01 31 1c 14    note  A4(440Hz)      dur 20
+  bf5c  01 63 38 0a    note  A5(880Hz)      dur 10
+  bf60  01 3c 32 14    note  G5(784Hz)      dur 20
+  bf64  01 63 38 1e    note  A5(880Hz)      dur 30
+  bf68  01 a2 25 28    note  D5(587Hz)      dur 40
+  bf6c  01 d1 12 14    note  D4(294Hz)      dur 20
+  bf70  01 1e 19 0a    note  G4(392Hz)      dur 10
+  bf74  01 31 1c 14    note  A4(440Hz)      dur 20
+  bf78  01 df 1d 1e    note  A#4(466Hz)     dur 30
+  bf7c  01 df 1d 1e    note  A#4(466Hz)     dur 30
+  bf80  01 1e 19 0a    note  G4(392Hz)      dur 10
+  bf84  01 a2 25 1e    note  D5(587Hz)      dur 30
+  bf88  01 df 1d 14    note  A#4(466Hz)     dur 20
+  bf8c  01 3c 32 1e    note  G5(784Hz)      dur 30
+  bf90  01 a2 25 0a    note  D5(587Hz)      dur 10
+  bf94  01 be 3b 1e    note  A#5(932Hz)     dur 30
+  bf98  01 3c 32 14    note  G5(784Hz)      dur 20
+  bf9c  01 45 4b 1e    note  D6(1175Hz)     dur 30
+  bfa0  01 be 3b 1e    note  A#5(932Hz)     dur 30
+  bfa4  01 3c 32 1e    note  G5(784Hz)      dur 30
+  bfa8  01 a2 25 3c    note  D5(587Hz)      dur 60
+  bfac  01 d1 12 0a    note  D4(294Hz)      dur 10
+  bfb0  01 31 1c 0a    note  A4(440Hz)      dur 10
+  bfb4  01 1e 19 0a    note  G4(392Hz)      dur 10
+  bfb8  01 31 1c 1e    note  A4(440Hz)      dur 30
+  bfbc  01 d1 12 0a    note  D4(294Hz)      dur 10
+  bfc0  01 31 1c 0a    note  A4(440Hz)      dur 10
+  bfc4  01 1e 19 0a    note  G4(392Hz)      dur 10
+  bfc8  01 31 1c 1e    note  A4(440Hz)      dur 30
+  bfcc  01 d1 12 0a    note  D4(294Hz)      dur 10
+  bfd0  01 31 1c 19    note  A4(440Hz)      dur 25
+  bfd4  01 31 1c 19    note  A4(440Hz)      dur 25
+  bfd8  01 1e 19 28    note  G4(392Hz)      dur 40
+  bfdc  01 31 1c 32    note  A4(440Hz)      dur 50
+  bfe0  01 df 1d 0a    note  A#4(466Hz)     dur 10
+  bfe4  01 31 1c 0a    note  A4(440Hz)      dur 10
+  bfe8  01 1e 19 0a    note  G4(392Hz)      dur 10
+  bfec  01 31 1c 0a    note  A4(440Hz)      dur 10
+  bff0  01 df 1d 19    note  A#4(466Hz)     dur 25
+  bff4  01 31 1c 19    note  A4(440Hz)      dur 25
+  bff8  01 1e 19 1e    note  G4(392Hz)      dur 30
+  bffc  01 df 1d 0a    note  A#4(466Hz)     dur 10
+  c000  01 31 1c 0a    note  A4(440Hz)      dur 10
+  c004  01 1e 19 0a    note  G4(392Hz)      dur 10
+  c008  01 31 1c 0a    note  A4(440Hz)      dur 10
+  c00c  01 df 1d 19    note  A#4(466Hz)     dur 25
+  c010  01 31 1c 19    note  A4(440Hz)      dur 25
+  c014  01 1e 19 1e    note  G4(392Hz)      dur 30
+  c018  01 df 1d 0a    note  A#4(466Hz)     dur 10
+  c01c  01 31 1c 0a    note  A4(440Hz)      dur 10
+  c020  01 1e 19 0a    note  G4(392Hz)      dur 10
+  c024  01 31 1c 0a    note  A4(440Hz)      dur 10
+  c028  01 d1 12 3c    note  D4(294Hz)      dur 60
+  c02c  0c             cmd $0c return / end
+  c02d  01 d1 12 14    note  D4(294Hz)      dur 20
+  c031  01 1e 19 0a    note  G4(392Hz)      dur 10
+  c035  01 31 1c 14    note  A4(440Hz)      dur 20
+  c039  01 df 1d 1e    note  A#4(466Hz)     dur 30
+  c03d  01 31 1c 1e    note  A4(440Hz)      dur 30
+  c041  01 1e 19 0a    note  G4(392Hz)      dur 10
+  c045  01 d1 12 14    note  D4(294Hz)      dur 20
+  c049  01 1e 19 0a    note  G4(392Hz)      dur 10
+  c04d  01 31 1c 14    note  A4(440Hz)      dur 20
+  c051  0c             cmd $0c return / end
+  c052  01 31 1c 14    note  A4(440Hz)      dur 20
+  c056  01 c1 2c 0a    note  F5(698Hz)      dur 10
+  c05a  01 a2 25 14    note  D5(587Hz)      dur 20
+  c05e  01 31 1c 1e    note  A4(440Hz)      dur 30
+  c062  01 c1 2c 0a    note  F5(698Hz)      dur 10
+  c066  01 a2 25 0a    note  D5(587Hz)      dur 10
+  c06a  01 c1 2c 0a    note  F5(698Hz)      dur 10
+  c06e  01 a2 25 0a    note  D5(587Hz)      dur 10
+  c072  01 31 1c 14    note  A4(440Hz)      dur 20
+  c076  01 c1 2c 0a    note  F5(698Hz)      dur 10
+  c07a  01 a2 25 14    note  D5(587Hz)      dur 20
+  c07e  0c             cmd $0c return / end
+  c07f  00 b4 04 0e 06 note  D2(73Hz)       dur 14 extra 6
+  c084  01 b4 04 0a    note  D2(73Hz)       dur 10
+  c088  08 f0 ff 07 f7 8d 00 cmd $08 repeat x7, back 16 bytes
+  c08f  0c             cmd $0c return / end
+  c090  00 23 03 0e 06 note  G1(49Hz)       dur 14 extra 6
+  c095  01 23 03 0a    note  G1(49Hz)       dur 10
+  c099  08 f0 ff 0f 40 30 00 cmd $08 repeat x15, back 16 bytes
+
+== song 7 voice 1  $c0a0-$c462   (byte 0 = $0c, skipped)
+  c0a1  10             cmd $10 voice silent
+  c0a2  09 0f 00 00 00 00 cmd $09 volume  start 15 limit 0 up 0 dn 0
+  c0a8  04 40          cmd $04 control $40 (pulse)
+  c0aa  07 96 07 96 08 06 00 00 00 00 cmd $07 pulse width $796 ..$896  [96 07 96 08 06 00 00 00 00]
+  c0b4  03 19 0b       cmd $03 AD=$19 SR=$0b
+  c0b7  01 fe ff 3c    note  rest           dur 60
+  c0bb  01 fe ff 10    note  rest           dur 16
+  c0bf  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c0c3  01 31 1c 10    note  A4(440Hz)      dur 16
+  c0c7  01 a2 25 10    note  D5(587Hz)      dur 16
+  c0cb  01 fe ff 10    note  rest           dur 16
+  c0cf  01 1f 15 10    note  E4(330Hz)      dur 16
+  c0d3  01 31 1c 10    note  A4(440Hz)      dur 16
+  c0d7  01 86 23 10    note  C#5(554Hz)     dur 16
+  c0db  01 fe ff 10    note  rest           dur 16
+  c0df  01 d1 12 10    note  D4(294Hz)      dur 16
+  c0e3  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c0e7  01 a5 1f 10    note  B4(494Hz)      dur 16
+  c0eb  01 fe ff 10    note  rest           dur 16
+  c0ef  01 c3 11 10    note  C#4(277Hz)     dur 16
+  c0f3  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c0f7  01 31 1c 10    note  A4(440Hz)      dur 16
+  c0fb  01 fe ff 10    note  rest           dur 16
+  c0ff  01 d2 0f 10    note  B3(247Hz)      dur 16
+  c103  01 d1 12 10    note  D4(294Hz)      dur 16
+  c107  01 1e 19 10    note  G4(392Hz)      dur 16
+  c10b  01 fe ff 10    note  rest           dur 16
+  c10f  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c113  01 31 1c 10    note  A4(440Hz)      dur 16
+  c117  01 a2 25 10    note  D5(587Hz)      dur 16
+  c11b  01 fe ff 10    note  rest           dur 16
+  c11f  01 1f 15 10    note  E4(330Hz)      dur 16
+  c123  01 a5 1f 10    note  B4(494Hz)      dur 16
+  c127  01 a2 25 10    note  D5(587Hz)      dur 16
+  c12b  01 fe ff 10    note  rest           dur 16
+  c12f  01 1f 15 10    note  E4(330Hz)      dur 16
+  c133  01 31 1c 10    note  A4(440Hz)      dur 16
+  c137  01 86 23 10    note  C#5(554Hz)     dur 16
+  c13b  01 fe ff 10    note  rest           dur 16
+  c13f  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c143  01 31 1c 10    note  A4(440Hz)      dur 16
+  c147  01 a2 25 10    note  D5(587Hz)      dur 16
+  c14b  01 fe ff 10    note  rest           dur 16
+  c14f  01 1f 15 10    note  E4(330Hz)      dur 16
+  c153  01 31 1c 10    note  A4(440Hz)      dur 16
+  c157  01 86 23 10    note  C#5(554Hz)     dur 16
+  c15b  01 fe ff 10    note  rest           dur 16
+  c15f  01 d1 12 10    note  D4(294Hz)      dur 16
+  c163  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c167  01 a5 1f 10    note  B4(494Hz)      dur 16
+  c16b  01 fe ff 10    note  rest           dur 16
+  c16f  01 c3 11 10    note  C#4(277Hz)     dur 16
+  c173  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c177  01 31 1c 10    note  A4(440Hz)      dur 16
+  c17b  01 fe ff 10    note  rest           dur 16
+  c17f  01 d2 0f 10    note  B3(247Hz)      dur 16
+  c183  01 d1 12 10    note  D4(294Hz)      dur 16
+  c187  01 1e 19 10    note  G4(392Hz)      dur 16
+  c18b  01 fe ff 10    note  rest           dur 16
+  c18f  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c193  01 31 1c 10    note  A4(440Hz)      dur 16
+  c197  01 a2 25 10    note  D5(587Hz)      dur 16
+  c19b  01 fe ff 10    note  rest           dur 16
+  c19f  01 1f 15 10    note  E4(330Hz)      dur 16
+  c1a3  01 a5 1f 10    note  B4(494Hz)      dur 16
+  c1a7  01 a2 25 10    note  D5(587Hz)      dur 16
+  c1ab  01 fe ff 10    note  rest           dur 16
+  c1af  01 1f 15 10    note  E4(330Hz)      dur 16
+  c1b3  01 31 1c 10    note  A4(440Hz)      dur 16
+  c1b7  01 86 23 10    note  C#5(554Hz)     dur 16
+  c1bb  01 fe ff 10    note  rest           dur 16
+  c1bf  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c1c3  01 31 1c 10    note  A4(440Hz)      dur 16
+  c1c7  01 a2 25 10    note  D5(587Hz)      dur 16
+  c1cb  01 fe ff 10    note  rest           dur 16
+  c1cf  01 c3 11 10    note  C#4(277Hz)     dur 16
+  c1d3  01 1f 15 10    note  E4(330Hz)      dur 16
+  c1d7  01 31 1c 10    note  A4(440Hz)      dur 16
+  c1db  01 fe ff 10    note  rest           dur 16
+  c1df  01 d1 12 10    note  D4(294Hz)      dur 16
+  c1e3  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c1e7  01 a5 1f 10    note  B4(494Hz)      dur 16
+  c1eb  01 fe ff 10    note  rest           dur 16
+  c1ef  01 c3 11 10    note  C#4(277Hz)     dur 16
+  c1f3  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c1f7  01 31 1c 10    note  A4(440Hz)      dur 16
+  c1fb  01 fe ff 10    note  rest           dur 16
+  c1ff  01 d2 0f 10    note  B3(247Hz)      dur 16
+  c203  01 d1 12 10    note  D4(294Hz)      dur 16
+  c207  01 1e 19 10    note  G4(392Hz)      dur 16
+  c20b  01 fe ff 10    note  rest           dur 16
+  c20f  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c213  01 31 1c 10    note  A4(440Hz)      dur 16
+  c217  01 a2 25 10    note  D5(587Hz)      dur 16
+  c21b  01 fe ff 10    note  rest           dur 16
+  c21f  01 1f 15 10    note  E4(330Hz)      dur 16
+  c223  01 1e 19 10    note  G4(392Hz)      dur 16
+  c227  01 a2 25 10    note  D5(587Hz)      dur 16
+  c22b  01 fe ff 10    note  rest           dur 16
+  c22f  01 1f 15 10    note  E4(330Hz)      dur 16
+  c233  01 31 1c 10    note  A4(440Hz)      dur 16
+  c237  01 86 23 10    note  C#5(554Hz)     dur 16
+  c23b  01 fe ff 20    note  rest           dur 32
+  c23f  01 b5 17 20    note  F#4(370Hz)     dur 32
+  c243  01 fe ff 20    note  rest           dur 32
+  c247  01 c3 11 20    note  C#4(277Hz)     dur 32
+  c24b  01 fe ff 20    note  rest           dur 32
+  c24f  01 b5 17 20    note  F#4(370Hz)     dur 32
+  c253  01 fe ff 20    note  rest           dur 32
+  c257  01 c3 11 20    note  C#4(277Hz)     dur 32
+  c25b  01 fe ff 20    note  rest           dur 32
+  c25f  01 d2 0f 20    note  B3(247Hz)      dur 32
+  c263  01 fe ff 20    note  rest           dur 32
+  c267  01 31 1c 20    note  A4(440Hz)      dur 32
+  c26b  01 fe ff 20    note  rest           dur 32
+  c26f  01 d2 0f 20    note  B3(247Hz)      dur 32
+  c273  01 fe ff 20    note  rest           dur 32
+  c277  01 c3 11 20    note  C#4(277Hz)     dur 32
+  c27b  01 fe ff 20    note  rest           dur 32
+  c27f  01 b5 17 20    note  F#4(370Hz)     dur 32
+  c283  01 fe ff 20    note  rest           dur 32
+  c287  01 1f 15 20    note  E4(330Hz)      dur 32
+  c28b  01 fe ff 20    note  rest           dur 32
+  c28f  01 d1 12 20    note  D4(294Hz)      dur 32
+  c293  01 fe ff 20    note  rest           dur 32
+  c297  01 c3 11 20    note  C#4(277Hz)     dur 32
+  c29b  01 fe ff 20    note  rest           dur 32
+  c29f  01 d2 0f 20    note  B3(247Hz)      dur 32
+  c2a3  01 fe ff 20    note  rest           dur 32
+  c2a7  01 31 1c 20    note  A4(440Hz)      dur 32
+  c2ab  01 fe ff 20    note  rest           dur 32
+  c2af  01 d1 12 20    note  D4(294Hz)      dur 32
+  c2b3  01 fe ff 20    note  rest           dur 32
+  c2b7  01 c3 11 20    note  C#4(277Hz)     dur 32
+  c2bb  01 fe ff 10    note  rest           dur 16
+  c2bf  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c2c3  01 31 1c 20    note  A4(440Hz)      dur 32
+  c2c7  01 fe ff 10    note  rest           dur 16
+  c2cb  01 c3 11 10    note  C#4(277Hz)     dur 16
+  c2cf  01 31 1c 20    note  A4(440Hz)      dur 32
+  c2d3  01 fe ff 10    note  rest           dur 16
+  c2d7  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c2db  01 a5 1f 20    note  B4(494Hz)      dur 32
+  c2df  01 fe ff 10    note  rest           dur 16
+  c2e3  01 18 0e 10    note  A3(220Hz)      dur 16
+  c2e7  01 b5 17 20    note  F#4(370Hz)     dur 32
+  c2eb  01 fe ff 10    note  rest           dur 16
+  c2ef  01 d1 12 10    note  D4(294Hz)      dur 16
+  c2f3  01 1e 19 10    note  G4(392Hz)      dur 16
+  c2f7  01 d1 12 10    note  D4(294Hz)      dur 16
+  c2fb  01 fe ff 10    note  rest           dur 16
+  c2ff  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c303  01 31 1c 10    note  A4(440Hz)      dur 16
+  c307  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c30b  01 fe ff 10    note  rest           dur 16
+  c30f  01 d1 12 10    note  D4(294Hz)      dur 16
+  c313  01 1e 19 20    note  G4(392Hz)      dur 32
+  c317  01 fe ff 10    note  rest           dur 16
+  c31b  01 c3 11 10    note  C#4(277Hz)     dur 16
+  c31f  01 1f 15 20    note  E4(330Hz)      dur 32
+  c323  01 fe ff 20    note  rest           dur 32
+  c327  01 b5 17 20    note  F#4(370Hz)     dur 32
+  c32b  01 fe ff 20    note  rest           dur 32
+  c32f  01 d1 12 20    note  D4(294Hz)      dur 32
+  c333  01 fe ff 20    note  rest           dur 32
+  c337  01 d1 12 20    note  D4(294Hz)      dur 32
+  c33b  01 fe ff 20    note  rest           dur 32
+  c33f  01 18 0e 20    note  A3(220Hz)      dur 32
+  c343  01 fe ff 20    note  rest           dur 32
+  c347  01 d1 12 20    note  D4(294Hz)      dur 32
+  c34b  01 fe ff 20    note  rest           dur 32
+  c34f  01 b5 17 20    note  F#4(370Hz)     dur 32
+  c353  01 fe ff 10    note  rest           dur 16
+  c357  01 d1 12 10    note  D4(294Hz)      dur 16
+  c35b  01 1e 19 10    note  G4(392Hz)      dur 16
+  c35f  01 d1 12 10    note  D4(294Hz)      dur 16
+  c363  01 fe ff 10    note  rest           dur 16
+  c367  01 1f 15 10    note  E4(330Hz)      dur 16
+  c36b  01 1e 19 10    note  G4(392Hz)      dur 16
+  c36f  01 1f 15 10    note  E4(330Hz)      dur 16
+  c373  01 fe ff 08    note  rest           dur 8
+  c377  01 b5 17 08    note  F#4(370Hz)     dur 8
+  c37b  01 31 1c 08    note  A4(440Hz)      dur 8
+  c37f  01 b5 17 08    note  F#4(370Hz)     dur 8
+  c383  01 31 1c 08    note  A4(440Hz)      dur 8
+  c387  01 b5 17 08    note  F#4(370Hz)     dur 8
+  c38b  01 31 1c 08    note  A4(440Hz)      dur 8
+  c38f  01 b5 17 08    note  F#4(370Hz)     dur 8
+  c393  01 fe ff 08    note  rest           dur 8
+  c397  01 1f 15 08    note  E4(330Hz)      dur 8
+  c39b  01 1e 19 08    note  G4(392Hz)      dur 8
+  c39f  01 1f 15 08    note  E4(330Hz)      dur 8
+  c3a3  01 1e 19 08    note  G4(392Hz)      dur 8
+  c3a7  01 1f 15 08    note  E4(330Hz)      dur 8
+  c3ab  01 1e 19 08    note  G4(392Hz)      dur 8
+  c3af  01 1f 15 08    note  E4(330Hz)      dur 8
+  c3b3  01 fe ff 08    note  rest           dur 8
+  c3b7  01 d1 12 08    note  D4(294Hz)      dur 8
+  c3bb  01 b5 17 08    note  F#4(370Hz)     dur 8
+  c3bf  01 d1 12 08    note  D4(294Hz)      dur 8
+  c3c3  01 b5 17 08    note  F#4(370Hz)     dur 8
+  c3c7  01 d1 12 08    note  D4(294Hz)      dur 8
+  c3cb  01 b5 17 08    note  F#4(370Hz)     dur 8
+  c3cf  01 d1 12 08    note  D4(294Hz)      dur 8
+  c3d3  01 fe ff 08    note  rest           dur 8
+  c3d7  01 18 0e 08    note  A3(220Hz)      dur 8
+  c3db  01 d1 12 08    note  D4(294Hz)      dur 8
+  c3df  01 18 0e 08    note  A3(220Hz)      dur 8
+  c3e3  01 d1 12 08    note  D4(294Hz)      dur 8
+  c3e7  01 18 0e 08    note  A3(220Hz)      dur 8
+  c3eb  01 d1 12 08    note  D4(294Hz)      dur 8
+  c3ef  01 18 0e 08    note  A3(220Hz)      dur 8
+  c3f3  01 fe ff 08    note  rest           dur 8
+  c3f7  01 d2 0f 08    note  B3(247Hz)      dur 8
+  c3fb  01 d1 12 08    note  D4(294Hz)      dur 8
+  c3ff  01 d2 0f 08    note  B3(247Hz)      dur 8
+  c403  01 d1 12 08    note  D4(294Hz)      dur 8
+  c407  01 d2 0f 08    note  B3(247Hz)      dur 8
+  c40b  01 d1 12 08    note  D4(294Hz)      dur 8
+  c40f  01 d2 0f 08    note  B3(247Hz)      dur 8
+  c413  01 fe ff 08    note  rest           dur 8
+  c417  01 b5 17 08    note  F#4(370Hz)     dur 8
+  c41b  01 31 1c 08    note  A4(440Hz)      dur 8
+  c41f  01 b5 17 08    note  F#4(370Hz)     dur 8
+  c423  01 31 1c 08    note  A4(440Hz)      dur 8
+  c427  01 b5 17 08    note  F#4(370Hz)     dur 8
+  c42b  01 31 1c 08    note  A4(440Hz)      dur 8
+  c42f  01 b5 17 08    note  F#4(370Hz)     dur 8
+  c433  01 fe ff 10    note  rest           dur 16
+  c437  01 d1 12 10    note  D4(294Hz)      dur 16
+  c43b  01 1e 19 10    note  G4(392Hz)      dur 16
+  c43f  01 d1 12 10    note  D4(294Hz)      dur 16
+  c443  01 fe ff 10    note  rest           dur 16
+  c447  01 1f 15 10    note  E4(330Hz)      dur 16
+  c44b  01 1e 19 10    note  G4(392Hz)      dur 16
+  c44f  01 1f 15 10    note  E4(330Hz)      dur 16
+  c453  01 1e 19 20    note  G4(392Hz)      dur 32
+  c457  01 b5 17 10    note  F#4(370Hz)     dur 16
+  c45b  01 1f 15 10    note  E4(330Hz)      dur 16
+  c45f  01 b5 17 40    note  F#4(370Hz)     dur 64
+
+== song 7 voice 2  $c463-$c5be   (byte 0 = $0c, skipped)
+  c464  10             cmd $10 voice silent
+  c465  06 40 05 00 00 00 00 00 cmd $06 filter  mode/vol $40 res/route $05 cutoff 0..0 up 0 dn 0 (flag 0)
+  c46d  04 10          cmd $04 control $10 (tri)
+  c46f  03 8d 08       cmd $03 AD=$8d SR=$08
+  c472  0e 0f 00 06 00 cmd $0e vibrato [0f 00 06 00]
+  c477  01 fe ff 3c    note  rest           dur 60
+  c47b  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c480  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c485  00 d2 0f 33 0d note  B3(247Hz)      dur 51 extra 13
+  c48a  00 da 0b 33 0d note  F#3(185Hz)     dur 51 extra 13
+  c48f  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c494  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c499  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c49e  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c4a3  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c4a8  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c4ad  00 d2 0f 33 0d note  B3(247Hz)      dur 51 extra 13
+  c4b2  00 da 0b 33 0d note  F#3(185Hz)     dur 51 extra 13
+  c4b7  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c4bc  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c4c1  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c4c6  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c4cb  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c4d0  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c4d5  00 d2 0f 33 0d note  B3(247Hz)      dur 51 extra 13
+  c4da  00 da 0b 33 0d note  F#3(185Hz)     dur 51 extra 13
+  c4df  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c4e4  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c4e9  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c4ee  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c4f3  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c4f8  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c4fd  00 d2 0f 33 0d note  B3(247Hz)      dur 51 extra 13
+  c502  00 da 0b 33 0d note  F#3(185Hz)     dur 51 extra 13
+  c507  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c50c  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c511  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c516  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c51b  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c520  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c525  00 d2 0f 33 0d note  B3(247Hz)      dur 51 extra 13
+  c52a  00 da 0b 33 0d note  F#3(185Hz)     dur 51 extra 13
+  c52f  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c534  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c539  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c53e  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c543  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c548  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c54d  00 d2 0f 33 0d note  B3(247Hz)      dur 51 extra 13
+  c552  00 da 0b 33 0d note  F#3(185Hz)     dur 51 extra 13
+  c557  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c55c  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c561  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c566  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c56b  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c570  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c575  00 d2 0f 33 0d note  B3(247Hz)      dur 51 extra 13
+  c57a  00 da 0b 33 0d note  F#3(185Hz)     dur 51 extra 13
+  c57f  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c584  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c589  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c58e  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c593  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c598  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c59d  00 d2 0f 33 0d note  B3(247Hz)      dur 51 extra 13
+  c5a2  00 da 0b 33 0d note  F#3(185Hz)     dur 51 extra 13
+  c5a7  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c5ac  00 d1 12 33 0d note  D4(294Hz)      dur 51 extra 13
+  c5b1  00 8f 0c 33 0d note  G3(196Hz)      dur 51 extra 13
+  c5b6  00 18 0e 33 0d note  A3(220Hz)      dur 51 extra 13
+  c5bb  01 d1 12 80    note  D4(294Hz)      dur 128
+
+== song 7 voice 3  $c5bf-$c942   (byte 0 = $0c, skipped)
+  c5c0  10             cmd $10 voice silent
+  c5c1  04 40          cmd $04 control $40 (pulse)
+  c5c3  07 64 01 32 02 02 00 02 00 01 cmd $07 pulse width $164 ..$232  [64 01 32 02 02 00 02 00 01]
+  c5cd  03 1a 09       cmd $03 AD=$1a SR=$09
+  c5d0  01 fe ff 3c    note  rest           dur 60
+  c5d4  01 fe ff 80    note  rest           dur 128
+  c5d8  01 fe ff 80    note  rest           dur 128
+  c5dc  01 fe ff 80    note  rest           dur 128
+  c5e0  01 fe ff 80    note  rest           dur 128
+  c5e4  00 6b 2f 33 0d note  F#5(740Hz)     dur 51 extra 13
+  c5e9  00 3e 2a 33 0d note  E5(659Hz)      dur 51 extra 13
+  c5ee  00 a2 25 33 0d note  D5(587Hz)      dur 51 extra 13
+  c5f3  00 86 23 33 0d note  C#5(554Hz)     dur 51 extra 13
+  c5f8  00 a5 1f 33 0d note  B4(494Hz)      dur 51 extra 13
+  c5fd  00 31 1c 33 0d note  A4(440Hz)      dur 51 extra 13
+  c602  00 a5 1f 33 0d note  B4(494Hz)      dur 51 extra 13
+  c607  00 86 23 33 0d note  C#5(554Hz)     dur 51 extra 13
+  c60c  00 a2 25 1a 06 note  D5(587Hz)      dur 26 extra 6
+  c611  00 6b 2f 1a 06 note  F#5(740Hz)     dur 26 extra 6
+  c616  00 63 38 1a 06 note  A5(880Hz)      dur 26 extra 6
+  c61b  00 3c 32 1a 06 note  G5(784Hz)      dur 26 extra 6
+  c620  00 6b 2f 1a 06 note  F#5(740Hz)     dur 26 extra 6
+  c625  00 a2 25 1a 06 note  D5(587Hz)      dur 26 extra 6
+  c62a  00 6b 2f 1a 06 note  F#5(740Hz)     dur 26 extra 6
+  c62f  00 3e 2a 1a 06 note  E5(659Hz)      dur 26 extra 6
+  c634  00 a2 25 1a 06 note  D5(587Hz)      dur 26 extra 6
+  c639  00 a5 1f 1a 06 note  B4(494Hz)      dur 26 extra 6
+  c63e  00 a2 25 1a 06 note  D5(587Hz)      dur 26 extra 6
+  c643  00 63 38 1a 06 note  A5(880Hz)      dur 26 extra 6
+  c648  00 3c 32 1a 06 note  G5(784Hz)      dur 26 extra 6
+  c64d  00 4b 3f 1a 06 note  B5(988Hz)      dur 26 extra 6
+  c652  00 63 38 1a 06 note  A5(880Hz)      dur 26 extra 6
+  c657  00 3c 32 1a 06 note  G5(784Hz)      dur 26 extra 6
+  c65c  00 6b 2f 0d 03 note  F#5(740Hz)     dur 13 extra 3
+  c661  00 86 23 0d 03 note  C#5(554Hz)     dur 13 extra 3
+  c666  00 a2 25 0d 03 note  D5(587Hz)      dur 13 extra 3
+  c66b  00 d1 12 0d 03 note  D4(294Hz)      dur 13 extra 3
+  c670  00 c3 11 0d 03 note  C#4(277Hz)     dur 13 extra 3
+  c675  00 31 1c 0d 03 note  A4(440Hz)      dur 13 extra 3
+  c67a  00 1f 15 0d 03 note  E4(330Hz)      dur 13 extra 3
+  c67f  00 b5 17 0d 03 note  F#4(370Hz)     dur 13 extra 3
+  c684  00 d1 12 0d 03 note  D4(294Hz)      dur 13 extra 3
+  c689  00 a2 25 0d 03 note  D5(587Hz)      dur 13 extra 3
+  c68e  00 86 23 0d 03 note  C#5(554Hz)     dur 13 extra 3
+  c693  00 a5 1f 0d 03 note  B4(494Hz)      dur 13 extra 3
+  c698  00 31 1c 0d 03 note  A4(440Hz)      dur 13 extra 3
+  c69d  00 b5 17 0d 03 note  F#4(370Hz)     dur 13 extra 3
+  c6a2  00 31 1c 0d 03 note  A4(440Hz)      dur 13 extra 3
+  c6a7  00 a5 1f 0d 03 note  B4(494Hz)      dur 13 extra 3
+  c6ac  00 1e 19 0d 03 note  G4(392Hz)      dur 13 extra 3
+  c6b1  00 b5 17 0d 03 note  F#4(370Hz)     dur 13 extra 3
+  c6b6  00 1f 15 0d 03 note  E4(330Hz)      dur 13 extra 3
+  c6bb  00 1e 19 0d 03 note  G4(392Hz)      dur 13 extra 3
+  c6c0  00 b5 17 0d 03 note  F#4(370Hz)     dur 13 extra 3
+  c6c5  00 1f 15 0d 03 note  E4(330Hz)      dur 13 extra 3
+  c6ca  00 d1 12 0d 03 note  D4(294Hz)      dur 13 extra 3
+  c6cf  00 c3 11 0d 03 note  C#4(277Hz)     dur 13 extra 3
+  c6d4  00 d2 0f 0d 03 note  B3(247Hz)      dur 13 extra 3
+  c6d9  00 31 1c 0d 03 note  A4(440Hz)      dur 13 extra 3
+  c6de  00 1e 19 0d 03 note  G4(392Hz)      dur 13 extra 3
+  c6e3  00 b5 17 0d 03 note  F#4(370Hz)     dur 13 extra 3
+  c6e8  00 1f 15 0d 03 note  E4(330Hz)      dur 13 extra 3
+  c6ed  00 1e 19 0d 03 note  G4(392Hz)      dur 13 extra 3
+  c6f2  00 b5 17 0d 03 note  F#4(370Hz)     dur 13 extra 3
+  c6f7  00 1f 15 0d 03 note  E4(330Hz)      dur 13 extra 3
+  c6fc  00 a2 25 0d 03 note  D5(587Hz)      dur 13 extra 3
+  c701  00 6b 2f 06 02 note  F#5(740Hz)     dur 6 extra 2
+  c706  00 3c 32 06 02 note  G5(784Hz)      dur 6 extra 2
+  c70b  00 63 38 0d 03 note  A5(880Hz)      dur 13 extra 3
+  c710  00 6b 2f 06 02 note  F#5(740Hz)     dur 6 extra 2
+  c715  00 3c 32 06 02 note  G5(784Hz)      dur 6 extra 2
+  c71a  00 63 38 06 02 note  A5(880Hz)      dur 6 extra 2
+  c71f  00 31 1c 06 02 note  A4(440Hz)      dur 6 extra 2
+  c724  00 a5 1f 06 02 note  B4(494Hz)      dur 6 extra 2
+  c729  00 86 23 06 02 note  C#5(554Hz)     dur 6 extra 2
+  c72e  00 a2 25 06 02 note  D5(587Hz)      dur 6 extra 2
+  c733  00 3e 2a 06 02 note  E5(659Hz)      dur 6 extra 2
+  c738  00 6b 2f 06 02 note  F#5(740Hz)     dur 6 extra 2
+  c73d  00 3c 32 06 02 note  G5(784Hz)      dur 6 extra 2
+  c742  00 6b 2f 0d 03 note  F#5(740Hz)     dur 13 extra 3
+  c747  00 a2 25 06 02 note  D5(587Hz)      dur 6 extra 2
+  c74c  00 3e 2a 06 02 note  E5(659Hz)      dur 6 extra 2
+  c751  00 6b 2f 0d 03 note  F#5(740Hz)     dur 13 extra 3
+  c756  00 6b 2f 06 02 note  F#5(740Hz)     dur 6 extra 2
+  c75b  00 3c 32 06 02 note  G5(784Hz)      dur 6 extra 2
+  c760  00 63 38 06 02 note  A5(880Hz)      dur 6 extra 2
+  c765  00 4b 3f 06 02 note  B5(988Hz)      dur 6 extra 2
+  c76a  00 63 38 06 02 note  A5(880Hz)      dur 6 extra 2
+  c76f  00 3c 32 06 02 note  G5(784Hz)      dur 6 extra 2
+  c774  00 63 38 06 02 note  A5(880Hz)      dur 6 extra 2
+  c779  00 6b 2f 06 02 note  F#5(740Hz)     dur 6 extra 2
+  c77e  00 3c 32 06 02 note  G5(784Hz)      dur 6 extra 2
+  c783  00 63 38 06 02 note  A5(880Hz)      dur 6 extra 2
+  c788  00 3c 32 0d 03 note  G5(784Hz)      dur 13 extra 3
+  c78d  00 4b 3f 06 02 note  B5(988Hz)      dur 6 extra 2
+  c792  00 63 38 06 02 note  A5(880Hz)      dur 6 extra 2
+  c797  00 3c 32 0d 03 note  G5(784Hz)      dur 13 extra 3
+  c79c  00 6b 2f 06 02 note  F#5(740Hz)     dur 6 extra 2
+  c7a1  00 3e 2a 06 02 note  E5(659Hz)      dur 6 extra 2
+  c7a6  00 6b 2f 06 02 note  F#5(740Hz)     dur 6 extra 2
+  c7ab  00 3e 2a 06 02 note  E5(659Hz)      dur 6 extra 2
+  c7b0  00 a2 25 06 02 note  D5(587Hz)      dur 6 extra 2
+  c7b5  00 3e 2a 06 02 note  E5(659Hz)      dur 6 extra 2
+  c7ba  00 6b 2f 06 02 note  F#5(740Hz)     dur 6 extra 2
+  c7bf  00 3c 32 06 02 note  G5(784Hz)      dur 6 extra 2
+  c7c4  00 63 38 06 02 note  A5(880Hz)      dur 6 extra 2
+  c7c9  00 4b 3f 06 02 note  B5(988Hz)      dur 6 extra 2
+  c7ce  00 3c 32 0d 03 note  G5(784Hz)      dur 13 extra 3
+  c7d3  00 a5 1f 06 02 note  B4(494Hz)      dur 6 extra 2
+  c7d8  00 31 1c 06 02 note  A4(440Hz)      dur 6 extra 2
+  c7dd  00 a5 1f 0d 03 note  B4(494Hz)      dur 13 extra 3
+  c7e2  00 86 23 06 02 note  C#5(554Hz)     dur 6 extra 2
+  c7e7  00 a2 25 06 02 note  D5(587Hz)      dur 6 extra 2
+  c7ec  00 31 1c 06 02 note  A4(440Hz)      dur 6 extra 2
+  c7f1  00 a5 1f 06 02 note  B4(494Hz)      dur 6 extra 2
+  c7f6  00 86 23 06 02 note  C#5(554Hz)     dur 6 extra 2
+  c7fb  00 a2 25 06 02 note  D5(587Hz)      dur 6 extra 2
+  c800  00 3e 2a 06 02 note  E5(659Hz)      dur 6 extra 2
+  c805  00 6b 2f 06 02 note  F#5(740Hz)     dur 6 extra 2
+  c80a  00 3c 32 06 02 note  G5(784Hz)      dur 6 extra 2
+  c80f  00 63 38 06 02 note  A5(880Hz)      dur 6 extra 2
+  c814  00 6b 2f 26 0a note  F#5(740Hz)     dur 38 extra 10
+  c819  00 6b 2f 0d 03 note  F#5(740Hz)     dur 13 extra 3
+  c81e  00 6b 2f 0d 03 note  F#5(740Hz)     dur 13 extra 3
+  c823  00 3c 32 0d 03 note  G5(784Hz)      dur 13 extra 3
+  c828  00 6b 2f 0d 03 note  F#5(740Hz)     dur 13 extra 3
+  c82d  00 3e 2a 0d 03 note  E5(659Hz)      dur 13 extra 3
+  c832  00 a2 25 26 0a note  D5(587Hz)      dur 38 extra 10
+  c837  00 a2 25 0d 03 note  D5(587Hz)      dur 13 extra 3
+  c83c  00 a2 25 0d 03 note  D5(587Hz)      dur 13 extra 3
+  c841  00 3e 2a 0d 03 note  E5(659Hz)      dur 13 extra 3
+  c846  00 a2 25 0d 03 note  D5(587Hz)      dur 13 extra 3
+  c84b  00 86 23 0d 03 note  C#5(554Hz)     dur 13 extra 3
+  c850  00 a5 1f 33 0d note  B4(494Hz)      dur 51 extra 13
+  c855  00 a2 25 33 0d note  D5(587Hz)      dur 51 extra 13
+  c85a  00 a2 25 0d 03 note  D5(587Hz)      dur 13 extra 3
+  c85f  00 87 21 0d 03 note  C5(523Hz)      dur 13 extra 3
+  c864  00 a5 1f 0d 03 note  B4(494Hz)      dur 13 extra 3
+  c869  00 87 21 0d 03 note  C5(523Hz)      dur 13 extra 3
+  c86e  00 31 1c 26 0a note  A4(440Hz)      dur 38 extra 10
+  c873  00 31 1c 0d 03 note  A4(440Hz)      dur 13 extra 3
+  c878  00 a2 25 1a 06 note  D5(587Hz)      dur 26 extra 6
+  c87d  01 fe ff 10    note  rest           dur 16
+  c881  00 63 38 0d 03 note  A5(880Hz)      dur 13 extra 3
+  c886  00 63 38 0d 03 note  A5(880Hz)      dur 13 extra 3
+  c88b  00 4b 3f 0d 03 note  B5(988Hz)      dur 13 extra 3
+  c890  00 63 38 0d 03 note  A5(880Hz)      dur 13 extra 3
+  c895  00 3c 32 0d 03 note  G5(784Hz)      dur 13 extra 3
+  c89a  00 6b 2f 26 0a note  F#5(740Hz)     dur 38 extra 10
+  c89f  00 6b 2f 0d 03 note  F#5(740Hz)     dur 13 extra 3
+  c8a4  00 6b 2f 0d 03 note  F#5(740Hz)     dur 13 extra 3
+  c8a9  00 3c 32 0d 03 note  G5(784Hz)      dur 13 extra 3
+  c8ae  00 6b 2f 0d 03 note  F#5(740Hz)     dur 13 extra 3
+  c8b3  00 3e 2a 0d 03 note  E5(659Hz)      dur 13 extra 3
+  c8b8  00 a2 25 0d 03 note  D5(587Hz)      dur 13 extra 3
+  c8bd  00 87 21 0d 03 note  C5(523Hz)      dur 13 extra 3
+  c8c2  00 a5 1f 0d 03 note  B4(494Hz)      dur 13 extra 3
+  c8c7  00 87 21 0d 03 note  C5(523Hz)      dur 13 extra 3
+  c8cc  00 31 1c 26 0a note  A4(440Hz)      dur 38 extra 10
+  c8d1  00 31 1c 0d 03 note  A4(440Hz)      dur 13 extra 3
+  c8d6  00 a5 1f 1a 06 note  B4(494Hz)      dur 26 extra 6
+  c8db  00 a2 25 1a 06 note  D5(587Hz)      dur 26 extra 6
+  c8e0  00 86 23 26 0a note  C#5(554Hz)     dur 38 extra 10
+  c8e5  00 86 23 0d 03 note  C#5(554Hz)     dur 13 extra 3
+  c8ea  00 a2 25 26 0a note  D5(587Hz)      dur 38 extra 10
+  c8ef  00 63 38 0d 03 note  A5(880Hz)      dur 13 extra 3
+  c8f4  00 63 38 0d 03 note  A5(880Hz)      dur 13 extra 3
+  c8f9  00 4b 3f 0d 03 note  B5(988Hz)      dur 13 extra 3
+  c8fe  00 63 38 0d 03 note  A5(880Hz)      dur 13 extra 3
+  c903  00 3c 32 0d 03 note  G5(784Hz)      dur 13 extra 3
+  c908  00 6b 2f 26 0a note  F#5(740Hz)     dur 38 extra 10
+  c90d  00 6b 2f 0d 03 note  F#5(740Hz)     dur 13 extra 3
+  c912  00 6b 2f 0d 03 note  F#5(740Hz)     dur 13 extra 3
+  c917  00 3c 32 0d 03 note  G5(784Hz)      dur 13 extra 3
+  c91c  00 6b 2f 0d 03 note  F#5(740Hz)     dur 13 extra 3
+  c921  00 3e 2a 0d 03 note  E5(659Hz)      dur 13 extra 3
+  c926  00 a2 25 33 0d note  D5(587Hz)      dur 51 extra 13
+  c92b  00 63 38 1a 06 note  A5(880Hz)      dur 26 extra 6
+  c930  00 a2 25 1a 06 note  D5(587Hz)      dur 26 extra 6
+  c935  00 a5 1f 33 0d note  B4(494Hz)      dur 51 extra 13
+  c93a  00 86 23 33 0d note  C#5(554Hz)     dur 51 extra 13
+  c93f  01 a2 25 80    note  D5(587Hz)      dur 128
+
+== song 8 voice 1  $c943-$cc8e   (byte 0 = $0c, skipped)
+  c944  09 0f 00 00 00 00 cmd $09 volume  start 15 limit 0 up 0 dn 0
+  c94a  0e 1e 00 0e 00 cmd $0e vibrato [1e 00 0e 00]
+  c94f  10             cmd $10 voice silent
+  c950  01 fe ff 01    note  rest           dur 1
+  c954  01 fe ff 3c    note  rest           dur 60
+  c958  01 fe ff 0d    note  rest           dur 13
+  c95c  08 f5 ff 0f 00 52 04 cmd $08 repeat x15, back 11 bytes
+  c963  0a 4d 00       cmd $0a call  offset +77
+  c966  01 3e 2a 0d    note  E5(659Hz)      dur 13
+  c96a  08 f2 ff 02 00 82 63 cmd $08 repeat x2, back 14 bytes
+  c971  0a 3f 00       cmd $0a call  offset +63
+  c974  03 3d 04       cmd $03 AD=$3d SR=$04
+  c977  00 3e 2a 09 04 note  E5(659Hz)      dur 9 extra 4
+  c97c  0a 5d 00       cmd $0a call  offset +93
+  c97f  0a 3a 01       cmd $0a call  offset +314
+  c982  01 c3 10 a9    note  C4(262Hz)      dur 169
+  c986  0a 53 00       cmd $0a call  offset +83
+  c989  0a 0a 02       cmd $0a call  offset +522
+  c98c  0a 8d 02       cmd $0a call  offset +653
+  c98f  0a 8a 02       cmd $0a call  offset +650
+  c992  04 20          cmd $04 control $20 (saw)
+  c994  03 2c 4f       cmd $03 AD=$2c SR=$4f
+  c997  0a 97 01       cmd $0a call  offset +407
+  c99a  03 2d 0e       cmd $03 AD=$2d SR=$0e
+  c99d  01 c3 10 a9    note  C4(262Hz)      dur 169
+  c9a1  03 2e 0e       cmd $03 AD=$2e SR=$0e
+  c9a4  01 18 0e dd    note  A3(220Hz)      dur 221
+  c9a8  03 2e 0d       cmd $03 AD=$2e SR=$0d
+  c9ab  01 fe ff 5b    note  rest           dur 91
+  c9af  03 2e 0c       cmd $03 AD=$2e SR=$0c
+  c9b2  0c             cmd $0c return / end
+  c9b3  04 10          cmd $04 control $10 (tri)
+  c9b5  03 3d ed       cmd $03 AD=$3d SR=$ed
+  c9b8  01 c1 2c 0d    note  F5(698Hz)      dur 13
+  c9bc  01 a2 25 0d    note  D5(587Hz)      dur 13
+  c9c0  01 c1 2c 0d    note  F5(698Hz)      dur 13
+  c9c4  01 3e 2a 0d    note  E5(659Hz)      dur 13
+  c9c8  01 c1 2c 0d    note  F5(698Hz)      dur 13
+  c9cc  01 a2 25 0d    note  D5(587Hz)      dur 13
+  c9d0  08 e9 ff 02 00 40 ff cmd $08 repeat x2, back 23 bytes
+  c9d7  01 3c 32 0d    note  G5(784Hz)      dur 13
+  c9db  0c             cmd $0c return / end
+  c9dc  04 50          cmd $04 control $50 (tri+pulse)
+  c9de  07 00 00 00 00 00 00 00 00 00 cmd $07 pulse width $000 ..$000  [00 00 00 00 00 00 00 00 00]
+  c9e8  03 2c 0f       cmd $03 AD=$2c SR=$0f
+  c9eb  01 60 16 0d    note  F4(349Hz)      dur 13
+  c9ef  01 60 16 0d    note  F4(349Hz)      dur 13
+  c9f3  01 31 1c 0d    note  A4(440Hz)      dur 13
+  c9f7  01 df 1d 0d    note  A#4(466Hz)     dur 13
+  c9fb  01 87 21 0d    note  C5(523Hz)      dur 13
+  c9ff  01 df 1d 0d    note  A#4(466Hz)     dur 13
+  ca03  01 31 1c 0d    note  A4(440Hz)      dur 13
+  ca07  01 60 16 1a    note  F4(349Hz)      dur 26
+  ca0b  01 60 16 0d    note  F4(349Hz)      dur 13
+  ca0f  01 31 1c 0d    note  A4(440Hz)      dur 13
+  ca13  01 df 1d 0d    note  A#4(466Hz)     dur 13
+  ca17  01 87 21 0d    note  C5(523Hz)      dur 13
+  ca1b  01 df 1d 0d    note  A#4(466Hz)     dur 13
+  ca1f  01 31 1c 1a    note  A4(440Hz)      dur 26
+  ca23  01 d1 12 0d    note  D4(294Hz)      dur 13
+  ca27  01 d1 12 0d    note  D4(294Hz)      dur 13
+  ca2b  01 60 16 0d    note  F4(349Hz)      dur 13
+  ca2f  01 1e 19 0d    note  G4(392Hz)      dur 13
+  ca33  01 31 1c 0d    note  A4(440Hz)      dur 13
+  ca37  01 1e 19 0d    note  G4(392Hz)      dur 13
+  ca3b  01 60 16 0d    note  F4(349Hz)      dur 13
+  ca3f  01 d1 12 1a    note  D4(294Hz)      dur 26
+  ca43  01 d1 12 0d    note  D4(294Hz)      dur 13
+  ca47  01 31 1c 1a    note  A4(440Hz)      dur 26
+  ca4b  01 1e 19 1a    note  G4(392Hz)      dur 26
+  ca4f  01 60 16 1a    note  F4(349Hz)      dur 26
+  ca53  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  ca57  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  ca5b  01 d1 12 0d    note  D4(294Hz)      dur 13
+  ca5f  01 ef 13 0d    note  D#4(311Hz)     dur 13
+  ca63  01 60 16 0d    note  F4(349Hz)      dur 13
+  ca67  01 ef 13 0d    note  D#4(311Hz)     dur 13
+  ca6b  01 d1 12 0d    note  D4(294Hz)      dur 13
+  ca6f  01 ef 0e 1a    note  A#3(233Hz)     dur 26
+  ca73  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  ca77  01 d1 12 0d    note  D4(294Hz)      dur 13
+  ca7b  01 ef 13 0d    note  D#4(311Hz)     dur 13
+  ca7f  01 60 16 0d    note  F4(349Hz)      dur 13
+  ca83  01 ef 13 0d    note  D#4(311Hz)     dur 13
+  ca87  01 d1 12 1a    note  D4(294Hz)      dur 26
+  ca8b  01 c3 10 0d    note  C4(262Hz)      dur 13
+  ca8f  01 c3 10 0d    note  C4(262Hz)      dur 13
+  ca93  01 1f 15 0d    note  E4(330Hz)      dur 13
+  ca97  01 60 16 0d    note  F4(349Hz)      dur 13
+  ca9b  01 1e 19 0d    note  G4(392Hz)      dur 13
+  ca9f  01 60 16 0d    note  F4(349Hz)      dur 13
+  caa3  01 1f 15 0d    note  E4(330Hz)      dur 13
+  caa7  01 c3 10 1a    note  C4(262Hz)      dur 26
+  caab  01 c3 10 0d    note  C4(262Hz)      dur 13
+  caaf  01 1e 19 1a    note  G4(392Hz)      dur 26
+  cab3  01 60 16 1a    note  F4(349Hz)      dur 26
+  cab7  01 1f 15 0d    note  E4(330Hz)      dur 13
+  cabb  0c             cmd $0c return / end
+  cabc  04 20          cmd $04 control $20 (saw)
+  cabe  03 2c 4f       cmd $03 AD=$2c SR=$4f
+  cac1  01 c3 10 0d    note  C4(262Hz)      dur 13
+  cac5  01 18 0e 1a    note  A3(220Hz)      dur 26
+  cac9  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cacd  01 18 0e 4e    note  A3(220Hz)      dur 78
+  cad1  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cad5  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cad9  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cadd  01 c3 10 0d    note  C4(262Hz)      dur 13
+  cae1  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cae5  01 18 0e 1a    note  A3(220Hz)      dur 26
+  cae9  01 18 0e 1a    note  A3(220Hz)      dur 26
+  caed  01 68 09 0d    note  D3(147Hz)      dur 13
+  caf1  01 68 09 5b    note  D3(147Hz)      dur 91
+  caf5  01 18 0e 1a    note  A3(220Hz)      dur 26
+  caf9  01 8f 0c 1a    note  G3(196Hz)      dur 26
+  cafd  01 30 0b 1a    note  F3(175Hz)      dur 26
+  cb01  01 ef 0e 1a    note  A#3(233Hz)     dur 26
+  cb05  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cb09  01 30 0b 5b    note  F3(175Hz)      dur 91
+  cb0d  01 30 0b 0d    note  F3(175Hz)      dur 13
+  cb11  01 8f 0c 0d    note  G3(196Hz)      dur 13
+  cb15  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cb19  01 8f 0c 0d    note  G3(196Hz)      dur 13
+  cb1d  01 30 0b 1a    note  F3(175Hz)      dur 26
+  cb21  01 8f 0c 1a    note  G3(196Hz)      dur 26
+  cb25  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cb29  01 8f 0c 8f    note  G3(196Hz)      dur 143
+  cb2d  01 30 0b 1a    note  F3(175Hz)      dur 26
+  cb31  01 18 0e 1a    note  A3(220Hz)      dur 26
+  cb35  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cb39  01 18 0e 5b    note  A3(220Hz)      dur 91
+  cb3d  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cb41  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cb45  01 c3 10 0d    note  C4(262Hz)      dur 13
+  cb49  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cb4d  01 18 0e 1a    note  A3(220Hz)      dur 26
+  cb51  01 18 0e 1a    note  A3(220Hz)      dur 26
+  cb55  01 68 09 0d    note  D3(147Hz)      dur 13
+  cb59  01 68 09 5b    note  D3(147Hz)      dur 91
+  cb5d  01 18 0e 1a    note  A3(220Hz)      dur 26
+  cb61  01 8f 0c 1a    note  G3(196Hz)      dur 26
+  cb65  01 30 0b 1a    note  F3(175Hz)      dur 26
+  cb69  01 ef 0e 1a    note  A#3(233Hz)     dur 26
+  cb6d  01 c3 10 0d    note  C4(262Hz)      dur 13
+  cb71  01 ef 0e 4e    note  A#3(233Hz)     dur 78
+  cb75  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cb79  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cb7d  01 c3 10 0d    note  C4(262Hz)      dur 13
+  cb81  01 d1 12 0d    note  D4(294Hz)      dur 13
+  cb85  01 c3 10 0d    note  C4(262Hz)      dur 13
+  cb89  01 ef 0e 1a    note  A#3(233Hz)     dur 26
+  cb8d  01 c3 10 1a    note  C4(262Hz)      dur 26
+  cb91  01 d1 12 0d    note  D4(294Hz)      dur 13
+  cb95  0c             cmd $0c return / end
+  cb96  04 20          cmd $04 control $20 (saw)
+  cb98  03 2c 4f       cmd $03 AD=$2c SR=$4f
+  cb9b  01 c3 10 0d    note  C4(262Hz)      dur 13
+  cb9f  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cba3  01 18 0e 1a    note  A3(220Hz)      dur 26
+  cba7  01 18 0e 4e    note  A3(220Hz)      dur 78
+  cbab  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cbaf  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cbb3  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cbb7  01 c3 10 0d    note  C4(262Hz)      dur 13
+  cbbb  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cbbf  01 18 0e 1a    note  A3(220Hz)      dur 26
+  cbc3  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cbc7  01 ef 0e 1a    note  A#3(233Hz)     dur 26
+  cbcb  01 18 0e 5b    note  A3(220Hz)      dur 91
+  cbcf  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cbd3  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cbd7  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cbdb  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cbdf  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cbe3  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cbe7  01 ef 0e 1a    note  A#3(233Hz)     dur 26
+  cbeb  01 c3 10 0d    note  C4(262Hz)      dur 13
+  cbef  01 ef 0e 4e    note  A#3(233Hz)     dur 78
+  cbf3  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cbf7  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cbfb  01 c3 10 0d    note  C4(262Hz)      dur 13
+  cbff  01 d1 12 0d    note  D4(294Hz)      dur 13
+  cc03  01 c3 10 0d    note  C4(262Hz)      dur 13
+  cc07  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cc0b  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cc0f  01 c3 10 0d    note  C4(262Hz)      dur 13
+  cc13  01 d1 12 1a    note  D4(294Hz)      dur 26
+  cc17  01 c3 10 a9    note  C4(262Hz)      dur 169
+  cc1b  0c             cmd $0c return / end
+  cc1c  04 40          cmd $04 control $40 (pulse)
+  cc1e  07 26 02 f4 01 04 84 02 00 00 cmd $07 pulse width $226 ..$1f4  [26 02 f4 01 04 84 02 00 00]
+  cc28  03 2e 4f       cmd $03 AD=$2e SR=$4f
+  cc2b  01 18 0e 1a    note  A3(220Hz)      dur 26
+  cc2f  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cc33  01 18 0e 4e    note  A3(220Hz)      dur 78
+  cc37  01 30 0b 0d    note  F3(175Hz)      dur 13
+  cc3b  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cc3f  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cc43  01 c3 10 0d    note  C4(262Hz)      dur 13
+  cc47  01 ef 0e 0d    note  A#3(233Hz)     dur 13
+  cc4b  01 18 0e 1a    note  A3(220Hz)      dur 26
+  cc4f  01 18 0e 1a    note  A3(220Hz)      dur 26
+  cc53  01 68 09 0d    note  D3(147Hz)      dur 13
+  cc57  01 68 09 5b    note  D3(147Hz)      dur 91
+  cc5b  01 18 0e 1a    note  A3(220Hz)      dur 26
+  cc5f  01 8f 0c 1a    note  G3(196Hz)      dur 26
+  cc63  01 30 0b 1a    note  F3(175Hz)      dur 26
+  cc67  01 ef 0e 1a    note  A#3(233Hz)     dur 26
+  cc6b  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cc6f  01 30 0b 68    note  F3(175Hz)      dur 104
+  cc73  01 8f 0c 0d    note  G3(196Hz)      dur 13
+  cc77  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cc7b  01 8f 0c 0d    note  G3(196Hz)      dur 13
+  cc7f  01 30 0b 1a    note  F3(175Hz)      dur 26
+  cc83  01 8f 0c 1a    note  G3(196Hz)      dur 26
+  cc87  01 18 0e 0d    note  A3(220Hz)      dur 13
+  cc8b  01 8f 0c a9    note  G3(196Hz)      dur 169
+
+== song 8 voice 2  $cc8f-$ccc6   (byte 0 = $0c, skipped)
+  cc90  04 10          cmd $04 control $10 (tri)
+  cc92  03 16 0f       cmd $03 AD=$16 SR=$0f
+  cc95  10             cmd $10 voice silent
+  cc96  01 fe ff 3c    note  rest           dur 60
+  cc9a  0a 10 00       cmd $0a call  offset +16
+  cc9d  08 f6 ff 9a 8d 00 81 cmd $08 repeat x154, back 10 bytes
+  cca4  01 61 08 0d    note  C3(131Hz)      dur 13
+  cca8  01 8f 0c 0d    note  G3(196Hz)      dur 13
+  ccac  0c             cmd $0c return / end
+  ccad  01 61 08 0d    note  C3(131Hz)      dur 13
+  ccb1  01 8f 0c 0d    note  G3(196Hz)      dur 13
+  ccb5  03 14 0f       cmd $03 AD=$14 SR=$0f
+  ccb8  04 80          cmd $04 control $80 (noise)
+  ccba  01 1e 19 0d    note  G4(392Hz)      dur 13
+  ccbe  04 10          cmd $04 control $10 (tri)
+  ccc0  03 16 0f       cmd $03 AD=$16 SR=$0f
+  ccc3  01 61 08 0d    note  C3(131Hz)      dur 13
+
+== song 8 voice 3  $ccc7-$cd2d   (byte 0 = $0c, skipped)
+  ccc8  06 10 04 a0 aa 84 00 00 cmd $06 filter  mode/vol $10 res/route $04 cutoff 160..170 up 132 dn 0 (flag 0)
+  ccd0  04 20          cmd $04 control $20 (saw)
+  ccd2  03 0a 0e       cmd $03 AD=$0a SR=$0e
+  ccd5  0e 05 00 02 00 cmd $0e vibrato [05 00 02 00]
+  ccda  10             cmd $10 voice silent
+  ccdb  01 fe ff 3c    note  rest           dur 60
+  ccdf  01 fe ff 0d    note  rest           dur 13
+  cce3  08 f5 ff 0f 61 74 00 cmd $08 repeat x15, back 11 bytes
+  ccea  01 98 05 0d    note  F2(87Hz)       dur 13
+  ccee  08 f5 ff 0f 0f d8 00 cmd $08 repeat x15, back 11 bytes
+  ccf5  01 b4 04 0d    note  D2(73Hz)       dur 13
+  ccf9  08 f5 ff 0f ff 05 00 cmd $08 repeat x15, back 11 bytes
+  cd00  01 bb 03 0d    note  A#1(58Hz)      dur 13
+  cd04  08 f5 ff 0f 76 22 00 cmd $08 repeat x15, back 11 bytes
+  cd0b  01 30 04 0d    note  C2(65Hz)       dur 13
+  cd0f  08 f5 ff 0f 8c f7 00 cmd $08 repeat x15, back 11 bytes
+  cd16  08 cd ff 08 84 61 00 cmd $08 repeat x8, back 51 bytes
+  cd1d  03 0e 0e       cmd $03 AD=$0e SR=$0e
+  cd20  01 98 05 dd    note  F2(87Hz)       dur 221
+  cd24  03 0e 0d       cmd $03 AD=$0e SR=$0d
+  cd27  01 fe ff 5b    note  rest           dur 91
+  cd2b  03 2e 0c       cmd $03 AD=$2e SR=$0c
+
+== song 9 voice 1  $cd2e-$cd2f   (byte 0 = $0c, skipped)
+  cd2f  0b             cmd $0b gate off
+
+== song 9 voice 2  $cd30-$cd31   (byte 0 = $0c, skipped)
+  cd31  0b             cmd $0b gate off
+
+== song 9 voice 3  $cd32-$cd33   (byte 0 = $0c, skipped)
+  cd33  0b             cmd $0b gate off
+
+== song 10 voice 1  $cd34-$cd35   (byte 0 = $0c, skipped)
+  cd35  10             cmd $10 voice silent
+
+== song 10 voice 2  $cd36-$cd37   (byte 0 = $0c, skipped)
+  cd37  10             cmd $10 voice silent
+
+== song 10 voice 3  $cd38-$cd3f   (byte 0 = $0c, skipped)
+  cd39  10             cmd $10 voice silent
+  cd3a  0c             cmd $0c return / end
+  cd3b  00 00 00 00 00 note  -              dur 0 extra 0
+
+ALL STREAMS ALIGN
