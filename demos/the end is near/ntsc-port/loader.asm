@@ -3,14 +3,14 @@
         .word nextl
         .word 2023
         .byte $9e
-        .text "35840"      // $8A00
+        .text "36864"      // $9000
         .byte 0
 nextl:  .word 0
 .pc = $2000 "image"
         .import binary "img.bin"
-.pc = $8c00 "stub"
+.pc = $9000 "stub"
         sei
-        ldy #$6c
+        ldy #$6d
 pg:     ldx #0
 lp:     lda $2000,x
         sta $0200,x

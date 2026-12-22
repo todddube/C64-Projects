@@ -1,6 +1,9 @@
 import sys,subprocess
 d=bytearray(open('img_0200.bin','rb').read())
+orig=bytes(d)
+saved=[]
 def P(a,b):
+    saved.append((a,orig[a-0x200:a-0x200+len(b)]))
     for i,v in enumerate(b): d[a-0x200+i]=v
 # 1. probe delay routine -> NTSC version in extension
 for a in (0x65a2,0x65af,0x65bc): P(a+1,[0x00,0x6c])
@@ -15,8 +18,17 @@ for pg in range(13,16):                                   # counters 13..15 (spa
     if fill%2: stub+=[0x24,0x00]; fill-=3
     stub+=[0xea]*(fill//2)+[0x4c,0x02,0x00]
     P(pg*0x100+2,stub)
-P(0x6a14,[0x00,0x6d])    # JSR $6500 -> JSR init_ntsc (which ends with JMP $6500)
+P(0x6a14,[0x40,0x6d])    # JSR $6500 -> JSR init_ntsc (which ends with JMP $6500)
+# 5. end of the line-$F8 IRQ ($6991: LDA #$FF / STA $676F, 5 bytes) -> JMP irq_hook
+P(0x6612+49,[0x6c])       # ZP code $0033: JMP $DD0C -> JMP $6C0C (pass-through, see ext.asm)
+P(0x67fd,[0x4c,0x70,0x6c])  # LDA $0390 -> JMP skip6
+P(0x6991,[0x4c,0x40,0x6c,0xea,0xea])
+rows=[]
+for a,o in saved:
+    if a>=0x6c00 or a<0x1000 or (0x6689<=a<0x6700) or a==0x6a14: continue
+    rows.append((a,o))
+open('pal_tab.asm','w').write('\n'.join('.byte $%02x,$%02x,%d, '%(a&255,a>>8,len(o))+','.join('$%02x'%b for b in o) for a,o in rows)+'\n.byte 0\n')
 subprocess.check_call(['java','-jar','/Applications/KickAssembler/KickAss.jar','ext.asm','-binfile','-o','ext.bin','-log','/dev/null'],stdout=subprocess.DEVNULL)
 ext=open('ext.bin','rb').read()
-assert len(ext)==0x200,len(ext)
+assert len(ext)==0x300,len(ext)
 open('img_ntsc.bin','wb').write(bytes(d)+ext)

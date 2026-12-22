@@ -3,17 +3,18 @@
 A 4K intro ("THE END IS 2023 / A 4K DEMO / RELEASED AT X-2023") whose first card reads
 **CYCLEBURNER**. It is not by RetroDubTRVA; there is **no source in this repo**, only the
 4096-byte `.prg` (it came in with the "sutff" commit). This folder holds the file, what could
-be recovered from it, and why it fails on NTSC.
+be recovered from it, the reason it failed on NTSC, and the **NTSC+PAL patched build**.
 
 ## Files
 
 | File | What |
 |---|---|
 | `the end is 2023.prg` | the original, untouched (moved here from `demos/`) |
-| `ntsc-port/` | the NTSC port attempt: patch script, extension code, loader, measuring scripts (see the end of this file) |
+| `the end is 2023 (NTSC+PAL).prg` | **the one to run.** 34 KB, plays the whole demo on NTSC and PAL (detects which at start-up). Built by `ntsc-port/make.sh` |
+| `ntsc-port/` | how that build is made: patch script, extension code (`ext.asm`), loader, measuring scripts (see the end of this file) |
 | `unpacked_0000-6bff.bin` | RAM `$0000-$6BFF` captured at the decruncher's exit (`$69B9`). The program proper is `$0200-$6BFF`; `$0000-$01FF` is BASIC/KERNAL state, ignore it |
 | `disasm_excerpts.txt` | VICE-monitor disassembly of the setup code, IRQ chain and helpers |
-| `screenshots/` | contact sheets, 4-25 s, PAL (works) and NTSC (blank white) |
+| `screenshots/` | contact sheets: `pal_timeline.png` (original on PAL), `ntsc_timeline.png` (patched build on NTSC), `ntsc_n1_crash.png` (an early failed attempt) |
 
 ## How the file is built
 
@@ -53,51 +54,62 @@ Measured in VICE x64sc (`--ntsc` vs `--pal`) with `c64.py shot/mon`:
        with `$01=$37`, seen at 9 s). Runs vary with boot timing; one NTSC run was still
        looping at `$6A2A` with no picture after 47 s.
 
-## What a real NTSC fix needs
+## The NTSC port (done: `the end is 2023 (NTSC+PAL).prg`)
 
-Not just two constants. The calibration, the delay routine, the ZP and `$0100` stubs and every
-raster-split in the IRQ chain (`$6765-$6998`) have to be re-timed for 65 cycles/line and 263
-lines. Practical route: take `unpacked_0000-6bff.bin`, rebuild it as KickAssembler source
-(`c64-disassembly` skill / Regenerator 2000, like `demos/Galactic Rasterbar`), add PAL/NTSC
-detection, re-crunch with `exomizer sfx`. Until then it only runs
-correctly on a PAL machine or `c64.py run "the end is 2023.prg" --pal` in VICE.
+Re-timing every effect was not needed. The decrunched image (`ntsc-port/img_0200.bin`, `$0200-$6BFF`)
+is patched byte-wise by `ntsc-port/patch.py`, extended with `ntsc-port/ext.asm` (assembled at `$6C00-$6EFF`)
+and wrapped in an uncompressed relocator loader (`loader.asm`: BASIC `SYS 36864`, copies the image to `$0200`
+with IRQs off, jumps to `$69B9`). `ntsc-port/make.sh` does all of it. Verified in VICE x64sc, NTSC and PAL,
+from the start to the demo's own final reset (NTSC 108.0 s, PAL 107.4 s).
 
-## NTSC port: status (work in progress, not working yet)
+What the patch does:
 
-Everything is in `ntsc-port/`. The decrunched image (`img_0200.bin`, `$0200-$6BFF`) is patched by
-`patch.py`, extended with `ext.asm` (assembled at `$6C00`) and wrapped by `loader.asm` (BASIC stub +
-relocator, uncompressed, ~33 KB; `pal_relocator_baseline.prg` is the unpatched image through the
-same loader and plays correctly on PAL, so the loader is faithful). `build.sh <image> <out.prg>`.
-(Re-crunching with exomizer does not work: the demo depends on state the original decruncher leaves behind.)
+1. **Raster lock for 65-cycle lines.** The three probe delays (`JSR $6609` at `$65A2/$65AF/$65BC`) go to a
+   copy in `ext.asm` with one NOP more, and both CIA latches become 130 cycles (`$81` at `$65CD`/`$65D2`;
+   the PAL values are 63-1 / 2x63-1). The tail of the sync (`$65ED`) is re-timed so timer B starts on the same
+   cycle relative to the raster. Result: the NMI jitter stub is entered at a constant cycle, every 130 cycles.
+2. **The real killer was the odd line count, not badline stalls.** My first diagnosis (an NMI served late behind
+   the badline IRQs at lines 51/59) was wrong. NTSC has 263 lines, so a 2-line NMI grid slides one line against
+   the raster every frame, and in every second frame the NMI lands in a place the code was never built for.
+   PAL has 312 lines, an even number, so the grid never moves. Fix: once per frame (bottom border) one NMI
+   interval is 3 lines instead of 2: 131 x 130 + 65 = 17095 cycles = exactly one NTSC frame.
+   * The NMI handler is 100 of its 130 cycles and acknowledges the CIA only through the dummy read of the
+     `RTI` at `$DD0C`. Any code added to the normal NMI path makes it overrun and every second NMI is lost
+     (the first attempt did that: NMIs every 4 lines, the machine died within a second). So the normal
+     path only got `JMP $6C0C` (a pass-through to `$DD0C`, +3 cycles), and the line-`$F8` IRQ (hook at `$6991`)
+     changes **one byte** (the low byte of that `JMP`, ZP `$0032`) to send exactly two NMIs through
+     `act1` (both latches to 195 cycles) and `act2` (back to 130). A one-byte store is atomic, a two-byte patch is
+     not (that bug crashed the first version).
+3. **`SEI` before the decruncher**, which the original lacks (its decruncher lives in the stack page).
+   In the rebuilt loader the image is copied in with IRQs off anyway.
+4. **Pace.** The script and the tune tick once per frame inside the line-`$F8` IRQ, so 60 Hz NTSC runs them
+   fast. Every 16th frame that block is skipped (`skip6` at `$6C70`, patched in at `$67FD`). Measured end to end:
+   PAL 107.4 s, NTSC unskipped 100.9 s, NTSC with every 16th frame skipped 108.0 s. (Skipping every 6th, the
+   naive 60-to-50 Hz, gave 120 s: part of the timeline does not run off the frame count.)
+5. **PAL/NTSC detection** (`init_ntsc` at `$6D40`, replacing `JSR $6500` at `$6A13`): on a PAL machine
+   (`$D011` bit 7 set with `$D012` >= `$10`) it writes the original bytes back (table `pal_tab`, generated by
+   `patch.py`), on NTSC it fills the pages `$6E-$81` with `JMP $002B` (a counter that wrapped lands in a
+   harmless page: run only the ZP tail). The PAL path is the original code plus the `$6C0C` pass-through.
+6. A bug the old code had unnoticed: jitter stub 1 at `$6689` was a border-flash placeholder
+   with the wrong delay; replaced, and spare stubs for counters 13-15 added.
 
-**Done and verified in VICE x64sc NTSC**
+What did **not** work, so nobody repeats it: shifting the NMI phase earlier, skip stubs on wrapped
+counter pages, a 130-cycle timer B alone, and `exomizer sfx` on the patched image (it does not boot, probably
+because the demo depends on what the original decruncher leaves in zero page/stack). Also my earlier `init_ntsc`
+fill loop assembled `sta $0002` as a zero-page store (use `sta.abs` for self-modified operands).
 
-* Raster/NMI lock: the three probe delays (`JSR $6609`) get one NOP more (65-cycle line), CIA1 timer B
-  and CIA2 timer A latches become 65-1 / 2x65-1 (`$65CD`, `$65D2`). Measured: the NMI stub now runs
-  at a constant cycle, every 130 cycles, line after line (`probe.sh`, `jit.sh`).
-* Jitter stub 1 (a border-flash placeholder with the wrong delay) fixed; stubs for counters 13-15 added.
-* `SEI` before decrunching (see above).
+Not done: a real-hardware test (only VICE x64sc), and the one-frame text scramble around 21 s NTSC (the typed
+text is distorted for a frame before the left-shift wobble into the counter scene) was not compared frame by frame with
+the original on PAL; the wobble itself appears on PAL too.
 
-**Still failing: the demo runs for a few frames, then falls out to BASIC.** Cause, measured:
+## Tools in `ntsc-port/`
 
-* The NMI code jumps to `$xx02` where `xx` is timer B's low byte, so the 12 stubs at `$0102-$0C02` cover a
-  window of only ~12 cycles. The NMI has to be taken inside it.
-* The raster IRQs at lines 51 and 59 are **badlines**. VIC DMA stalls the CPU until about cycle 54, so the IRQ
-  entry (and its first instruction) finishes late, and an NMI that fell due meanwhile is served 17+ cycles late.
-  Timer B has wrapped by then, the page is `$3D`/`$40`, the CPU runs into data or code and the demo dies.
-  On PAL the same lines never line up like that (63-cycle line, NMI grid on even lines).
-* Tried and rejected: shifting the NMI phase earlier (it moves the NMI into the badline stall, worse);
-  skip stubs on the wrapped pages (the page after the wrap, `$4002`, is real demo code, reached by
-  design: the script hijacks the NMI stack frame to `RTI` into `$4000`); timer B at 130 cycles so the
-  wrapped pages are free RAM `$6E-$81` (the late NMI sometimes needs pages below `$6E`, which are demo code).
-
-**What would work** (needs a redesign, not more byte patches):
-
-1. Rebuild the image as KickAssembler source (`c64-disassembly` skill) so cycle counts and
-   stubs can be regenerated, and
-2. move the NMI to arrive *after* the badline stall (counter <= 3) and retime the ZP effect code and stubs
-   (about 7 cycles later start) so the whole window sits after cycle 55, with real stubs for wrapped counters, or
-3. make the IRQ entry at lines 51/59 NMI-aware (e.g. handle those two splits from the NMI chain).
-
-Measuring scripts: `probe.sh` (LIN/CYC at `$0002`), `jit.sh` / `jitline.sh` (counter pages the NMI jumps
-to), `sheet.sh` (contact sheet of screenshots over time).
+| File | What |
+|---|---|
+| `make.sh` | `patch.py` + `build.sh` -> `../the end is 2023 (NTSC+PAL).prg` |
+| `patch.py` | byte patches on `img_0200.bin`, assembles `ext.asm`, writes `img_ntsc.bin` and `pal_tab.asm` |
+| `ext.asm` | NTSC delay routine, sync tail, frame-stretch hook, frame skip, PAL/NTSC init |
+| `loader.asm` / `build.sh` | KickAssembler relocator loader |
+| `probe.sh prg ntsc` | line/cycle at each hit of the NMI ZP code (shows the constant-cycle lock) |
+| `jit.sh prg ntsc` | counter pages the NMI jumps to |
+| `sheet.sh prg ntsc out.png secs...` | screenshot contact sheet |
