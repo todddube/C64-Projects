@@ -1,0 +1,20 @@
+T01 $1000-$1d77  01 NIGHTSHIFT            AGEMIXER       
+T02 $2000-$36c9  02 WELLENREITER          CHRIS HULSBECK 
+T03 $1ff4-$31bf  03 THIRD TFMX SONG       CHRIS HULSBECK 
+T04 $107a-$2684  04 ALLOYRUN (V2)         JEROEN TEL     
+T05 $103c-$1c92  05 FUN FUN               JEROEN TEL     
+T06 $1000-$1f62  06 WARHAWK               ROB HUBBARD    
+T07 $1000-$1a7f  07 ZOIDS                 ROB HUBBARD    
+T08 $1000-$1f85  08 ONE MAN AND HIS DROID ROB HUBBARD    
+T09 $1000-$2e8c  09 GREMLINS              ROB HUBBARD    
+T10 $1ff1-$29e2  10 GAUNTLET              BEN DAGLISH    
+T11 $1000-$18f4  11 FUTURE KNIGHT II      BEN DAGLISH    
+T12 $2000-$3b7c  12 HUNTER'S MOON         MATT GRAY      
+T13 $2000-$3fff  13 HYPER SPORTS          MARTIN GALWAY  
+T14 $1000-$1be7  14 COMMANDO              PATTO          
+T15 $1000-$22d7  15 LAST NINJA 2 - CENTRA PATTO          
+T16 $1000-$186f  16 BUBBLE BOBBLE         PATTO          
+T17 $1000-$1cfc  17 CATALYST              JAMMER         
+T18 $1000-$373a  18 64 FOREVER            LINUS          
+T19 $1000-$2bb0  19 GLORIA                MITCH & DANE   
+T20 $1000-$1aeb  20 SMOLD                 MAHONEY        
