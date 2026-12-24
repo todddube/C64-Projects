@@ -177,6 +177,9 @@ start:
 
     jsr detect_video
 
+    lda $dd02
+    ora #$03                          // VIC bank bits are outputs
+    sta $dd02
     // dd00 value for the text bank (bank 1)
     lda $dd00
     and #$fc
@@ -351,29 +354,33 @@ topText:
 topDone:
 
     inc frame
+    jsr playMusic
     jsr logic
     jsr sprites
     jsr Scroller.update
-    ldx #15                            // $d016 for the 16 scroller lines
-    lda scrollval
-!:  sta d16buf + SCROLL_ROW*8 + FIRST_LINE,x
+    ldx #16                            // $d016 for the scroller lines. One line early:
+    lda scrollval                      // line 227 is a badline, where a write would land late
+!:  sta d16buf + SCROLL_ROW*8 + FIRST_LINE - 1,x
     dex
     bpl !-
 
-    // next: music at line 4
-    mov16 #irqM : $fffe
-    mov #4 : $d012
+    // next: the region IRQ three lines above the seam
+    mov16 #irqR : $fffe
+    lda seam_line
+    sec
+    sbc #3
+    sta $d012
     #if DEBUG
         lda #BLACK
         sta $d020
     #endif
     jmp irqLeave
 
-//==============================================================================
-// IRQ M (line 4): music
-//==============================================================================
-irqM:
-    irqStart
+//------------------------------------------------------------------------------
+// music: called once a frame from IRQ A (so IRQ A has until line 48 to finish:
+// 252 -> 262, 0 -> 48 is about 59 lines or 3800 cycles on NTSC)
+//------------------------------------------------------------------------------
+playMusic:
     lda music_on
     beq silent
     #if DEBUG
@@ -394,26 +401,27 @@ play:
 play_call:
     jsr $0000
 volume:
-    lda $d418                         // master volume belongs to the transitions
-    and #$f0
-    ora vol
+    // $d418 is write-only, so it cannot be read back. Drift owns it entirely (mode
+    // nibble + our fade volume). Nightshift writes it itself on every play call:
+    // leave it alone at full volume, and only fade it (volume-only) during transitions.
+    lda vol
+    ldx tune
+    cmp #15
+    bcs fullVol
+    ora tuneMode,x
     sta $d418
-    jmp mdone
+    rts
+fullVol:
+    cpx #1
+    beq mdone
+    ora tuneMode,x
+    sta $d418
+    rts
 silent:
     lda #0
     sta $d418
 mdone:
-    #if DEBUG
-        lda #BLACK
-        sta $d020
-    #endif
-    // next: the region IRQ three lines above the seam
-    mov16 #irqR : $fffe
-    lda seam_line
-    sec
-    sbc #3
-    sta $d012
-    jmp irqLeave
+    rts
 
 irqLeave:
     pla
@@ -438,6 +446,8 @@ irqR:
     lda tmp
 !w: cmp $d012
     bne !w-
+    lda #0
+    sta $d015                          // no sprite DMA around the seam (it steals the CPU's cycles)
     pause #46
     lda dd00_txt
     ldx #toD018(TXT_SCR, CHARSET)
@@ -447,6 +457,8 @@ irqR:
     sty $d016
     lda #$1b
     sta $d011
+    lda #$0f
+    sta $d015                          // sprites back before line L's DMA decision
 noSeam:
     // first bar line: L when there is no seam, L+1 after one (line L keeps the
     // picture's background colour: a one line separator)
@@ -462,8 +474,8 @@ colload:
 barLine:
     cpx $d012                          // wait for the start of line X
     bne barLine
-    sty $d016                          // cycles ~4-14 of the line, still in the left border
-    sta $d021
+    sta $d021                          // most important first: a badline stalls the CPU from cycle 15
+    sty $d016
     sta $d020                          // the side borders too: full-width bars
     inx
     cpx #251
@@ -541,8 +553,20 @@ finish:
 doIntro:
     lda cnt
     bne !+
-    jsr drawTitle
-!:  inc cnt
+    FillRows($d800, $01, 8, 10)         // frame 0: colours
+!:  cmp #1
+    bne !+
+    Print2x2(strKick, 8, 13)            // frame 1: the title, a line at a time
+    jmp titled
+!:  cmp #2
+    bne !+
+    Print2x2(strMega, 12, 12)
+    jmp titled
+!:  cmp #3
+    bne titled
+    Print2x2(strBy,   16, 5)
+titled:
+    inc cnt
     lda cnt
     and #3
     bne !+
@@ -586,6 +610,14 @@ doOpen:
 
 //--- idle: keys ----------------------------------------------------------------
 doIdle:
+    lda #$ff                           // a joystick in port 1 shares $dc01: ignore picks while it moves
+    sta $dc00
+    lda $dc01
+    and #$1f
+    cmp #$1f
+    beq !+
+    jmp finish
+!:
     #if AUTOTEST
         // test build (-define AUTOTEST): press 2, 4, 1 and RUN/STOP by itself
         inc autocnt
@@ -728,7 +760,7 @@ doHold:
     bmi picPhase
     lda ccount
     beq tuneDone
-    lda #128
+    lda #64
     jsr copy_n
     dec ccount
     jmp finish
@@ -761,9 +793,9 @@ picPhase:
     sta pic
     bne picDone                        // camel: nothing to copy
     lda ccol
-    cmp #7
+    cmp #14
     bcs picDone
-    lda #120
+    lda #60
     jsr copy_n
     inc ccol
     jmp finish
@@ -802,8 +834,23 @@ ocDone:
 doOHold:
     lda cnt
     bne !+
-    jsr drawBye
-!:  inc cnt
+    FillRows($d800, $01, 8, 10)
+    lda #0
+    sta $d015
+    jmp byed
+!:  cmp #1
+    bne !+
+    Print2x2(strSee,  8, 13)
+    jmp byed
+!:  cmp #2
+    bne !+
+    Print2x2(strOn,   12, 8)
+    jmp byed
+!:  cmp #3
+    bne byed
+    Print2x2(strRDT,  16, 8)
+byed:
+    inc cnt
     lda cnt
     cmp #150
     bcc !+
@@ -811,7 +858,7 @@ doOHold:
 !:  jmp finish
 
 //------------------------------------------------------------------------------
-// copy_n: copy A (<=128) bytes (src) -> (dst), advance both
+// copy_n: copy A (<=128) bytes (we use 64 and 60: one slice of ~1000 cycles a frame) (src) -> (dst), advance both
 //------------------------------------------------------------------------------
 copy_n:
     sta cstep
@@ -868,25 +915,8 @@ copy_n:
     bne !-
 }
 
-drawTitle:
-    FillRows($d800, $01, 8, 10)        // white
-    Print2x2(strKick, 8, 13)
-    Print2x2(strMega, 12, 12)
-    Print2x2(strBy,   16, 5)
-    rts
-
 clearTitle:
     FillRows(TXT_SCR, $20, 8, 11)
-    rts
-
-drawBye:
-    FillRows($d800, $01, 8, 10)
-    FillRows(TXT_SCR, $20, 8, 11)
-    Print2x2(strSee,  8, 13)
-    Print2x2(strOn,   12, 8)
-    Print2x2(strRDT,  16, 8)
-    lda #0
-    sta $d015
     rts
 
 //==============================================================================
@@ -1036,12 +1066,13 @@ scrollColors:                            // 80 bytes: two rows, colour slides al
 // tunes
 tuneStashLo: .byte <CALM_STASH, <NS_STASH
 tuneStashHi: .byte >CALM_STASH, >NS_STASH
-tuneChunks:  .byte 16, ceil(music.size/128)
+tuneChunks:  .byte 32, ceil(music.size/64)          // 64 byte slices
 tuneInitLo:  .byte <TUNE, <music.init
 tuneInitHi:  .byte >TUNE, >music.init
 tunePlayLo:  .byte <(TUNE+3), <music.play
 tunePlayHi:  .byte >(TUNE+3), >music.play
 tuneA:       .byte 0, music.startSong-1
+tuneMode:    .byte $10, $00               // $d418 mode nibble: Drift low-pass; Nightshift owns its own
 
 // the curtain easing: rows of picture visible for t = 0..24
 ease:

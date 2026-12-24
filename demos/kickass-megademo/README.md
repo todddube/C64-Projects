@@ -53,10 +53,13 @@ assemble as written. The copies in `Libs/` and the code here use `;`.
 
 ## Frame (NTSC)
 
-* **IRQ A**, line 252: video mode for the top of the screen, state machine, keys, sprites, scroller.
-* **IRQ M**, line 4: `music_play` (a PAL tune, so every sixth call is skipped on NTSC).
-* **IRQ R**, three lines above the seam: switch to text mode at the end of the last picture line,
-  then one `cpx $d012` wait per line down to line 250, writing `$d016`/`$d021`/`$d020` in the left border.
+* **IRQ A**, line 252: video mode for the top of the screen, `music_play` (a PAL tune, so every sixth
+  call is skipped on NTSC), state machine, keys, sprites, scroller. It has until line 48 (about 3800
+  cycles); copies are sliced to 64 bytes a frame to stay inside that. Measured in VICE: IRQ R always
+  enters on its expected line.
+* **IRQ R**, three lines above the seam: switch to text mode at the end of the last picture line
+  (sprites off for those three lines), then one `cpx $d012` wait per line down to line 250, writing
+  `$d021`/`$d016`/`$d020` in the left border.
 
 Memory: VIC bank 1 has the text screen `$4000`, Koala screen `$4400`, sprites `$4800`, 2x2 charset
 `$5000`, bitmap `$6000`. Bank 2 has the camel screen `$8400`, sprites `$8800`, bitmap `$a000`. CPU

@@ -14,8 +14,10 @@
 //  entry points:  init = TUNE      play = TUNE+3 (call once per frame)
 //==============================================================================
 
-// SID frequency register for a MIDI note, PAL clock 985248 Hz.
-.function midiFreq(n) { .return round(440*pow(2,(n-69)/12) * 16777216/985248) }
+// SID frequency register for a MIDI note. Tuned for the NTSC clock (1022727 Hz): the
+// owner runs NTSC. On PAL (985248 Hz) it plays about 65 cents flat, uniformly.
+.const SID_CLOCK = 1022727
+.function midiFreq(n) { .return round(440*pow(2,(n-69)/12) * 16777216/SID_CLOCK) }
 
 .var calmChords = List()
     .eval calmChords.add(List().add(64,69,71,72,76,79))     // Am9
