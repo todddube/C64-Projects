@@ -28,8 +28,9 @@
 //  the screen is covered, then rolls the curtain back open.
 //
 //  FRAME (NTSC, 263 lines, 65 cycles/line, KERNAL out: $01=$35)
-//   IRQ A  line 252  top-of-frame video mode, state machine, keys, sprites, scroller
-//   IRQ M  line 4    music_play (PAL tune: every 6th call skipped on NTSC)
+//   IRQ A  line 252  top-of-frame video mode, music_play (PAL tune: every 6th call
+//                    skipped on NTSC), state machine, keys, sprites, scroller.
+//                    Deadline: IRQ R at line 48 (about 3800 cycles from line 252).
 //   IRQ R  line L-3  mode seam (text below the picture) + polled $d021 raster bars
 //                    for every text line down to 250.  L = 51 + 8*rows, rows 0..21
 //
