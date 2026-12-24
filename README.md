@@ -11,7 +11,7 @@ start-up. RUN/STOP ends every demo that takes over the machine.
 | ![STARDUST](docs/screenshots/stardust.png) | ![spritemove](docs/screenshots/spritemove.png) | ![KICKASS MEGADEMO](docs/screenshots/megademo.png) |
 | Space scroller: sprite logo, ringed planet, DYCP text over copper bars, then the ARCADE homage | Rolling "Boing" balls with elastic collisions, sprite multiplexer, raster-bar intro | All eleven KickAssembler examples in one scene, with raster-bar curtain transitions and an original ambient tune. Keys 1-4 |
 
-| [HIRESPLASMA](demos/plasma/) | [SPRITRO shooter](demos/Dust%20Tutorial%20-%20Spritro/) | [Galactic Rasterbar](demos/Galactic%20Rasterbar/) |
+| [HIRESPLASMA](demos/hiresPlasma/) | [SPRITRO shooter](demos/Dust%20Tutorial%20-%20Spritro/) | [Galactic Rasterbar](demos/Galactic%20Rasterbar/) |
 |---|---|---|
 | ![HIRESPLASMA](docs/screenshots/hiresplasma.png) | ![SPRITRO](docs/screenshots/spritro.png) | ![Galactic Rasterbar](docs/screenshots/galactic.png) |
 | Hires bitmap plasma with all four borders open, a cycle-counted frame kernel and a 25 s fake-loader intro | Dustlayer's Spritro tutorial intro grown into a small shooter: rockets, asteroids, explosions, SID effects | A rebuilt, byte-identical source of Obliterator918/STRATE's "Galactic Rasterbar Power" (reverse engineering, credits theirs) |
