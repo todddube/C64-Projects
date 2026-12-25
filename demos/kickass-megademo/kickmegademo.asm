@@ -1014,6 +1014,7 @@ clrDone:
     sta state
     jmp finish
 clrOutro:
+    jsr restoreScreen
     lda #0
     sta menumode
     lda #toD018(TXT_SCR, CHARSET)
@@ -1026,17 +1027,22 @@ clrLaunch:
     sta menumode
     lda #toD018(TXT_SCR, CHARSET)
     sta txtd018
-    lda #$0f
-    sta $d015
-    ldx #79
-!:  lda scrollColors,x                 // the scroller's colours were overwritten by the menu
-    sta $d800 + SCROLL_ROW*40,x
-    dex
-    bpl !-
+    jsr restoreScreen
     jsr beginHold
     lda #ST_HOLD
     sta state
     jmp finish
+
+// sprites back on, scroller colours back (the menu overwrote colour RAM)
+restoreScreen:
+    lda #$0f
+    sta $d015
+    ldx #79
+!:  lda scrollColors,x
+    sta $d800 + SCROLL_ROW*40,x
+    dex
+    bpl !-
+    rts
 
 doMDraw:
     lda mrow
@@ -1370,7 +1376,7 @@ scrollColors:                            // 80 bytes: two rows, colour slides al
 // tunes: 0 Drift (original), 1 Nightshift (example 09), 2 80's Ad (lesson 10)
 tuneStashLo: .byte <CALM_STASH, <NS_STASH, <AD_STASH
 tuneStashHi: .byte >CALM_STASH, >NS_STASH, >AD_STASH
-tuneChunks:  .byte 32, ceil(music.size/64), ceil(adsid.size/64)    // 64 byte slices
+tuneChunks:  .byte ceil((calmStashEnd-CALM_STASH)/64), ceil(music.size/64), ceil(adsid.size/64)    // 64 byte slices
 tuneInitLo:  .byte <TUNE, <music.init, <adsid.init
 tuneInitHi:  .byte >TUNE, >music.init, >adsid.init
 tunePlayLo:  .byte <(TUNE+3), <music.play, <adsid.play
@@ -1529,7 +1535,7 @@ d16buf: .fill 256, 0
     // page 2
     .byte YELLOW, GREY
     .fill 11, LIGHT_GREEN + (CYAN-LIGHT_GREEN)*(i&1)
-    .byte GREY, YELLOW, GREY, LIGHT_GREEN, LIGHT_GREEN, CYAN, CYAN, ORANGE, ORANGE, GREY, ORANGE, ORANGE, GREY
+    .byte GREY, YELLOW, GREY, LIGHT_GREEN, CYAN, CYAN, LIGHT_BLUE, LIGHT_BLUE, LIGHT_BLUE, GREY, ORANGE, ORANGE
 
 * = AD_STASH "80's Ad stash"
     .fill adsid.size, adsid.getData(i)
@@ -1544,6 +1550,7 @@ d16buf: .fill 256, 0
     .pseudopc TUNE {
         CalmTune()
     }
+calmStashEnd:
 
 //------------------------------------------------------------------------------
 // 11: Floyd-Steinberg dithering as an assemble-time function
