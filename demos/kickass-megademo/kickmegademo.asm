@@ -65,7 +65,6 @@
 //------------------------------------------------------------------------------
 // Memory map
 //------------------------------------------------------------------------------
-.const KOA_COL   = $0c00               // Koala colour RAM copy
 .const TUNE      = $1000               // the live tune
 .const D16BUF    = $0400               // $d016 per raster line, for IRQ R
 .const LINEBUF   = $0500               // colour per raster line: menu bar, copper bars
@@ -74,11 +73,9 @@
                                        // ($0400-$07ff exist at run time only)
 // VIC bank 1
 .const TXT_SCR   = $4000
-.const KOA_SCR   = $4400
 .const SPR_B1    = $4800
 .const CHARSET   = $5000               // 2x2 font
 .const FONT      = $5800               // menu font: ROM charset, copied at start-up
-.const KOA_BMP   = $6000
 // VIC bank 2
 .const CAM_SCR   = $8400
 .const SPR_B2    = $8800
@@ -100,11 +97,11 @@
 .const FIRST_LINE = 51                // first display line (25 rows, YSCROLL 3)
 .const EASE_STEPS = 24
 .const SCROLL_ROW = 22                // 2x2 scroller on rows 22 and 23
-.const SCENES     = 11
+.const SCENES     = 13
 .const TITLE_MIN  = 75                // frames a title card stays at least
 .const TOUR_TIME  = 900               // frames per scene in the tour
 .const MENU_WAIT  = 1500              // frames without a key before the tour starts
-.const MENU_ROW   = 4                 // screen row of the first menu entry
+.const MENU_ROW   = 3                 // screen row of the first menu entry
 
 // zero page. $f8-$fd belong to the tunes.
 .label ntsc      = $02
@@ -322,7 +319,6 @@ start:
     ldx #3
 !:  lda spritePtrs,x
     sta TXT_SCR+$3f8,x
-    sta KOA_SCR+$3f8,x
     sta CAM_SCR+$3f8,x
     dex
     bpl !-
@@ -1287,7 +1283,14 @@ tc2:
     jmp finish
 !:  cpx #2
     bne !+
-    ldx scene                          // "EXAMPLE nn"
+    ldx scene                          // "EXAMPLE nn", "BONUS n"
+    cpx #11
+    bcc example
+    lda scNum1,x
+    sta strBoNum
+    Print2x2(strBonus, TXT_SCR, 8, 13)
+    jmp finish
+example:
     lda scNum10,x
     sta strExNum
     lda scNum1,x
@@ -1830,7 +1833,7 @@ exit_demo:
     lda #$01
     sta $d019
     jsr clearSid
-    lda #$1b
+    lda #$0b                           // blank: the reset tests the RAM for two seconds first
     sta $d011
     lda #$37
     sta $01
@@ -1840,4 +1843,5 @@ exit_demo:
 
 codeEnd:
 #import "scenes.asm"
+#import "scenes3d.asm"
 #import "data.asm"

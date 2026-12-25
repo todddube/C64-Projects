@@ -16,6 +16,9 @@ strOn:   .text "ON THE SCENE"
          .byte $ff
 strRDT:  .text "RETRODUBTRVA"
          .byte $ff
+strBonus: .text "BONUS "
+strBoNum: .text "0"
+         .byte $ff
 strEx:   .text "EXAMPLE "
 strExNum: .text "00"
          .byte $ff
@@ -45,7 +48,7 @@ rowAnd: .byte $ff, $7f, $ff, $ff, $ff, $ff, $ef, $ff
 keyMap:
     .byte 0, K_GO, 0, 0, 0, 0, 0, K_DOWN          // DEL RETURN CRSR-LR F7 F1 F3 F5 CRSR-UD
     .byte 3, 0, 0, 4, 0, 0, 0, 0                  // 3 W A 4 Z S E SHIFT
-    .byte 5, 0, 0, 6, 0, 0, K_TOUR, 0             // 5 R D 6 C F T X
+    .byte 5, 0, 0, 6, 13, 12, K_TOUR, 0           // 5 R D 6 C F T X
     .byte 7, 0, 0, 8, 0, 0, 0, 0                  // 7 Y G 8 B H U V
     .byte 9, 0, 0, 10, K_TUNE, 0, 0, 0            // 9 I J 0 M K O N
     .byte 0, 0, 0, 11, 0, 0, 0, 0                 // + P L - . : @ ,
@@ -78,10 +81,10 @@ bartab:
     .fill 272, barcol(i)
 
 //--- the scene table -------------------------------------------------------------
-.var scInit = List().add(cpInit, tunInit, muxInit, giInit, dyInit, plInit, fiInit, teInit, eqInit, koInit, caInit)
-.var scCol  = List().add(cpCol,  tunCol,  muxCol,  giCol2, dyCol,  plCol,  fiCol,  teCol,  eqCol,  koCol,  caCol)
-.var scText = List().add(tx1, tx2, tx3, tx4, tx5, tx6, tx7, tx8, tx9, tx10, tx11)
-.var scName = List().add(nm1, nm2, nm3, nm4, nm5, nm6, nm7, nm8, nm9, nm10, nm11)
+.var scInit = List().add(cpInit, tunInit, muxInit, giInit, dyInit, plInit, fiInit, teInit, eqInit, koInit, caInit, fwInit, cuInit)
+.var scCol  = List().add(cpCol,  tunCol,  muxCol,  giCol2, dyCol,  plCol,  fiCol,  teCol,  eqCol,  koCol,  caCol, fwCol, cuCol)
+.var scText = List().add(tx1, tx2, tx3, tx4, tx5, tx6, tx7, tx8, tx9, tx10, tx11, tx12, tx13)
+.var scName = List().add(nm1, nm2, nm3, nm4, nm5, nm6, nm7, nm8, nm9, nm10, nm11, nm12, nm13)
 scInitLo: .fill SCENES, <scInit.get(i)
 scInitHi: .fill SCENES, >scInit.get(i)
 scColLo:  .fill SCENES, <scCol.get(i)
@@ -90,11 +93,11 @@ scTextLo: .fill SCENES, <scText.get(i)
 scTextHi: .fill SCENES, >scText.get(i)
 scNameLo: .fill SCENES, <scName.get(i)
 scNameHi: .fill SCENES, >scName.get(i)
-scNum10:  .text "00000000011"
-scNum1:   .text "12345678901"
-scSpr:    .byte 0, 0, 0, 0, 0, 0, 0, 0, 0, $0f, $0f         // the bouncing sprites
-scTune:   .byte 2, $ff, $ff, 0, $ff, $ff, 1, $ff, 1, 0, $ff // tune to bring in, $ff = keep
-.var names = List().add("MUSIC IRQ", "SCRIPTING", "FUNCTIONS", "GRAPHICS", "SCOPING", "PSEUDOCOMMANDS", "PREPROCESSOR", "LIBRARIES", "PSID IMPORT", "KOALA IMPORT", "FLOYD-STEINBERG")
+scNum10:  .text "0000000001100"
+scNum1:   .text "1234567890112"
+scSpr:    .byte 0, 0, 0, 0, 0, 0, 0, 0, 0, $0f, $0f, 0, 0         // the bouncing sprites
+scTune:   .byte 2, $ff, $ff, 0, $ff, $ff, 1, $ff, 1, 0, $ff, 2, 0 // tune to bring in, $ff = keep
+.var names = List().add("MUSIC IRQ", "SCRIPTING", "FUNCTIONS", "GRAPHICS", "SCOPING", "PSEUDOCOMMANDS", "PREPROCESSOR", "LIBRARIES", "PSID IMPORT", "KOALA IMPORT", "FLOYD-STEINBERG", "FIREWORKS", "THE CUBE")
 scNameCol: .fill SCENES, 20-names.get(i).size()
 nm1:  .text names.get(0)
       .byte $ff
@@ -118,16 +121,14 @@ nm10: .text names.get(9)
       .byte $ff
 nm11: .text names.get(10)
       .byte $ff
+nm12: .text names.get(11)
+      .byte $ff
+nm13: .text names.get(12)
+      .byte $ff
 
 //--- scroll texts: what each scene shows, and how KickAssembler made it ----------
 scrollIntro:
-    .text "      ELEVEN KICKASSEMBLER EXAMPLES, ELEVEN EFFECTS ... "
-    .byte $ff
-tx1:
-    .text "     THE EXAMPLE PLAYS A TUNE FROM A RASTER IRQ. SO DOES THIS ONE, AND THE SAME IRQ CHAIN PAINTS THE COPPER BARS LINE BY LINE. EVERY NEW NOTE KICKS THE RING.   "
-    .byte $ff
-tx2:
-    .text "     A TUNNEL WITH NO MATHS IN IT: THE ASSEMBLER'S SCRIPTS WORKED OUT ANGLE AND DEPTH OF ALL 840 CELLS. THE 6502 JUST ADDS THE TIME AND LOOKS UP THE SHADE.   "
+    .text "      ELEVEN KICKASSEMBLER EXAMPLES, TWO BONUS SCENES ... "
     .byte $ff
 tx3:
     .text "     FORTY BALLS FROM EIGHT SPRITES. THE SINE TABLES COME FROM .FILL AND A FUNCTION, THE LOOPS USE MULTILABELS, AND FIVE IRQS PER FRAME REUSE THE SPRITES.   "
@@ -280,7 +281,15 @@ engineDataEnd:
 .eval descs.add("  SPECTRUM ANALYSER ON THE LIVE SID")
 .eval descs.add("  A KOALA PICTURE UNDER WATER")
 .eval descs.add("  A DITHERED CAMEL IN FLOWING COLOURS")
-desc:    .for (var n = 0; n < SCENES; n++) Row(descs.get(n))
+.eval descs.add("  FIREWORKS OVER THE BAY, AND IN IT")
+.eval descs.add("  REAL-TIME 3D, LIT AND MIRRORED")
+// (two scroll texts that did not fit above)
+tx1:
+    .text "     THE EXAMPLE PLAYS A TUNE FROM A RASTER IRQ. SO DOES THIS ONE, AND THE SAME IRQ CHAIN PAINTS THE COPPER BARS LINE BY LINE. EVERY NEW NOTE KICKS THE RING.   "
+    .byte $ff
+tx2:
+    .text "     A TUNNEL WITH NO MATHS IN IT: THE ASSEMBLER'S SCRIPTS WORKED OUT ANGLE AND DEPTH OF ALL 840 CELLS. THE 6502 JUST ADDS THE TIME AND LOOKS UP THE SHADE.   "
+    .byte $ff
 descLo:  .fill SCENES, <(desc + i*40)
 descHi:  .fill SCENES, >(desc + i*40)
 tuneNames: .text "DRIFT (RETRODUBTRVA)"
@@ -288,9 +297,9 @@ tuneNames: .text "DRIFT (RETRODUBTRVA)"
          .text "80'S AD (FEGOLHUZZ) "
 tuneNameOfs: .byte 0, 20, 40
 menuCols:
-    .byte YELLOW, LIGHT_GREY, DARK_GREY, 0
-    .fill SCENES, WHITE
-    .byte 0, DARK_GREY, YELLOW, 0, CYAN, DARK_GREY, LIGHT_GREEN, LIGHT_GREEN, LIGHT_GREEN, LIGHT_GREEN
+    .byte YELLOW, LIGHT_GREY, DARK_GREY
+    .fill 11, WHITE
+    .byte LIGHT_RED, LIGHT_RED, DARK_GREY, YELLOW, 0, CYAN, DARK_GREY, LIGHT_GREEN, LIGHT_GREEN, LIGHT_GREEN, LIGHT_GREEN
 
 techSpace:
 
@@ -299,7 +308,6 @@ MENUPAGE:
     Row("            KICKASS MEGADEMO")
     Row("            BY RETRODUBTRVA")
     Row("  ------------------------------------")
-    Row("")
     Row("  1   MUSIC IRQ           COPPER BARS")
     Row("  2   SCRIPTING           TUNNEL")
     Row("  3   FUNCTIONS           40 BALLS")
@@ -311,14 +319,15 @@ MENUPAGE:
     Row("  9   PSID IMPORT         ANALYSER")
     Row("  0   KOALA IMPORT        WATER")
     Row("  -   FLOYD-STEINBERG     COLOUR FLOW")
-    Row("")
+    Row("  F   FIREWORKS           ON THE WATER")
+    Row("  C   THE CUBE            3D + MIRROR")
     Row("  ------------------------------------")
     Row("")
     Row("")
     Row("  NOW PLAYING:")
     Row("  ------------------------------------")
     Row("  CRSR/JOY 2  CHOOSE    RETURN  START")
-    Row("  T  TOUR OF ALL 11     M   NEXT TUNE")
+    Row("  T  TOUR OF ALL 13     M   NEXT TUNE")
     Row("  RUN/STOP  EXIT")
     Row("  IN A DEMO: SPACE NEXT, RUN/STOP MENU")
 
@@ -390,18 +399,11 @@ ringStash: .fill CELLS, <floor(5*cellDist(i) + 10*sin(3*cellAngle(i)) + 1024)
 //==============================================================================
 //  GRAPHICS AND TUNES, placed in their banks
 //==============================================================================
-.const KOA_SKIP = 2*40                   // 21 of the 25 rows fit: leave out the top two
-* = KOA_COL "Koala colour RAM copy"
-    .fill CELLS, picture.getColorRam(i+KOA_SKIP)
-
 * = D16BUF "Line and work buffers" virtual
     .fill $400, 0
 
 * = TXT_SCR "Text screen" virtual
     .fill 1024, 0
-
-* = KOA_SCR "Koala screen RAM"
-    .fill CELLS, picture.getScreenRam(i+KOA_SKIP)
 
 // 03: the bouncing shapes, drawn by script: a disc and a ring; lesson 11: its ball
 .macro SpriteData() {
@@ -435,9 +437,6 @@ ringStash: .fill CELLS, <floor(5*cellDist(i) + 10*sin(3*cellAngle(i)) + 1024)
     .fill $200, fontByte(i>>3, 0, 8+(i&7))
     .fill $200, fontByte(i>>3, 1, i&7)
     .fill $200, fontByte(i>>3, 1, 8+(i&7))
-
-* = KOA_BMP "Koala bitmap, 21 rows"
-    .fill CELLS*8, picture.getBitmap(i+8*KOA_SKIP)
 
 * = SPR_B2 "Sprites bank 2"
     SpriteData()
@@ -517,3 +516,29 @@ calmStashEnd:
     }
     .return result
 }
+
+//--- the Koala picture, packed: 21 of its 25 rows (the top two and last two are empty) ---
+.const KOA_SKIP = 2*40
+.var kb = List()
+.for (var i = 0; i < CELLS*8; i++) .eval kb.add(picture.getBitmap(i+8*KOA_SKIP))
+.var ks = List()
+.for (var i = 0; i < CELLS; i++) .eval ks.add(picture.getScreenRam(i+KOA_SKIP))
+.var kc = List()
+.for (var i = 0; i < CELLS; i++) .eval kc.add(picture.getColorRam(i+KOA_SKIP) & 15)
+.var kbr = rle(kb)
+.var ksr = rle(ks)
+.var kcr = rle(kc)
+* = $4400 "Texts of the bonus scenes, Koala colours"
+tx12:
+    .text "     SHELLS OF 48 SPARKS, THROWN FROM THE POINTS OF A SPHERE. EVERY SPARK IS DRAWN TWICE: IN THE SKY, AND MIRRORED IN THE BAY.   "
+    .byte $ff
+tx13:
+    .text "     A SOLID CUBE IN REAL TIME: ROTATION, PERSPECTIVE, HIDDEN FACES, AND LIGHT IN 49 DITHERED SHADES. THE MIRROR IMAGE IS COPIED UPSIDE DOWN INTO THE WATER.   "
+    .byte $ff
+koaScreen: .fill ksr.size(), ksr.get(i)
+koaColour: .fill kcr.size(), kcr.get(i)
+.errorif * > $47f8, "too long for the hole at $4400"
+* = bonusEnd "Koala bitmap, packed; menu descriptions"
+koaBitmap: .fill kbr.size(), kbr.get(i)
+desc:    .for (var n = 0; n < SCENES; n++) Row(descs.get(n))
+.errorif * > $7a40, "bonus scenes run into the logo"

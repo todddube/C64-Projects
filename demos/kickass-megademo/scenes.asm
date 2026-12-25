@@ -1299,8 +1299,8 @@ teFrame:
     adc #>(T18-T16)
     sta tech7p+7
     rts
-    .errorif * > $0b00, "scene 8's kernel needs its own page"
-* = $0b00 "Scene 8 kernel lines"
+    .errorif * > $0c00, "scene 8's kernel needs its own page"
+* = $0c00 "Scene 8 kernel lines"
 tech0:
     WaitLine()
     lda teZ16
@@ -1332,7 +1332,7 @@ tech7t:
     jmp tech0
 !:  jmp kernelOut
 
-.errorif * > KOA_COL, "scene 8 kernel runs into the Koala colours"
+.errorif * > TUNE, "scene 8 kernel runs into the tune"
 
 * = techBack "Scenes 9-11"
 //==============================================================================
@@ -1498,10 +1498,36 @@ voiceOfs: .byte 0, 7, 14
 //==============================================================================
 // 10  KOALA IMPORT: the picture under water. A 0-3 pixel sine in $d016, per line.
 //==============================================================================
+.const KOA_SPR = WORK+$1b00             // bouncing shapes, behind the bitmap
 koInit:
-    lda #$02
-    sta vbank
-    mov #toD018(KOA_SCR, KOA_BMP) : vd018
+    lda #<WORK                         // unpacked into bank 3
+    sta mdst
+    lda #>WORK
+    sta mdst+1
+    lda #<koaBitmap
+    ldx #>koaBitmap
+    jsr unpack
+    lda #<S3
+    sta mdst
+    lda #>S3
+    sta mdst+1
+    lda #<koaScreen
+    ldx #>koaScreen
+    jsr unpack
+    ldx #191                           // the bouncing shapes as well
+!:  lda SPR_B1-1,x
+    sta KOA_SPR-1,x
+    dex
+    bne !-
+    lda SPR_B1+191
+    sta KOA_SPR+191
+    ldx #3
+!:  lda spritePtrs,x
+    clc
+    adc #toSpritePtrOf(KOA_SPR)-SPR_PTR
+    sta S3+$3f8,x
+    dex
+    bpl !-
     mov #$d3 : vd016
     mov #$3b : vd011
     mov #picture.getBackgroundColor() : vbg
@@ -1509,15 +1535,13 @@ koInit:
     mov16 #koFrame : fvec
     rts
 koCol:
-    ldx #0
-!:  .for (var i = 0; i < 4; i++) {
-        lda KOA_COL + i*CELLS/4,x
-        sta $d800 + i*CELLS/4,x
-    }
-    inx
-    cpx #CELLS/4
-    bne !-
-    rts
+    lda #<$d800
+    sta mdst
+    lda #>$d800
+    sta mdst+1
+    lda #<koaColour
+    ldx #>koaColour
+    jmp unpack
 koFrame:
     inc sv
     bne !+
@@ -1595,4 +1619,4 @@ caMain:
     rts
 caCol:
     rts
-.errorif * > $6000, "scenes 7-11 run into the Koala"
+.errorif * > $6000, "scenes 7-11 run into the 3D scenes"
