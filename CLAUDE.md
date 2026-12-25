@@ -115,8 +115,9 @@ project_directory/
 
 
 ## CI/CD
-There are **no GitHub Actions** (no `.github/workflows/`). The only pipeline is
-`c64_lessons/azure-pipelines.yml`, inherited from the upstream course repo: it has
+The one GitHub Action, `.github/workflows/readme.yml` (macOS), reruns `tools/readme.py` and commits the
+generated README sections; add new projects, with their credit, to `PROJECTS` in that script. The other
+pipeline is `c64_lessons/azure-pipelines.yml`, inherited from the upstream course repo: it has
 `trigger: none` (never runs automatically), needs a self-hosted agent pool named `Pi4`
 with KickAss.jar in `/usr/local/bin`, and only builds directories containing `main.asm`
 — so it covers most `c64_lessons/*` but **not** `spritemove/`, `scroller/`, `demos/` or
