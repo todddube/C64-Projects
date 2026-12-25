@@ -1,88 +1,81 @@
 # KICKASS MEGADEMO
 
-By **RetroDubTRVA**. All eleven KickAssembler example projects (`kickass_examples/`) folded into one
-scene, NTSC first (PAL detected and handled).
+By **RetroDubTRVA**. The eleven KickAssembler example projects (`kickass_examples/`), each grown into
+an effect scene, in one 23 KB file. NTSC first; PAL is detected.
 
-Build and run:
+![menu](../../docs/screenshots/megademo.png)
+
+| # | Example | Scene | What it does |
+|---|---|---|---|
+| 1 | Music IRQ | copper bars | seven bars on a turning ring, border to border, kicked by every new note |
+| 2 | Scripting | tunnel | angle and depth of all 840 cells computed by the assembler; the 6502 adds the time |
+| 3 | Functions, multilabels, fill | 40 balls | 8 sprites reused by five IRQs, sorted and coloured by depth |
+| 4 | Converting graphics | LED wall | the GIF font, one lamp per pixel, two screens flipped |
+| 5 | Scoping | DYCP | 40 letters drawn into the charset, each at its own height, three waves |
+| 6 | PseudoCommands | plasma | 49 dithered shades of four colours, a sideways shift per row |
+| 7 | Preprocessor | fire | `-define BLUEFIRE` builds the blue one |
+| 8 | Namespaces and libraries | tech-tech | a logo bent on every raster line with `$d016` and `$d018` |
+| 9 | PSID import | spectrum analyser | reads the real SID register stream of whatever tune plays |
+| 0 | Koala import | water | the picture with a per-line `$d016` ripple |
+| - | Floyd-Steinberg | colour flow | the dithered camel stands still, its colours move in rings |
+
+Lesson 10's SID tune and lesson 11's ball sprite are in here too.
+
+## Keys
+
+| Key | In the menu | In a scene |
+|---|---|---|
+| CRSR up/down, joystick 2 | move the bar | |
+| `RETURN`, `SPACE`, fire | start | `SPACE`: next scene |
+| `1`-`9`, `0`, `-` | start that scene | jump to that scene |
+| `T` | tour of all eleven, 15 s each (also starts by itself after 25 s) | |
+| `M` | next tune | next tune |
+| `RUN/STOP` | goodbye card, reset to READY | back to the menu |
+
+Tunes: **Drift** (original, `calm.asm`), Nightshift (Agemixer), 80's Ad (Fegolhuzz).
+
+## Build
 
 ```
-python3 ~/.claude/skills/c64-toolchain/scripts/c64.py build kickmegademo.asm
+./build.sh                    # -> bin/kickmegademo.prg (needs exomizer: brew install exomizer)
+./build.sh -define BLUEFIRE   # the other fire
+./build.sh :scene=8           # goes straight to scene 8
 python3 ~/.claude/skills/c64-toolchain/scripts/c64.py run bin/kickmegademo.prg
 ```
 
-The first build takes a few seconds longer than usual: the camel is Floyd-Steinberg dithered by the
-assembler's own script engine.
+The assembled image covers `$0801-$dfff`, RAM under the I/O area included, so only the crunched file
+can be loaded. `c64.py build` alone makes a PRG that does **not** run.
 
-## The menu
+Test hook: `./build.sh -define AUTOTEST :keys=TTKKTTKK...` presses key `KK` at time `TT` (hex, 16
+frames each; key codes `K_UP`... in `kickmegademo.asm`). `:keys=1e16` plays the whole tour.
 
-After the title card the demo drops into a menu (ROM font, dark raster bars behind it). Page 1 is the
-tour: what each pick is and which KickAssembler feature it shows; page 2 maps all eleven examples
-and the lessons that were folded in.
+## How it works
 
-| Key | In the menu | Inside a demo |
-|---|---|---|
-| `1` | Koala picture (example 10) | same |
-| `2` | Floyd-Steinberg camel (example 11) | same |
-| `3` | **Drift**, original ambient tune (`calm.asm`) | same |
-| `4` | Nightshift (PSID import, example 09) | same |
-| `5` | 80's Ad (SID tune from lesson 10) | same |
-| `SPACE` | flip menu page | - |
-| `RUN/STOP` | goodbye card, clean reset to READY | **back to the menu** |
+`kickmegademo.asm` is the engine, `scenes.asm` the scenes, `data.asm` tables, texts and graphics.
 
-From the lessons: the SID tune of lesson 10 (key 5) and the ball sprite of lesson 11 (two of the four
-bouncing sprites). The lesson font (07-10b) was tried and dropped: unreadable at text size. The other
-lessons are stand-alone drills that take over the machine; run them from their folders.
+* **IRQ A**, line 252: video mode, music, state machine, keys, sprites, scroller. If it runs late it
+  jumps straight into the next handler, so a long frame costs a few lines, not a frame.
+* **IRQ K**: the scene's own line kernel or sprite multiplexer over rows 0-20, if it has one.
+* **IRQ R**: at the seam it switches to the text screen, then draws the bars down to line 250. The
+  curtain between scenes is this seam moving.
+* **Main thread**: scene set-up behind the title card, and the heavy rendering.
 
-## Transitions
+**Bar kernel** (`BarGroups`): one colour per line, written in the horizontal blank, in groups of eight
+lines with a separate line type for the badline. It resynchronises on `$d012` every line, so it needs
+no stable raster, but it has no room for sprite DMA: sprites are parked before they reach the bars.
 
-Every pick rolls a raster-bar curtain down over the picture (eased over 24 frames, text mode and
-polled `$d021`/`$d020` bars under it), fades the SID volume out, swaps the picture or tune while the
-screen is covered (a tune is copied back to `$1000` in 128-byte slices, colours in 120-byte slices,
-one slice a frame), then rolls the curtain back up and fades the volume in. The demo opens that way
-(title card, curtain up) and ends that way: RUN/STOP in the menu wipes the screen, the music fades, a goodbye
-card shows, and the machine is handed back through the KERNAL reset vector. RESTORE does nothing.
+**SID shadow**: the players run with I/O banked out, so their writes land in the RAM under `$d400`; the
+25 registers are then copied to the SID. The analyser reads them, and one volume fade works for every
+tune. It is only right for players that write each register once a frame and never read the chip:
+checked for these three with a 6502 simulator over 9000 frames each. Check any new tune the same way.
 
-## Where each example went
-
-| # | Example | Here |
-|---|---|---|
-| 01 | MusicIrq | the IRQ chain; `#define DEBUG` shows music time as a red border |
-| 02 | Simple Scripting | the assemble-time banner and sine printed by every build |
-| 03 | Functions, multilabels, fill, virtual | `toD018()`, `sinus()`, the four 9-bit sine sprites, `!` labels, `virtual` buffers |
-| 04 | Converting Graphics | `LoadPicture` of the 2x2 font gif, the 2x2 text printer |
-| 05 | Scoping | the soft scroller lives in a `Scroller: { }` scope |
-| 06 | PseudoCommands | `mov`, `mov16`, `pause` from `Libs/` (the 2x and 8x speed players are not used) |
-| 07 | Preprocessor | `#if DEBUG` / `#if AUTOTEST` |
-| 08 | Namespaces and libraries | `Libs/*.lib` through `#import "Libs/MyStdLibs.lib"` |
-| 09 | PSID Import | `LoadSid("Nightshift.sid")`, tune 4 |
-| 10 | Koala Import | `LoadBinary(..., BF_KOALA)`, picture 1 |
-| 11 | Floyd-Steinberg | `floydSteinberg("camel.jpg")`, picture 2 |
-
-The example sources shipped with `//` where KickAssembler needs `;` between statements and would not
-assemble as written. The copies in `Libs/` and the code here use `;`.
-
-## Frame (NTSC)
-
-* **IRQ A**, line 252: video mode for the top of the screen, `music_play` (a PAL tune, so every sixth
-  call is skipped on NTSC), state machine, keys, sprites, scroller. It has until line 48 (about 3800
-  cycles); copies are sliced to 64 bytes a frame to stay inside that. Measured in VICE: IRQ R always
-  enters on its expected line.
-* **IRQ R**, three lines above the seam: switch to text mode at the end of the last picture line
-  (sprites off for those three lines), then one `cpx $d012` wait per line down to line 250, writing
-  `$d021`/`$d016`/`$d020` in the left border.
-
-Memory: VIC bank 1 has the text screen `$4000`, Koala screen `$4400`, sprites `$4800`, 2x2 charset
-`$5000`, bitmap `$6000`. Bank 2 has the camel screen `$8400`, sprites `$8800`, bitmap `$a000`. CPU
-side: live tune `$1000`, code `$2400`, Koala colour RAM copy `$0c00`, Drift stash `$8c00`, Nightshift
-stash `$c000` (nothing is loaded into `$d000-$dfff`).
+**Memory**: bank 1 has the text screen `$4000`, Koala screen `$4400`, fonts `$5000`/`$5800`, Koala
+bitmap `$6000`. Bank 2 has the camel (`$8400`, `$a000`). Bank 3 is the scenes' work area: screen
+`$cc00`, and `$e000-$fbff`, built at run time. Tune stashes: `$8c00`, `$ba40`, `$d440` (under I/O).
+`$0400-$07ff` holds the line buffers.
 
 ## Drift (`calm.asm`)
 
 Original, written for this demo: Am9 - Fmaj7 - Cmaj7 - G6/9, 32 steps of 20 frames each (about 50 s
 loop). Voice 1 is a soft pulse pad with PWM, voice 2 a plucked arpeggio with rests, voice 3 a triangle
 echo three steps late; the pad and echo run through a low-pass filter whose cutoff drifts on a slow sine.
-
-## Test hook
-
-`java -jar KickAss.jar kickmegademo.asm -define AUTOTEST` builds a version that walks the whole menu by
-itself (2, 4, RUN/STOP, SPACE, 5, RUN/STOP, 1, RUN/STOP, RUN/STOP), for screenshot testing in VICE.
