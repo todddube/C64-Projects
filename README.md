@@ -27,6 +27,11 @@ or `/build` and `/run` from Claude Code. Tooling comes from
 [c64-agent-kit](https://github.com/todddube/c64-agent-kit). On real hardware, copy the `.prg` to the
 Ultimate II+ (`/Usb0/Dev/`).
 
+## Disk image
+
+[`disk/c64-projects.d81`](disk/) has a loader menu and the seven featured demos (`tools/make_disk.sh`
+rebuilds it). Autostart it in VICE or mount it on an Ultimate; press `1`-`7`.
+
 ## Everything else
 
 - [`demos/`](demos/): the rest of the demos (PLASMA, ASCII hybrid, swinth, "The End Is 2023" NTSC port, ...)
