@@ -81,8 +81,10 @@ Ultimate II+ (`/Usb0/Dev/`).
 
 ## Disk image
 
-[`disk/c64-projects.d81`](disk/) has a loader menu and the seven featured demos (`tools/make_disk.sh`
-rebuilds it). Autostart it in VICE or mount it on an Ultimate; press `1`-`7`.
+[`disk/c64-projects.d81`](disk/) holds eleven demos behind an animated menu. Autostart it in VICE, or
+mount it on an Ultimate and type `LOAD"*",8,1` (no `RUN`). `tools/make_disk.sh` rebuilds it.
+
+![disk menu](docs/screenshots/diskmenu.png)
 
 ## Everything else
 
