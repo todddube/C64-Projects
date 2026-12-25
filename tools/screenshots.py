@@ -17,7 +17,7 @@ C64 = os.path.expanduser("~/.claude/skills/c64-toolchain/scripts/c64.py")
 PROJECTS = [
     ("stardust",  "scroller",                  "scroller.asm",           "bin/scroller.prg",         25),
     ("spritemove","spritemove",                "main.asm",               "bin/main.prg",             45),
-    ("megademo",  "demos/kickass-megademo",    "main.asm",               "bin/main.prg",              8),
+    ("megademo",  "demos/kickass-megademo",    "kickmegademo.asm",       "bin/kickmegademo.prg",      6),
     ("hiresplasma","demos/hiresPlasma",        "hiresplasma.asm",        "bin/hiresplasma.prg",      45),
     ("spritro",   "demos/Dust Tutorial - Spritro", "dustlayer-spritro.asm", "bin/dustlayer-spritro.prg", 6),
     ("galactic",  "demos/Galactic Rasterbar",  None,                     "bin/main.prg",             25),

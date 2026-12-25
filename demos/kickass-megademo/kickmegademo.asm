@@ -87,6 +87,11 @@
 .const KOA_COL   = $0c00
 .const CALM_STASH = $8c00
 .const NS_STASH  = $c000
+.const AD_STASH  = $9100               // lesson 10: 80's Ad
+.const FONT      = $5800               // the menu font: ROM charset copied to RAM at start-up
+.const PAGE1     = $2000               // menu page screens, 25 rows x 40 columns each
+.const PAGE2     = $8000
+.const PAGECOL   = $0900               // 25 row colours per page
 .const TUNE      = $1000
 
 .function toSpritePtrOf(addr) { .return (addr&$3fff)/$40 }
@@ -126,6 +131,18 @@
 .label bidx      = $1a
 .label autocnt   = $1c                // 16 bit, AUTOTEST builds only
 .label dd00_txt  = $1b
+.label txtd018   = $1e                // $d018 value for the text screen (2x2 font or menu font)
+.label menumode  = $1f                // 1 while the menu font + menu bars are active
+.label mnext     = $24                // where the screen wipe leads: 0 launch, 1 menu, 2 outro
+.label mpage     = $25
+.label mrow      = $26
+.label kprev     = $27
+.label kpress    = $28                // new key this frame (0 none, 1-5 digits, 6 space, 7 run/stop)
+.label ccp       = $29                // 16 bit: colour RAM row pointer
+.label stoplatch = $2b
+.label vk        = $2c                // AUTOTEST: virtual key
+.label autoidx   = $2d
+.label autowait  = $2e
 .label src       = $20                // 16 bit
 .label dst       = $22                // 16 bit
 .label phx       = $30                // 4 bytes
@@ -138,12 +155,17 @@
 .const ST_HOLD   = 4
 .const ST_OCLOSE = 5
 .const ST_OHOLD  = 6
+.const ST_MENU   = 7
+.const ST_MCLEAR = 8
+.const ST_MDRAW  = 9
+.const MENU_D018 = toD018(TXT_SCR, FONT)
 
 //------------------------------------------------------------------------------
 // 09 / 10 / 11 / 04: imported assets
 //------------------------------------------------------------------------------
 .var music   = LoadSid("assets/Nightshift.sid")
 .var picture = LoadBinary("assets/picture.prg", BF_KOALA)
+.var adsid   = LoadSid("assets/80s_Ad.sid")
 
 BasicUpstart2(start)
 
@@ -167,6 +189,16 @@ start:
     lda #$ff
     sta $d019
 
+    // the menu font: the ROM character set (uppercase/graphics), copied under the VIC
+    lda #$33                           // character ROM visible at $d000
+    sta $01
+    ldx #0
+!:  .for (var pg = 0; pg < 8; pg++) {
+        lda $d000 + pg*$100,x
+        sta FONT + pg*$100,x
+    }
+    inx
+    bne !-
     lda #$35
     sta $01
     mov16 #nmi_rti : $fffa            // RESTORE does nothing (KERNAL is out)
@@ -201,6 +233,17 @@ start:
     sta rows
     sta ccount
     sta ccol
+    sta menumode
+    sta mnext
+    sta mpage
+    sta mrow
+    sta kprev
+    sta stoplatch
+    sta vk
+    sta autoidx
+    sta autowait
+    lda #toD018(TXT_SCR, CHARSET)
+    sta txtd018
     lda #ST_INTRO
     sta state
     lda #$ff
@@ -344,7 +387,7 @@ irqA:
 topText:
     lda dd00_txt
     sta $dd00
-    lda #toD018(TXT_SCR, CHARSET)
+    lda txtd018
     sta $d018
     lda #$c8
     sta $d016
@@ -358,9 +401,15 @@ topDone:
     jsr playMusic
     jsr logic
     jsr sprites
+    lda menumode                       // the menu has no scroller: plain $c8 on every line
+    beq doScroll
+    lda #$c8
+    jmp storeD16
+doScroll:
     jsr Scroller.update
+    lda scrollval
+storeD16:
     ldx #16                            // $d016 for the scroller lines. One line early:
-    lda scrollval                      // line 227 is a badline, where a write would land late
 !:  sta d16buf + SCROLL_ROW*8 + FIRST_LINE - 1,x
     dex
     bpl !-
@@ -403,8 +452,8 @@ play_call:
     jsr $0000
 volume:
     // $d418 is write-only, so it cannot be read back. Drift owns it entirely (mode
-    // nibble + our fade volume). Nightshift writes it itself on every play call:
-    // leave it alone at full volume, and only fade it (volume-only) during transitions.
+    // nibble + our fade volume). Nightshift and 80's Ad write it themselves on every
+    // play call: leave it alone at full volume, and only fade it during transitions.
     lda vol
     ldx tune
     cmp #15
@@ -413,8 +462,8 @@ volume:
     sta $d418
     rts
 fullVol:
-    cpx #1
-    beq mdone
+    ldy tuneOwn,x
+    bne mdone
     ora tuneMode,x
     sta $d418
     rts
@@ -451,7 +500,7 @@ irqR:
     sta $d015                          // no sprite DMA around the seam (it steals the CPU's cycles)
     pause #46
     lda dd00_txt
-    ldx #toD018(TXT_SCR, CHARSET)
+    ldx txtd018
     ldy #$c8
     sta $dd00
     stx $d018
@@ -492,20 +541,28 @@ barsDone:
 // logic: key handling and the transition state machine
 //==============================================================================
 logic:
-    // RUN/STOP quits from anywhere but the outro
-    lda state
-    cmp #ST_OCLOSE
-    bcs !+
-    lda #$7f
-    sta $dc00
-    lda $dc01
-    ldx #$ff
-    stx $dc00
-    and #$80
+    jsr readKeys                       // -> kpress: the key that went down this frame
+    lda kpress
+    cmp #7
+    bne notStop
+    lda state                          // RUN/STOP: picture -> menu, menu -> outro and exit
+    cmp #ST_MENU
     bne !+
-    lda #ST_OCLOSE
+    lda #2
+    sta mnext
+    lda #0
+    sta mrow
+    lda #ST_MCLEAR
     sta state
-!:
+    jmp dispatch
+!:  cmp #ST_IDLE
+    bne notStop
+    lda #1
+    sta mnext
+    lda #ST_CLOSE
+    sta state
+notStop:
+dispatch:
     lda state
     cmp #ST_INTRO
     bne !+
@@ -525,7 +582,84 @@ logic:
 !:  cmp #ST_OCLOSE
     bne !+
     jmp doOClose
+!:  cmp #ST_MENU
+    bne !+
+    jmp doMenu
+!:  cmp #ST_MCLEAR
+    bne !+
+    jmp doMClear
+!:  cmp #ST_MDRAW
+    bne !+
+    jmp doMDraw
 !:  jmp doOHold
+
+//------------------------------------------------------------------------------
+// readKeys: one scan per frame -> kpress (edge: only the frame a key goes down)
+//   1..5 = the digit keys, 6 = SPACE, 7 = RUN/STOP.  A joystick in port 1 shares
+//   $dc01 with the matrix: ignore the keyboard while it moves.
+//------------------------------------------------------------------------------
+readKeys:
+    lda #0
+    sta tmp                            // key this frame
+    lda #$ff
+    sta $dc00
+    lda $dc01
+    and #$1f
+    cmp #$1f
+    bne scanned
+    lda #$7f                           // row 7: 1, 2, SPACE, RUN/STOP
+    sta $dc00
+    lda $dc01
+    ldx #1
+    lsr
+    bcc keyFound                       // bit 0: '1'
+    ldx #2
+    lsr
+    lsr
+    lsr
+    bcc keyFound                       // bit 3: '2'
+    ldx #6
+    lsr
+    bcc keyFound                       // bit 4: SPACE
+    ldx #7
+    lsr
+    lsr
+    lsr
+    bcc keyFound                       // bit 7: RUN/STOP
+    lda #$fd                           // row 1: 3, 4
+    sta $dc00
+    lda $dc01
+    ldx #3
+    lsr
+    bcc keyFound                       // bit 0: '3'
+    ldx #4
+    lsr
+    lsr
+    lsr
+    bcc keyFound                       // bit 3: '4'
+    lda #$fb                           // row 2: 5
+    sta $dc00
+    lda $dc01
+    ldx #5
+    lsr
+    bcc keyFound                       // bit 0: '5'
+    jmp scanned
+keyFound:
+    stx tmp
+scanned:
+    lda #$ff
+    sta $dc00
+    #if AUTOTEST
+        jsr autoKey
+    #endif
+    lda tmp
+    ldx kprev
+    sta kprev
+    cpx tmp
+    bne !+
+    lda #0                             // held: not a new press
+!:  sta kpress
+    rts
 
 // rows = ease[t]; seam_line; bar phase
 finish:
@@ -541,11 +675,19 @@ finish:
     lda frame
     and #63
     sta bidx
-    lda #<(bartab-FIRST_LINE)          // colload operand = bartab - 51 + bidx
+    lda menumode                       // colload operand = table - 51 + bidx
+    bne menuBars
+    lda #<(bartab-FIRST_LINE)
+    ldx #>(bartab-FIRST_LINE)
+    jmp setBars
+menuBars:
+    lda #<(barmenu-FIRST_LINE)
+    ldx #>(barmenu-FIRST_LINE)
+setBars:
     clc
     adc bidx
     sta colload+1
-    lda #>(bartab-FIRST_LINE)
+    txa
     adc #0
     sta colload+2
     rts
@@ -593,6 +735,8 @@ titled:
     sta dst+1
     lda #ST_HOLD
     sta state
+    lda #1
+    sta mnext                          // after the colour copy: wipe to the menu
 !:  jmp finish
 
 //--- opening: curtain rolls up ---------------------------------------------
@@ -611,97 +755,37 @@ doOpen:
 
 //--- idle: keys ----------------------------------------------------------------
 doIdle:
-    lda #$ff                           // a joystick in port 1 shares $dc01: ignore picks while it moves
-    sta $dc00
-    lda $dc01
-    and #$1f
-    cmp #$1f
-    beq !+
-    jmp finish
-!:
-    #if AUTOTEST
-        // test build (-define AUTOTEST): press 2, 4, 1 and RUN/STOP by itself
-        inc autocnt
-        bne !+
-        inc autocnt+1
-    !:  ldx autocnt+1
-        lda autocnt
-        cpx #0
-        bne !+
-        cmp #100
-        bne !+
-        lda #1
-        sta act_pic
-        jmp startClose
-    !:  cpx #1
-        bne !+
-        cmp #$2c
-        bne !+
-        lda #1
-        sta act_tune
-        jmp startClose
-    !:  cpx #1
-        bne !+
-        cmp #$f4
-        bne !+
-        lda #0
-        sta act_pic
-        jmp startClose
-    !:  cpx #2
-        bne !+
-        cmp #$bc
-        bne !+
-        lda #ST_OCLOSE
-        sta state
-        jmp finish
-    !:
-    #endif
-    lda #$7f                           // row 7: 1, 2
-    sta $dc00
-    lda $dc01
-    sta tmp
-    lda #$fd                           // row 1: 3, 4
-    sta $dc00
-    lda $dc01
-    ldx #$ff
-    stx $dc00
-    tax                                // x = row 1
-    lda tmp
-    and #$01                           // '1'
-    bne !+
-    lda pic
+    lda kpress
     beq nokey
+    cmp #6
+    bcs nokey                          // SPACE / RUN/STOP are not picks here
+    jsr selectItem
     lda #0
-    sta act_pic
-    jmp startClose
-!:  lda tmp
-    and #$08                           // '2'
-    bne !+
-    lda pic
-    bne nokey
-    lda #1
-    sta act_pic
-    jmp startClose
-!:  txa
-    and #$01                           // '3'
-    bne !+
-    lda tune
-    beq nokey
-    lda #0
-    sta act_tune
-    jmp startClose
-!:  txa
-    and #$08                           // '4'
-    bne nokey
-    lda tune
-    bne nokey
-    lda #1
-    sta act_tune
-startClose:
+    sta mnext
     lda #ST_CLOSE
     sta state
 nokey:
     jmp finish
+
+// A = key 1..5 -> act_pic / act_tune ($ff = unchanged)
+selectItem:
+    ldx #$ff
+    stx act_pic
+    stx act_tune
+    cmp #1
+    bne !+
+    lda #0
+    sta act_pic                        // Koala
+    rts
+!:  cmp #2
+    bne !+
+    lda #1
+    sta act_pic                        // camel
+    rts
+!:  sec
+    sbc #3
+    sta act_tune                       // 0 Drift, 1 Nightshift, 2 80's Ad
+    rts
 
 //--- closing: curtain rolls down, volume fades ---------------------------------
 doClose:
@@ -713,6 +797,14 @@ doClose:
     dec t
     bne !+
 closed:
+    lda mnext
+    beq launchHold
+    lda #0                             // RUN/STOP: wipe the text screen, then the menu
+    sta mrow
+    lda #ST_MCLEAR
+    sta state
+    jmp finish
+launchHold:
     jsr beginHold
     lda #ST_HOLD
     sta state
@@ -720,16 +812,17 @@ closed:
 
 // the screen is fully covered: get the pending swap ready
 beginHold:
-    // silence the SID, stop the player
+    lda act_tune
+    bmi picSetup
+    // silence the SID, stop the player (only for a tune swap: a picture swap
+    // leaves the music running, it just rides the volume fade)
     lda #0
     sta music_on
     ldx #$18
 !:  sta $d400,x
     dex
     bpl !-
-    lda act_tune
-    bmi !+
-    tax
+    ldx act_tune
     lda tuneStashLo,x
     sta src
     lda tuneStashHi,x
@@ -741,8 +834,10 @@ beginHold:
     lda tuneChunks,x
     sta ccount
     rts
-!:  lda act_pic
+picSetup:
+    lda act_pic
     bne !+                             // camel needs no colour RAM
+colSetup:
     lda #0
     sta ccol
     lda #<KOA_COL
@@ -787,7 +882,10 @@ init_call:
     sta music_on
     lda #$ff
     sta act_tune
-    jmp finish
+    lda act_pic
+    bne !+
+    jsr colSetup                       // coming back from the menu: Koala colours again
+!:  jmp finish
 picPhase:
     lda act_pic
     bmi allDone
@@ -805,9 +903,183 @@ picDone:
     sta act_pic
     jmp finish
 allDone:
-    lda #ST_OPEN
+    lda mnext
+    beq !+
+    lda #0                             // first time: wipe to the menu instead of opening
+    sta mrow
+    lda #ST_MCLEAR
     sta state
     jmp finish
+!:  lda #ST_OPEN
+    sta state
+    jmp finish
+
+//==============================================================================
+// THE MENU: its own 1x1 font (the ROM set, copied to $5800), dark blue bars behind it.
+//   ST_MCLEAR  wipes the text screen two rows a frame (and fades the music)
+//   ST_MDRAW   writes one menu row (40 chars + its colour) a frame
+//   ST_MENU    waits for a key: 1-5 launch, SPACE flips the page, RUN/STOP quits
+//==============================================================================
+doMenu:
+    lda vol
+    cmp #15
+    bcs !+
+    inc vol
+!:  jsr titleCycle
+    lda kpress
+    beq menuDone
+    cmp #6
+    bne !+
+    lda mpage                          // SPACE: the other page
+    eor #1
+    sta mpage
+    lda #0
+    sta mrow
+    lda #ST_MDRAW
+    sta state
+    jmp menuDone
+!:  cmp #6
+    bcs menuDone                       // RUN/STOP was handled in logic
+    jsr selectItem
+    lda act_tune
+    bmi !+
+    lda pic                            // a tune pick still has to restore the picture's colours
+    sta act_pic
+!:  lda #0
+    sta mnext                          // wipe, then launch
+    sta mrow
+    lda #ST_MCLEAR
+    sta state
+menuDone:
+    jmp finish
+
+// the title row cycles through a rainbow
+titleCycle:
+    lda frame
+    lsr
+    and #15
+    tay
+    ldx #0
+!:  lda rainbow,y
+    sta $d800,x
+    iny
+    tya
+    and #15
+    tay
+    inx
+    cpx #40
+    bne !-
+    rts
+
+doMClear:
+    lda vol
+    beq !+
+    dec vol
+!:  ldy #2
+clrRow:
+    lda mrow
+    cmp #25
+    bcs clrDone
+    tax
+    lda rowLo,x
+    sta dst
+    lda rowHi,x
+    sta dst+1
+    tya
+    pha
+    ldy #39
+    lda #$20
+!:  sta (dst),y
+    dey
+    bpl !-
+    pla
+    tay
+    inc mrow
+    dey
+    bne clrRow
+    jmp finish
+clrDone:
+    lda mnext
+    beq clrLaunch
+    cmp #2
+    beq clrOutro
+    lda #1                             // -> menu
+    sta menumode
+    lda #MENU_D018
+    sta txtd018
+    lda #0
+    sta $d015                          // no sprites over the text
+    sta mrow
+    lda #ST_MDRAW
+    sta state
+    jmp finish
+clrOutro:
+    lda #0
+    sta menumode
+    lda #toD018(TXT_SCR, CHARSET)
+    sta txtd018
+    lda #ST_OCLOSE
+    sta state
+    jmp finish
+clrLaunch:
+    lda #0                             // -> a picture / tune pick
+    sta menumode
+    lda #toD018(TXT_SCR, CHARSET)
+    sta txtd018
+    lda #$0f
+    sta $d015
+    ldx #79
+!:  lda scrollColors,x                 // the scroller's colours were overwritten by the menu
+    sta $d800 + SCROLL_ROW*40,x
+    dex
+    bpl !-
+    jsr beginHold
+    lda #ST_HOLD
+    sta state
+    jmp finish
+
+doMDraw:
+    lda mrow
+    bne !+
+    lda mpage                          // first row: point at the page
+    tax
+    lda pageLo,x
+    sta src
+    lda pageHi,x
+    sta src+1
+    lda #<TXT_SCR
+    sta dst
+    lda #>TXT_SCR
+    sta dst+1
+!:  lda #40
+    jsr copy_n                         // screen row
+    lda mpage                          // colour row
+    beq !+
+    lda #25
+!:  clc
+    adc mrow
+    tax
+    lda PAGECOL,x
+    pha
+    ldx mrow
+    lda rowLo,x
+    sta ccp
+    lda rowHi,x
+    clc
+    adc #$98                           // $4000 -> $d800
+    sta ccp+1
+    pla
+    ldy #39
+!:  sta (ccp),y
+    dey
+    bpl !-
+    inc mrow
+    lda mrow
+    cmp #25
+    bcc !+
+    lda #ST_MENU
+    sta state
+!:  jmp finish
 
 //--- outro ---------------------------------------------------------------------
 doOClose:
@@ -972,6 +1244,12 @@ sprites:
         }
         .byte 0
     }
+    // lesson 11: the ball sprite from the sprite lessons (shape 3)
+    .byte   0,   0,   0,   0, 126,   0,   1, 255, 128,   3, 255, 192,   7, 249, 224
+    .byte   7, 252, 224,  15, 254, 240,  15, 254, 240,  31, 255, 248,  31, 255, 248
+    .byte  31, 255, 248,  31, 255, 248,  31, 255, 248,  15, 255, 240,  15, 255, 240
+    .byte   7, 255, 224,   7, 255, 224,   3, 255, 192,   1, 255, 128,   0, 126,   0
+    .byte   0,   0,   0,   0
 }
 
 //==============================================================================
@@ -1028,17 +1306,42 @@ done:
     rts
 }
 
+#if AUTOTEST
+// test build (-define AUTOTEST): a scripted walk through the whole menu. Each step
+// waits <n> frames in a state, then "presses" a key: 2, 4, RUN/STOP (menu), SPACE, 5,
+// RUN/STOP, 1, RUN/STOP, RUN/STOP (outro).
+autoKey:
+    ldx autoidx
+    lda autoState,x
+    cmp state
+    bne akDone
+    inc autowait
+    lda autowait
+    cmp autoWaitT,x
+    bcc akDone
+    lda #0
+    sta autowait
+    inc autoidx
+    lda autoKeyT,x
+    sta tmp
+akDone:
+    rts
+autoState: .byte ST_MENU, ST_IDLE, ST_IDLE, ST_MENU, ST_MENU, ST_IDLE, ST_MENU, ST_IDLE, ST_MENU, $ff
+autoWaitT: .byte 40,      90,       100,      30,      30,      100,      30,      80,       30,      0
+autoKeyT:  .byte 2,       4,        7,        6,       5,       7,        1,       7,        7,       0
+#endif
+
 //==============================================================================
 // DATA
 //==============================================================================
 .encoding "screencode_upper"
 text:
     .text "      KICKASS MEGADEMO BY RETRODUBTRVA ...  EVERY KICKASSEMBLER EXAMPLE IN ONE SCENE ...  "
-    .text "PRESS 1 FOR THE KOALA PICTURE ... 2 FOR THE FLOYD STEINBERG CAMEL ... "
-    .text "3 FOR DRIFT ... 4 FOR NIGHTSHIFT ... RUN STOP TO QUIT ...  "
+    .text "1 KOALA ... 2 FLOYD STEINBERG CAMEL ... 3 DRIFT ... 4 NIGHTSHIFT ... 5 EIGHTY'S AD ... "
+    .text "RUN STOP TAKES YOU BACK TO THE MENU ...  "
     .text "ORIGINAL AMBIENT MUSIC BY RETRODUBTRVA ... MUSIC IRQ, SCRIPTING, FUNCTIONS, MULTILABELS, FILL, VIRTUAL, CONVERTED GRAPHICS, SCOPING, "
     .text "PSEUDO COMMANDS, PREPROCESSOR, NAMESPACES AND LIBRARIES, PSID IMPORT, KOALA IMPORT AND "
-    .text "FLOYD STEINBERG DITHERING ...  ALL ASSEMBLED BY KICKASSEMBLER ...      "
+    .text "FLOYD STEINBERG DITHERING ...  PLUS THE LESSONS: SID TUNE AND SPRITE BALL ...  ALL ASSEMBLED BY KICKASSEMBLER ...      "
     .byte $ff
 strKick: .text "KICKASS"
          .byte $ff
@@ -1053,7 +1356,7 @@ strOn:   .text "ON THE SCENE"
 strRDT:  .text "RETRODUBTRVA"
          .byte $ff
 
-spritePtrs:  .byte SPR_PTR, SPR_PTR+1, SPR_PTR, SPR_PTR+1
+spritePtrs:  .byte SPR_PTR, SPR_PTR+2, SPR_PTR+1, SPR_PTR+2     // disc, lesson-11 ball, ring, ball
 
 dd00_pic:    .byte $02, $01              // bank 1 (Koala), bank 2 (camel)
 d016_pic:    .byte $d8, $c8              // multicolour, hires
@@ -1064,16 +1367,32 @@ scrollColors:                            // 80 bytes: two rows, colour slides al
         .for (var c = 0; c < 40; c++)
             .byte List().add(WHITE, YELLOW, LIGHT_RED, LIGHT_BLUE, CYAN, LIGHT_GREEN, YELLOW, WHITE).get(((c>>1)+r) & 7)
 
-// tunes
-tuneStashLo: .byte <CALM_STASH, <NS_STASH
-tuneStashHi: .byte >CALM_STASH, >NS_STASH
-tuneChunks:  .byte 32, ceil(music.size/64)          // 64 byte slices
-tuneInitLo:  .byte <TUNE, <music.init
-tuneInitHi:  .byte >TUNE, >music.init
-tunePlayLo:  .byte <(TUNE+3), <music.play
-tunePlayHi:  .byte >(TUNE+3), >music.play
-tuneA:       .byte 0, music.startSong-1
-tuneMode:    .byte $10, $00               // $d418 mode nibble: Drift low-pass; Nightshift owns its own
+// tunes: 0 Drift (original), 1 Nightshift (example 09), 2 80's Ad (lesson 10)
+tuneStashLo: .byte <CALM_STASH, <NS_STASH, <AD_STASH
+tuneStashHi: .byte >CALM_STASH, >NS_STASH, >AD_STASH
+tuneChunks:  .byte 32, ceil(music.size/64), ceil(adsid.size/64)    // 64 byte slices
+tuneInitLo:  .byte <TUNE, <music.init, <adsid.init
+tuneInitHi:  .byte >TUNE, >music.init, >adsid.init
+tunePlayLo:  .byte <(TUNE+3), <music.play, <adsid.play
+tunePlayHi:  .byte >(TUNE+3), >music.play, >adsid.play
+tuneA:       .byte 0, music.startSong-1, adsid.startSong-1
+tuneMode:    .byte $10, $00, $00          // $d418 mode nibble: Drift low-pass; the others own theirs
+tuneOwn:     .byte 0, 1, 1                // 1 = the tune writes $d418 itself
+
+// menu: row addresses, page table, title rainbow, dark bars
+rowLo: .fill 25, <(TXT_SCR + i*40)
+rowHi: .fill 25, >(TXT_SCR + i*40)
+pageLo: .byte <PAGE1, <PAGE2
+pageHi: .byte >PAGE1, >PAGE2
+rainbow: .byte RED, ORANGE, YELLOW, LIGHT_GREEN, GREEN, CYAN, LIGHT_BLUE, BLUE, PURPLE, LIGHT_RED, ORANGE, YELLOW, WHITE, YELLOW, ORANGE, LIGHT_RED
+.function menubarcol(n) {
+    .var d = abs((n&63)-32)
+    .if (d <= 5) .return BLUE
+    .if (d <= 9) .return DARK_GREY
+    .return BLACK
+}
+barmenu:
+    .fill 272, menubarcol(i)
 
 // the curtain easing: rows of picture visible for t = 0..24
 ease:
@@ -1136,6 +1455,84 @@ d16buf: .fill 256, 0
 * = CAM_BMP "Camel (Floyd-Steinberg)"
     .var pic1 = floydSteinberg("assets/camel.jpg")
     .fill 40*200, pic1.get(i)
+
+//------------------------------------------------------------------------------
+// the two menu pages (40 x 25 screen codes) and the colour of each row
+//------------------------------------------------------------------------------
+.encoding "screencode_upper"
+.macro Row(str, col) {
+    .text str
+    .fill 40 - str.size(), $20
+}
+* = PAGE1 "Menu page 1: the tour"
+    Row("    KICKASS  MEGADEMO  -  MAIN MENU", 0)
+    Row("         BY RETRODUBTRVA", 0)
+    Row("  ======================================", 0)
+    Row(" 1  KOALA PICTURE               (EX 10)", 0)
+    Row("    MULTICOLOUR BITMAP, DECODED BY", 0)
+    Row("    LOADBINARY(BF_KOALA) AT ASSEMBLY", 0)
+    Row(" 2  FLOYD-STEINBERG CAMEL       (EX 11)", 0)
+    Row("    A JPG DITHERED TO 1 BIT BY A", 0)
+    Row("    KICKASS FUNCTION WHILE ASSEMBLING", 0)
+    Row(" 3  DRIFT: AMBIENT ORIGINAL   (CALM.ASM)", 0)
+    Row("    3 VOICES + FILTER SWEEP, WRITTEN", 0)
+    Row("    AS A KICKASS MACRO, NTSC TUNED", 0)
+    Row(" 4  NIGHTSHIFT                  (EX 09)", 0)
+    Row("    A PSID FILE IMPORTED WITH LOADSID,", 0)
+    Row("    PLAYED FROM THE RASTER IRQ (EX 01)", 0)
+    Row(" 5  EIGHTY'S AD              (LESSON 10)", 0)
+    Row("    THE COURSE'S SID TUNE, SAME PLAYER", 0)
+    Row("", 0)
+    Row("  EVERY PICK: RASTER-BAR CURTAIN CLOSES,", 0)
+    Row("  THE SWAP HAPPENS UNSEEN, THEN IT OPENS", 0)
+    Row("", 0)
+    Row("  INSIDE A DEMO:  RUN/STOP = BACK HERE", 0)
+    Row("  HERE: SPACE = NEXT PAGE", 0)
+    Row("        RUN/STOP = SAY GOODBYE AND EXIT", 0)
+    Row("  PRESS 1 2 3 4 5 TO START", 0)
+
+* = PAGE2 "Menu page 2: what is what"
+    Row("  THE ELEVEN KICKASSEMBLER EXAMPLES", 0)
+    Row("  ======================================", 0)
+    Row("  01 MUSIC IRQ    TUNE FROM A RASTER IRQ", 0)
+    Row("  02 SCRIPTING    THE BANNER AT ASSEMBLY", 0)
+    Row("  03 FUNCTIONS    SINE TABLES, SPRITES", 0)
+    Row("  04 GRAPHICS     GIF TO THE 2X2 FONT", 0)
+    Row("  05 SCOPING      SCROLLER IN A SCOPE", 0)
+    Row("  06 PSEUDO CMDS  MOV, MOV16, PAUSE", 0)
+    Row("  07 PREPROCESSOR DEBUG/AUTOTEST #IF", 0)
+    Row("  08 LIBRARIES    #IMPORT MYSTDLIBS", 0)
+    Row("  09 PSID IMPORT  NIGHTSHIFT     (KEY 4)", 0)
+    Row("  10 KOALA IMPORT THE PICTURE    (KEY 1)", 0)
+    Row("  11 FLOYD-STEIN. THE CAMEL      (KEY 2)", 0)
+    Row("", 0)
+    Row("  FROM THE LESSONS (C64_LESSONS)", 0)
+    Row("  ======================================", 0)
+    Row("  10      80'S AD SID TUNE       (KEY 5)", 0)
+    Row("  11      BALL SPRITE: 2 OF THE 4", 0)
+    Row("          BOUNCING SPRITES", 0)
+    Row("  01-09   STAND-ALONE DRILLS (TEXT,", 0)
+    Row("          SCROLL, CHARSET): RUN THEM", 0)
+    Row("          FROM THEIR OWN FOLDERS", 0)
+    Row("", 0)
+    Row("  SPACE = BACK TO PAGE 1", 0)
+    Row("  RUN/STOP = EXIT", 0)
+
+.errorif (PAGE1+1000 > $2400), "page 1 must stay below the code at $2400"
+
+* = PAGECOL "Menu row colours"
+    // page 1
+    .byte YELLOW, WHITE, GREY
+    .byte LIGHT_GREEN, CYAN, CYAN, LIGHT_GREEN, CYAN, CYAN, LIGHT_GREEN, CYAN, CYAN
+    .byte LIGHT_GREEN, CYAN, CYAN, LIGHT_GREEN, CYAN, GREY
+    .byte LIGHT_BLUE, LIGHT_BLUE, GREY, ORANGE, ORANGE, ORANGE, YELLOW
+    // page 2
+    .byte YELLOW, GREY
+    .fill 11, LIGHT_GREEN + (CYAN-LIGHT_GREEN)*(i&1)
+    .byte GREY, YELLOW, GREY, LIGHT_GREEN, LIGHT_GREEN, CYAN, CYAN, ORANGE, ORANGE, GREY, ORANGE, ORANGE, GREY
+
+* = AD_STASH "80's Ad stash"
+    .fill adsid.size, adsid.getData(i)
 
 * = TUNE "Drift (live)"
     CalmTune()

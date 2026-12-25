@@ -6,22 +6,32 @@ scene, NTSC first (PAL detected and handled).
 Build and run:
 
 ```
-python3 ~/.claude/skills/c64-toolchain/scripts/c64.py build main.asm
-python3 ~/.claude/skills/c64-toolchain/scripts/c64.py run bin/main.prg
+python3 ~/.claude/skills/c64-toolchain/scripts/c64.py build kickmegademo.asm
+python3 ~/.claude/skills/c64-toolchain/scripts/c64.py run bin/kickmegademo.prg
 ```
 
 The first build takes a few seconds longer than usual: the camel is Floyd-Steinberg dithered by the
 assembler's own script engine.
 
-## Controls
+## The menu
 
-| Key | Does |
-|---|---|
-| `1` | Koala picture (multicolour bitmap) |
-| `2` | Floyd-Steinberg camel (hires bitmap, dithered at assembly time) |
-| `3` | **Drift**, a new original calm ambient tune (default) |
-| `4` | Nightshift (PSID import) |
-| `RUN/STOP` | outro, then a clean reset to READY. |
+After the title card the demo drops into a menu (ROM font, dark raster bars behind it). Page 1 is the
+tour: what each pick is and which KickAssembler feature it shows; page 2 maps all eleven examples
+and the lessons that were folded in.
+
+| Key | In the menu | Inside a demo |
+|---|---|---|
+| `1` | Koala picture (example 10) | same |
+| `2` | Floyd-Steinberg camel (example 11) | same |
+| `3` | **Drift**, original ambient tune (`calm.asm`) | same |
+| `4` | Nightshift (PSID import, example 09) | same |
+| `5` | 80's Ad (SID tune from lesson 10) | same |
+| `SPACE` | flip menu page | - |
+| `RUN/STOP` | goodbye card, clean reset to READY | **back to the menu** |
+
+From the lessons: the SID tune of lesson 10 (key 5) and the ball sprite of lesson 11 (two of the four
+bouncing sprites). The lesson font (07-10b) was tried and dropped: unreadable at text size. The other
+lessons are stand-alone drills that take over the machine; run them from their folders.
 
 ## Transitions
 
@@ -29,7 +39,7 @@ Every pick rolls a raster-bar curtain down over the picture (eased over 24 frame
 polled `$d021`/`$d020` bars under it), fades the SID volume out, swaps the picture or tune while the
 screen is covered (a tune is copied back to `$1000` in 128-byte slices, colours in 120-byte slices,
 one slice a frame), then rolls the curtain back up and fades the volume in. The demo opens that way
-(title card, curtain up) and ends that way: RUN/STOP closes the curtain, the music fades, a goodbye
+(title card, curtain up) and ends that way: RUN/STOP in the menu wipes the screen, the music fades, a goodbye
 card shows, and the machine is handed back through the KERNAL reset vector. RESTORE does nothing.
 
 ## Where each example went
@@ -74,5 +84,5 @@ echo three steps late; the pad and echo run through a low-pass filter whose cuto
 
 ## Test hook
 
-`java -jar KickAss.jar main.asm -define AUTOTEST` builds a version that presses 2, 4, 1 and
-RUN/STOP by itself, for screenshot testing in VICE.
+`java -jar KickAss.jar kickmegademo.asm -define AUTOTEST` builds a version that walks the whole menu by
+itself (2, 4, RUN/STOP, SPACE, 5, RUN/STOP, 1, RUN/STOP, RUN/STOP), for screenshot testing in VICE.
